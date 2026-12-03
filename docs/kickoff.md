@@ -1,7 +1,7 @@
 # Kickoff: tam-an.coop
 
 **Date:** 2026-12-03 · **Mode:** rebuild (`/wordpress-to-astro`) · **Playbook:** 2026.11.26
-**Folder:** `tam-an-cool-astro` (playbook slug would be `tam-an-coop`) · **Repo (default):** `gitlab.com/northbase/tam-an-coop`
+**Folder:** `tam-an-cool-astro` (playbook slug would be `tam-an-coop`) · **Repo:** `github.com/kevindaus/tam-an-coop-astro` (user-supplied, 2026-12-03)
 
 `kickoff/probe.mjs` is not on this machine, so the checks were done by hand (read-only, about 1 request a second). `fleet/sites.json` doesn't exist on this machine either, so no pipeline entry was written.
 

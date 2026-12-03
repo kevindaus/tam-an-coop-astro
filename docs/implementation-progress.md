@@ -3,7 +3,7 @@
 
 ## Current Focus
 **Working on:** Session 2 (Scaffold & foundation). Local work is done; hosting isn't connected yet.
-**Next steps:** create the GitLab repo `northbase/tam-an-coop` → push → import into Vercel → verify the first build and preview URL → Session 3 (homepage + /about-us/).
+**Next steps:** import github.com/kevindaus/tam-an-coop-astro into Vercel → verify the first build and preview URL → Session 3 (homepage + /about-us/).
 **Last completed:** **Session 2 scaffold**: Astro 7 + Tailwind v4 + sitemap, design tokens, BaseLayout/SeoHead/Header/Footer/PageHero/Chatway, a placeholder home, a 404 (verbatim WP wording), and vercel.json (redirects, security headers, preview noindex). Builds clean, and `astro check` shows 0 errors.
 
 ## Page Status
@@ -29,6 +29,7 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
   - Body grey `#7A7A7A` → **`#6E6E6E`** (5.1:1 contrast; the original was 4.3:1, failing AA).
   - **OG tags + a minimal JSON-LD `@graph`** added (Organization/WebSite/WebPage). Org telephone/email/address are left out until the NAP is confirmed.
   - 301s: `/home-2/`, `/home-3/` → `/`; `/time-deposit-2/` → `/time-deposit/`; author archives → `/news/`; the 4 empty pages (`/online-banking-login/`, `/membership/`, `/membership/online-membership/`, `/view-applicatio-status/`) → `https://onlinemembership.tam-an.coop/`; `/wp-sitemap*.xml` → `/sitemap-index.xml`.
+- 2026-12-03 **Repo on GitHub** (`kevindaus/tam-an-coop-astro`) instead of the playbook default, GitLab `northbase/<slug>`, at the user's direction. `main` pushed.
 - 2026-12-03 **Search** (the live header icon + homepage search bar): not in the Session 2 chrome yet. Still to decide: drop it or add Pagefind. Omitted from the 404 page for the same reason.
 - 2026-12-03 Default OG image `public/og-default.jpg` generated from the footer co-op logo on the footer blue (no new copy).
 - 2026-12-03 Favicons reuse the live WP site icon (32/180/192/512). The live `favicon.ico` wasn't reproduced (PNG icons only).
@@ -39,7 +40,7 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
 - n/a (rebuild)
 
 ## Blockers (external)
-- **Repo + Vercel project:** the user creates or approves them (outward-facing).
+- **Vercel project:** import the GitHub repo (user).
 - GSC export · Postmark (check Northbase's account first; else verify the domain + TO addresses) · DNS contact at Domains.coop · Sucuri owner · Chatway confirmation · NAP conflicts + `/elementor-877/` (see content-inventory)
 
 ## Known Issues & Tech Debt
