@@ -2,9 +2,9 @@
 **Last Updated:** 2026-12-03 · **Mode:** rebuild
 
 ## Current Focus
-**Working on:** Session 2 (Scaffold & foundation). Local work is done; hosting isn't connected yet.
-**Next steps:** import github.com/kevindaus/tam-an-coop-astro into Vercel → verify the first build and preview URL → Session 3 (homepage + /about-us/).
-**Last completed:** **Session 2 scaffold**: Astro 7 + Tailwind v4 + sitemap, design tokens, BaseLayout/SeoHead/Header/Footer/PageHero/Chatway, a placeholder home, a 404 (verbatim WP wording), and vercel.json (redirects, security headers, preview noindex). Builds clean, and `astro check` shows 0 errors.
+**Working on:** Session 3 (homepage + /about-us/), not started.
+**Next steps:** build the homepage + /about-us/ verbatim (re-curl live), establishing the component library. Check that Vercel Web Analytics is collecting.
+**Last completed:** **Session 2**: the scaffold is deployed to https://tam-an-coop-astro.vercel.app/ (Vercel ← GitHub main). Verified 2026-12-03: all 6 security headers, `X-Robots-Tag: noindex` on *.vercel.app, every vercel.json redirect returns 301 to the right target, a slashless URL gets a 308 to the slash form, real 404, robots/sitemap/og image all 200, `lang=en-PH`, Chatway + Analytics scripts present.
 
 ## Page Status
 Full list: docs/content-inventory.md + docs/redirects.md (170 URLs).
@@ -40,7 +40,6 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
 - n/a (rebuild)
 
 ## Blockers (external)
-- **Vercel project:** import the GitHub repo (user).
 - GSC export · Postmark (check Northbase's account first; else verify the domain + TO addresses) · DNS contact at Domains.coop · Sucuri owner · Chatway confirmation · NAP conflicts + `/elementor-877/` (see content-inventory)
 
 ## Known Issues & Tech Debt
@@ -50,6 +49,8 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
 4. `/feed/` → `/rss.xml` gets added with the news collection.
 
 ## Session Log
+### 2026-12-03: Session 2, hosting
+- Repo pushed to GitHub, imported into Vercel by the user. Preview checks passed (see Last completed).
 ### 2026-12-03: Session 2, scaffold (local)
 - Astro 7.4 minimal template, Tailwind v4, @astrojs/sitemap, motion, @vercel/analytics, Fontsource Poppins, Node 22 pinned.
 - Tokens sampled from the live computed styles (Playwright) + the Elementor kit. Header/footer verified against the live site at 1440 and 390 (dropdown and mobile menu work; no horizontal overflow).

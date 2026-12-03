@@ -17,7 +17,7 @@ Never invent content, NAP, metrics or meta. Missing → ask.
 ## Stack
 Astro 7 static · Tailwind v4 (`@tailwindcss/vite`) · Fontsource Poppins 400/500/600/700 (static: Poppins has no variable build) ·
 Postmark via api/*.ts (Session N: /com-form/, /mem-feedback/) · Vercel Web Analytics (`@vercel/analytics`) · Chatway widget (src/components/Chatway.astro) ·
-GitHub github.com/kevindaus/tam-an-coop-astro · Vercel (not connected yet) · Node 22 (.nvmrc)
+GitHub github.com/kevindaus/tam-an-coop-astro · Vercel https://tam-an-coop-astro.vercel.app/ (production alias; the domain isn't attached yet) · Node 22 (.nvmrc)
 
 ## Rules
 - Read components before writing; name them for what they are.
