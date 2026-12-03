@@ -1,8 +1,6 @@
 ---
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
-import '@fontsource/poppins/600.css';
-import '@fontsource/poppins/700.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/manrope/wght.css';
 import '../styles/global.css';
 import SeoHead from '../components/SeoHead.astro';
 import Header from '../components/Header.astro';
@@ -19,8 +17,9 @@ const seo = Astro.props;
   <head>
     <SeoHead {...seo} />
   </head>
-  <body class="min-h-screen flex flex-col">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
+  <body class="flex min-h-screen flex-col">
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold focus:text-blue-700 focus:shadow-lg">Skip to content</a>
     <Header />
     <main id="main" class="flex-1" data-pagefind-body={seo.noindex ? undefined : true}>
       <slot />
@@ -28,5 +27,6 @@ const seo = Astro.props;
     <Footer />
     <Chatway />
     <Analytics />
+    <script>import '../scripts/motion';</script>
   </body>
 </html>

@@ -1,10 +1,13 @@
 ---
-// /member-benefits/: verbatim from the live page (WP page 680). The four <h3> labels sit under their images.
+// /member-benefits/: live h1, intro and the four benefit tiles (WP page 680).
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ListingIntro from '../../components/ListingIntro.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { wpImage } from '../../lib/content';
 import { breadcrumb } from '../../lib/schema';
+import { site } from '../../data/site';
 const items = [
   { href: '/hospitalization-benefit-regular/', label: 'LIFETIME HOSPITALIZATION BENEFIT', src: 'c7659cb4-bbda-480e-9bf5-27aae34c67d6.jpg' },
   { href: '/accident-benefit/', label: 'LIFETIME ACCIDENT HOSPITALIZATION BENEFIT', src: '87913308-d641-4f9f-98ad-a4c3998be91b.jpg' },
@@ -14,15 +17,19 @@ const items = [
 const url = new URL('/member-benefits/', Astro.site).href;
 ---
 <BaseLayout title="MEMBER BENEFITS – TAM-AN BMPC" path="/member-benefits/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'MEMBER BENEFITS')]}>
-  <ListingIntro title="MEMBER BENEFITS" color="#001BB5" intro="At Tam-an Banaue Multipurpose Cooperative, we put emphasis on the importance of saving for our future needs and dreams. It is for this reason that we offer various savings and deposit products which you can choose from depending on your needs." />
-  <ul class="mx-auto grid max-w-[1000px] grid-cols-2 gap-5 px-5 pt-10 pb-20 md:grid-cols-4">
-    {items.map((i) => (
-      <li>
-        <a href={i.href} class="group block text-center">
-          <span class="grid aspect-square place-items-center bg-white"><Image src={i.img} alt="" widths={[250, 500]} sizes="(min-width: 768px) 230px, 45vw" class="max-h-full w-full object-contain transition-opacity group-hover:opacity-85" /></span>
-          <h2 class="mt-8 text-base font-medium uppercase leading-tight text-ink group-hover:text-nav md:text-[24px]">{i.label}</h2>
-        </a>
-      </li>
-    ))}
-  </ul>
+  <PageHeader title="MEMBER BENEFITS" lede="At Tam-an Banaue Multipurpose Cooperative, we put emphasis on the importance of saving for our future needs and dreams. It is for this reason that we offer various savings and deposit products which you can choose from depending on your needs." crumbs={[{ label: 'Products & Services', href: '/product-services/' }, { label: 'Member benefits' }]} />
+  <section class="section-y">
+    <ul class="container-site grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {items.map((i, n) => (
+        <li class="card card-hover group relative flex flex-col overflow-hidden" data-reveal={n < 4 ? undefined : ''} style={`--i:${n}`}>
+          <div class="grid aspect-square place-items-center bg-white p-4"><Image src={i.img} alt="" loading={n < 2 ? 'eager' : 'lazy'} widths={[250, 500]} sizes="(min-width: 1024px) 22vw, 45vw" class="max-h-full w-full object-contain transition-transform duration-500 group-hover:scale-105" /></div>
+          <div class="flex flex-1 items-start justify-between gap-2 border-t border-line p-4 sm:p-5">
+            <h2 class="font-display text-[15px] font-bold leading-snug sm:text-base"><a href={i.href} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{i.label}</a></h2>
+            <Icon name="arrow-right" class="mt-0.5 size-4 shrink-0 text-blue-700 transition-transform group-hover:translate-x-1" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'Find a branch', href: '/contact_us2/' }} />
 </BaseLayout>

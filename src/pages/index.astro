@@ -1,148 +1,331 @@
 ---
-// Homepage — verbatim from https://tam-an.coop/ (re-fetched 2026-12-03). Section order and copy match the live page.
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroSlider, { type Slide } from '../components/HeroSlider.astro';
-import Countdown from '../components/Countdown.astro';
-import SearchBar from '../components/SearchBar.astro';
-import StatTile from '../components/StatTile.astro';
-import PromoCard from '../components/PromoCard.astro';
-import SectionBand from '../components/SectionBand.astro';
-import NewsCard from '../components/NewsCard.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import BgSection from '../components/BgSection.astro';
+// Homepage (redesign, docs/tam-an-ui-ux-pro-max-redesign-brief.md §9). Facts, figures, product text and news
+// excerpts are verbatim from https://tam-an.coop/. Lines marked ✎ are the brief's suggested copy, awaiting client
+// approval (docs/implementation-progress.md → Copy Awaiting Approval).
 import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Countdown from '../components/Countdown.astro';
+import StatTile from '../components/StatTile.astro';
+import LoanCalculator from '../components/LoanCalculator.astro';
+import SavingsCards from '../components/SavingsCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SearchBar from '../components/SearchBar.astro';
+import { getSavingsRows } from '../lib/savings';
+import { site } from '../data/site';
 
-import sHead from '../assets/home/2026-04-HEAD-OOFFICE-BUILDING-1-scaled.jpg';
-import sGa from '../assets/home/2026-04-Screenshot-2026-04-28-101820.png';
-import s3 from '../assets/home/2025-09-3.jpg';
-import s6 from '../assets/home/2025-09-6-1.jpg';
-import sBoard from '../assets/home/2026-03-Untitled-design-4-1.jpg';
-import sAwards from '../assets/home/2025-09-AWARDS-RECEIVED.jpg';
-import sHiring from '../assets/home/2026-01-WE-ARE.jpg';
-import iMembers from '../assets/home/2025-09-2.png';
-import iYears from '../assets/home/2025-09-3.png';
-import iAssets from '../assets/home/2025-09-4.png';
-import iBranches from '../assets/home/2025-09-1.png';
-import wFaq from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-.jpg';
-import wTesti from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-1.jpg';
-import wTrivia from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-2.jpg';
+import heroHead from '../assets/home/2026-04-HEAD-OOFFICE-BUILDING-1-scaled.jpg';
+import heroGa from '../assets/home/2026-04-Screenshot-2026-04-28-101820.png';
+import imgLoans from '../assets/products/2025-10-1-scaled.jpg';
+import imgSavings from '../assets/listings/2026-04-New-Project-24-1.png';
+import imgBenefits from '../assets/listings/2026-04-c7659cb4-bbda-480e-9bf5-27aae34c67d6.jpg';
+import imgAllied from '../assets/listings/2026-04-rsort-1.png';
+import aboutPhoto from '../assets/home/2025-08-9A-BNW.jpg';
+import imgBoard from '../assets/home/2026-03-Untitled-design-4-1.jpg';
+import imgAwards from '../assets/home/2025-09-AWARDS-RECEIVED.jpg';
+import imgHiring from '../assets/home/2026-01-WE-ARE.jpg';
 import n1 from '../assets/home/2026-08-762974384_1067336995694231_2846399670917578555_n.jpg';
 import n2 from '../assets/home/2026-08-760862196_1996259427759568_8909594136538242663_n.jpg';
 import n3 from '../assets/home/2026-08-758915208_1574664787495292_7198815576883136641_n.jpg';
 import n4 from '../assets/home/2026-04-682504592_987328146996580_1057699172651389801_n.jpg';
-import n5 from '../assets/home/2026-04-Screenshot-2026-04-28-101820.png';
-import n6 from '../assets/home/2026-04-678629535_986362183759843_2160681719016042158_n.jpg';
-import n7 from '../assets/home/2025-08-647262977_949486194114109_8939736169691792178_n.jpg';
-import n8 from '../assets/home/2026-03-642136991_944233221306073_911749245779291425_n.jpg';
-import n9 from '../assets/home/2026-03-640895473_938623015200427_6019730831775286361_n.jpg';
-import icLoans from '../assets/home/2025-08-Cash-and-Loan-copy.png';
-import icSavings from '../assets/home/2025-08-Savings-Icon-1.png';
-import icAllied from '../assets/home/2025-08-Allied-Business-Icon.png';
-import icBenefits from '../assets/home/2025-08-Member-Benefits.png';
-import bgCalc from '../assets/home/2025-08-accountant-expert-doing-finances-and-calculating-t-2025-02-20-03-37-36-utc-scaled.jpg';
-import bgAbout from '../assets/home/2025-09-Untitled-design-25.jpg';
-import aboutPhoto from '../assets/home/2025-08-9A-BNW.jpg';
+import wFaq from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-.jpg';
+import wTesti from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-1.jpg';
+import wTrivia from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-2.jpg';
 
-const slides: Slide[] = [
-  { image: sHead, alt: 'TAM-AN BMPC head office building', overlay: '#0000005C', titleTag: 'h1', title: 'TAM-AN BMPC',
-    text: 'TAM-AN BMPC is a multipurpose cooperative duly registered with the Cooperative Development Authority. Our Head Office is strategically located in Poblacion South, Solano, Nueva Vizcaya. The cooperative was founded in 1991 by Mr. Jose D. Tomas Sr.',
-    button: 'Learn More >', href: '/about-us/' },
-  { image: sGa, alt: 'Members gathered at the 35th TAM-AN BMPC General Assembly', overlay: '#0000005C', title: '35TH TAM-AN BMPC GA', button: 'Visit News >', href: '/news-35thga/' },
-  { image: s3, alt: "TAM-AN BMPC – Let's Build a Better Future Together, Ka Tam-an" },
-  { image: s6, alt: "Let's build a better future together, Ka Tam-an" },
-  { image: sBoard, alt: 'The TAM-AN BMPC Board of Directors', overlay: '#09058280', title: 'THE BOARD OF DIRECTORS' },
-  { image: sAwards, alt: 'Awards received by TAM-AN BMPC', overlay: '#00000036', button: 'View Awards >', href: '/awards-received/', wholeLink: true },
-  { image: sHiring, alt: 'We are continuously hiring – join our team', overlay: 'rgba(0,0,0,0.5)', button: 'Check Vacancies >', href: '/hiring/', wholeLink: true },
+const savings = (await getSavingsRows()).filter((r) => ['regular-saving-deposit', 'pangarap-saving-deposit', 'paid-up-share-capital', 'time-deposit'].includes(r.href.slice(1, -1)));
+
+const provinces = ['Nueva Vizcaya', 'Quirino', 'Isabela', 'Nueva Ecija', 'Ifugao', 'Mountain Province', 'Benguet', 'La Union', 'Pangasinan', 'Tarlac', 'Cagayan', 'Aurora'];
+const slug = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
+
+const news = [
+  { title: 'KAMUSTAHAN KA TAM-AN CONTINUES TO SERVE KA TAM-AN MEMBERS', href: '/kamustahan/', image: n1, alt: 'Kamustahan Ka Tam-an activity with members',
+    text: 'Ang goal ng activity na ito ay kumustahin ang kanilang membership journey sa ating Kooperatiba, pakinggan ang kanilang experiences, feedback, suggestions, at mas maintindihan ang kanilang mga pangangailangan. Isa rin itong pagkakataon para ma-remind sila sa mga benefits, responsibilities, at value ng pagiging bahagi ng ating Kooperatiba.' },
+  { title: "EMPLOYEE'S SPORTSFEST IGNITES ITS FIRST STRETCH", href: '/sportfest/', image: n2, alt: 'Employees at the Ka Tam-an Sportsfest trainings',
+    text: 'Behind every great game is days of dedication, teamwork, and preparation. The trainings and try-outs for the 𝟑𝐫𝐝 𝐊𝐚 𝐓𝐚𝐦-𝐚𝐧 𝐒𝐩𝐨𝐫𝐭𝐬𝐟𝐞𝐬𝐭 𝟐𝟎𝟐𝟔 have officially begun, bringing out the true spirit of camaraderie and excellence across our community.' },
+  { title: 'LEGACY SAVERS LAB COOP STRENGTHEN ITS OPERATIONS BY ONE-ON-ONE PMES', href: '/lc-pmes/', image: n3, alt: 'Legacy Savers one-on-one PMES session',
+    text: 'Legacy Savers visited Quezon, Solano and Solano West Elementary School, connecting with community members through one-on-one PMES sessions on the cooperative’s savings and deposit products for their children and families.' },
+  { title: 'OATH TAKING CEREMONY OF NEWLY APPOINTED COMMITTEE OFFICERS', href: '/news-oath/', image: n4, alt: 'Newly appointed committee officers taking their oath',
+    text: 'Our cooperative’s newly appointed officers of the Education and Training Comittee, Ethics Committee, Mediation and Conciliation Committee, Gender and Development Committee, and Committee on Social Responsibility formally took their oath today, April 25, 2026, at Tam-an Mt. Resort and Hotel, Busilac, Bayombong, Nueva Vizcaya.' },
 ];
 ---
 <BaseLayout title="TAM-AN BMPC – Let's build A Better Future Together Ka Tam-an" path="/">
-  <HeroSlider slides={slides} />
 
-  <Countdown target={1807316220} label="DAYS BEFORE 36TH GENERAL ASSEMBLY" expiredMessage="HAPPY 36TH ANNUAL GENERAL ASSEMBLY KA TAM-AN!" />
-  <SearchBar />
-
-  <section class="mx-auto max-w-[1100px] px-5 py-12">
-    <h2 class="text-center text-2xl md:text-[35px] font-semibold">Our Growth in Numbers</h2>
-    <div class="mt-8 grid gap-4">
-      <StatTile wide value="437,183" label="KA TAM-AN MEMBERS AS OF AUGUST 2026" />
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <StatTile icon={iMembers} value="81,279" label="REGULAR MEMBERS" />
-        <StatTile icon={iMembers} value="254,492" label="ASSOCIATE MEMBERS" />
-        <StatTile icon={iMembers} value="101,412" label="LEGACY SAVERS MEMBERS" />
-        <StatTile icon={iYears} value="35" label="YEARS IN SERVICE" />
-        <StatTile icon={iAssets} value="9.6" label="ASSETS IN BILLIONS" />
-        <StatTile icon={iBranches} value="85" label="BRANCHES" />
-      </div>
+  <!-- B · Hero -->
+  <section class="relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute -left-40 top-10 size-[520px] rounded-full bg-blue-100/70 blur-3xl"></div>
+      <div class="absolute right-0 top-1/3 size-[420px] rounded-full bg-gold-100/80 blur-3xl"></div>
     </div>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
-      <PromoCard title="FAQs" text="Frequently Asked Ka Tam-an Questions" href="/faqs/" image={wFaq} overlay="rgba(0,21,136,0.75)" />
-      <PromoCard title="Testimonials" text="Providing 100% Customer care, We hear from our Members" href="/testimony/" image={wTesti} overlay="rgba(1,0,158,0.71)" />
-      <PromoCard title="Trivias" text="Kaalaman sa ating Kooperatiba." href="/trivias/" image={wTrivia} overlay="rgba(0,8,83,0.73)" />
+    <div class="container-site grid items-center gap-12 pb-16 pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-16">
+      <div>
+        <p class="eyebrow hero-fade" style="--d:0ms">TAM-AN BMPC · Since 1991</p>
+        <h1 class="display-xl mt-5 text-navy-900">
+          <span class="hero-line" style="--i:0">Let’s build a</span>
+          <span class="hero-line" style="--i:1">better future</span>
+          <span class="hero-line" style="--i:2"><span class="relative whitespace-nowrap">together<svg aria-hidden="true" viewBox="0 0 300 12" class="absolute -bottom-2 left-0 h-3 w-full text-gold-500" preserveAspectRatio="none"><path d="M2 9c60-6 140-8 296-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg></span>.</span>
+        </h1>
+        <!-- ✎ brief copy -->
+        <p class="lede hero-fade mt-7 max-w-xl" style="--d:420ms">Your trusted cooperative partner in savings, financial services, and community development.</p>
+        <div class="hero-fade mt-9 flex flex-wrap gap-3" style="--d:560ms">
+          <a href={site.memberCta.href} class="btn btn-primary">{site.memberCta.label}<Icon name="arrow-right" class="size-4" /></a>
+          <a href="/product-services/" class="btn btn-outline">Explore Products &amp; Services</a>
+        </div>
+        <p class="hero-fade mt-8 max-w-xl text-sm leading-relaxed text-muted" style="--d:680ms">TAM-AN BMPC is a multipurpose cooperative duly registered with the Cooperative Development Authority. Our Head Office is strategically located in Poblacion South, Solano, Nueva Vizcaya. The cooperative was founded in 1991 by Mr. Jose D. Tomas Sr.</p>
+      </div>
+
+      <div class="relative">
+        <div class="hero-media overflow-hidden rounded-[2rem] shadow-[var(--shadow-lift)]">
+          <Image src={heroHead} alt="TAM-AN BMPC head office building in Solano, Nueva Vizcaya" widths={[480, 720, 960, 1280]} sizes="(min-width: 1024px) 46vw, 100vw" loading="eager" fetchpriority="high" class="aspect-[4/3] w-full object-cover lg:aspect-[5/6]" />
+        </div>
+        <a href="/news-35thga/" class="hero-fade group absolute -bottom-6 -left-3 hidden w-60 overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-lift)] ring-1 ring-line sm:block lg:-left-10" style="--d:800ms">
+          <Image src={heroGa} alt="" widths={[240, 480]} sizes="240px" class="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <span class="flex items-center justify-between gap-2 px-4 py-3 text-sm font-semibold text-navy-900">35TH TAM-AN BMPC GA<Icon name="arrow-right" class="size-4 text-blue-700 transition-transform group-hover:translate-x-1" /></span>
+        </a>
+        <Countdown target={1807316220} label="DAYS BEFORE 36TH GENERAL ASSEMBLY" expiredMessage="HAPPY 36TH ANNUAL GENERAL ASSEMBLY KA TAM-AN!" class="hero-fade absolute -top-5 right-3 lg:-right-6" />
+      </div>
     </div>
   </section>
 
-  <section>
-    <SectionBand title="LATEST NEWS" />
-    <div class="mx-auto grid max-w-[1100px] gap-x-6 gap-y-14 px-5 py-12 md:grid-cols-2 lg:grid-cols-3">
-      <NewsCard title="KAMUSTAHAN KA TAM-AN CONTINUES TO SERVE KA TAM-AN MEMBERS" href="/kamustahan/" image={n1} alt="Kamustahan Ka Tam-an activity with members">
-        <p>Ang goal ng activity na ito ay kumustahin ang kanilang membership journey sa ating Kooperatiba, pakinggan ang kanilang experiences, feedback, suggestions, at mas maintindihan ang kanilang mga pangangailangan. Isa rin itong pagkakataon para ma-remind sila sa mga benefits, responsibilities, at value ng pagiging bahagi ng ating Kooperatiba.</p>
-      </NewsCard>
-      <NewsCard title="EMPLOYEE'S SPORTSFEST IGNITES ITS FIRST STRETCH" href="/sportfest/" image={n2} alt="Employees at the Ka Tam-an Sportsfest trainings">
-        <p>Behind every great game is days of dedication, teamwork, and preparation. The trainings and try-outs for the 𝟑𝐫𝐝 𝐊𝐚 𝐓𝐚𝐦-𝐚𝐧 𝐒𝐩𝐨𝐫𝐭𝐬𝐟𝐞𝐬𝐭 𝟐𝟎𝟐𝟔 have officially begun, bringing out the true spirit of camaraderie and excellence across our community.</p>
-      </NewsCard>
-      <NewsCard title="LEGACY SAVERS LAB COOP STRENGTHEN ITS OPERATIONS BY ONE-ON-ONE PMES" href="/lc-pmes/" image={n3} alt="Legacy Savers one-on-one PMES session">
-        <p>Legacy Savers visited Quezon, Solano and Solano West Elementary School, connecting with community members through one-on-one PMES sessions on the cooperative’s savings and deposit products for their children and families.</p>
-      </NewsCard>
-      <NewsCard title="OATH TAKING CEREMONY OF NEWLY APPOINTED COMMITTEE OFFICERS" href="/news-oath/" image={n4} alt="Newly appointed committee officers taking their oath">
-        <p>Our cooperative’s newly appointed officers of the Education and Training Comittee, Ethics Committee, Mediation and Conciliation Committee, Gender and Development Committee, and Committee on Social Responsibility formally took their oath today, April 25, 2026, at Tam-an Mt. Resort and Hotel, Busilac, Bayombong, Nueva Vizcaya.</p>
-      </NewsCard>
-      <NewsCard title="HAPPY 35TH ANNUAL GENERAL ASSEMBLY" href="/news-35thga/" image={n5} alt="Members at the 35th Annual General Assembly">
-        <p>A meaningful celebration of unity, growth, and shared purpose marked our 35th Annual General Assembly.</p>
-      </NewsCard>
-      <NewsCard title="STRENGTHENING PARTNERSHIPS, EMPOWERING COMMUNITIES" href="/news-dswd/" image={n6} alt="TAM-AN BMPC partnership signing">
-        <p>It’s official! Our 𝐓𝐀𝐌-𝐀𝐍 𝐄𝐕𝐄𝐍𝐓𝐒 𝐏𝐋𝐀𝐂𝐄 𝐀𝐍𝐃 𝐇𝐎𝐓𝐄𝐋 is now open!</p>
-        <p>From breathtaking views to unparalleled service, your new home away from home is finally here. Come experience your best memories with us!</p>
-      </NewsCard>
-      <NewsCard title="TAM-AN EVENTS PLACE AND HOTEL IS NOW OPEN!" href="/2nd-community-support-program-at-nueva-vizcaya/" image={n7} alt="TAM-AN Events Place and Hotel">
-        <p>It’s official! Our 𝐓𝐀𝐌-𝐀𝐍 𝐄𝐕𝐄𝐍𝐓𝐒 𝐏𝐋𝐀𝐂𝐄 𝐀𝐍𝐃 𝐇𝐎𝐓𝐄𝐋 is now open!</p>
-        <p>From breathtaking views to unparalleled service, your new home away from home is finally here. Come experience your best memories with us!</p>
-      </NewsCard>
-      <NewsCard title="KA TAM-AN FIELD TRIP AND STUDY TOUR" href="/tam-an-school-support-program-grants-three-schools-in-benguet-with-brand-new-school-equipment-2/" image={n8} alt="Participants of the Ka Tam-an field trip and study tour">
-        <p>Participants had an unforgettable time filled with picture-taking, laughter, shared meals, and new friendships formed along the journey. Beyond the fun and excitement, they also gained valuable insights into the cooperative’s programs, activities, and allied businesses.</p>
-      </NewsCard>
-      <NewsCard title="NEW FACE OF OUR TAM-AN OILS!" href="/tam-an-bmpc-receives-4-prestigious-awards-from-natcco/" image={n9} alt="The new TAM-AN Oil gas station">
-        <p>Sa bawat biyahe ninyo—maikli man o malayo—lagi ninyong kasama ang TAM-AN OIL.</p>
-      </NewsCard>
+  <!-- C · Products and services (bento) -->
+  <section class="section-y" aria-labelledby="products-title">
+    <div class="container-site">
+      <div data-reveal>
+        <p class="eyebrow">Products and services</p>
+        <!-- ✎ brief copy -->
+        <h2 id="products-title" class="display-lg mt-3 max-w-2xl">Financial services for every stage of life.</h2>
+      </div>
+      <ul class="mt-12 grid gap-4 md:grid-cols-6 md:grid-rows-[auto_auto]">
+        <li class="card card-hover group relative overflow-hidden md:col-span-4 md:row-span-2" data-reveal style="--i:0">
+          <div class="grid h-full md:grid-cols-[1fr_0.9fr]">
+            <div class="flex flex-col p-7 lg:p-9">
+              <span class="grid size-12 place-items-center rounded-2xl bg-blue-700 text-white"><Icon name="banknote" class="size-6" /></span>
+              <h3 class="mt-6 font-display text-2xl font-bold lg:text-[1.75rem]"><a href="/product-services-2/" class="after:absolute after:inset-0">Cash &amp; Loans</a></h3>
+              <p class="mt-3 text-body">Get to your goals faster. Turn your dreams into reality through our different kinds of loan product.</p>
+              <p class="mt-5 text-sm text-muted">Regular, Business, Vehicle, Housing, Agricultural, Bayanihan and more.</p>
+              <span class="link-arrow mt-auto pt-8" aria-hidden="true">Explore loans<Icon name="arrow-right" class="size-4" /></span>
+            </div>
+            <div class="relative hidden overflow-hidden md:block">
+              <Image src={imgLoans} alt="" widths={[400, 700]} sizes="30vw" class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-105" />
+            </div>
+          </div>
+        </li>
+        <li class="card card-hover group relative overflow-hidden md:col-span-2" data-reveal style="--i:1">
+          <div class="flex h-full flex-col p-7">
+            <div class="flex items-start justify-between">
+              <span class="grid size-12 place-items-center rounded-2xl bg-blue-50 text-blue-700"><Icon name="piggy-bank" class="size-6" /></span>
+              <Image src={imgSavings} alt="" widths={[160, 320]} sizes="96px" class="-mr-2 -mt-2 size-24 object-contain transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105" />
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold"><a href="/savings-product/" class="after:absolute after:inset-0">Savings</a></h3>
+            <p class="mt-2 text-[15px] text-body">Our savings account products provide convenience in savings, managing, monitoring finances and growing your funds.</p>
+            <span class="link-arrow mt-auto pt-6" aria-hidden="true">Compare savings<Icon name="arrow-right" class="size-4" /></span>
+          </div>
+        </li>
+        <li class="card card-hover group relative overflow-hidden md:col-span-2" data-reveal style="--i:2">
+          <div class="flex h-full flex-col p-7">
+            <div class="flex items-start justify-between">
+              <span class="grid size-12 place-items-center rounded-2xl bg-blue-50 text-blue-700"><Icon name="heart-pulse" class="size-6" /></span>
+              <Image src={imgBenefits} alt="" widths={[160, 320]} sizes="96px" class="-mr-2 -mt-2 size-24 rounded-xl object-contain transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold"><a href="/member-benefits/" class="after:absolute after:inset-0">Member Benefits</a></h3>
+            <p class="mt-2 text-[15px] text-body">We value health care for our coop members and secure their savings.</p>
+            <span class="link-arrow mt-auto pt-6" aria-hidden="true">See benefits<Icon name="arrow-right" class="size-4" /></span>
+          </div>
+        </li>
+        <li class="group relative overflow-hidden rounded-[var(--radius-card)] bg-navy-950 text-white md:col-span-6" data-reveal style="--i:3">
+          <div class="grid items-center md:grid-cols-[1.2fr_1fr]">
+            <div class="p-7 lg:p-9">
+              <span class="grid size-12 place-items-center rounded-2xl bg-white/10 text-gold-500"><Icon name="store" class="size-6" /></span>
+              <h3 class="mt-5 font-display text-2xl font-bold !text-white"><a href="/allied-businesses/" class="after:absolute after:inset-0">Allied Businesses</a></h3>
+              <p class="mt-2 max-w-lg text-white/80">Secure your savings, avoid taking a risk and get secured. Avail our allied businesses.</p>
+              <p class="mt-4 text-sm text-white/60">Tam-an Mt. Resort and Hotel · Legacy Savers · Agri-tech Tourism and Training Center · Construction and Supply · Tomas Damayan Foundation · Tam-an OIl · Events Place and Hotel</p>
+              <span class="link-arrow mt-6 !text-gold-500" aria-hidden="true">Visit our allied businesses<Icon name="arrow-right" class="size-4" /></span>
+            </div>
+            <div class="relative hidden h-full min-h-56 md:block">
+              <Image src={imgAllied} alt="" widths={[500, 900]} sizes="40vw" class="absolute inset-0 size-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/30 to-transparent"></div>
+            </div>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <section>
-    <SectionBand title="PRODUCT AND SERVICES" />
-    <div class="mx-auto grid max-w-[1100px] gap-12 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
-      <ServiceCard title="Cash & Loans" text="Get to your goals faster. Turn your dreams into reality through our different kinds of loan product." href="/product-services-2/" icon={icLoans} />
-      <ServiceCard title="Savings" text="Our savings account products provide convenience in savings, managing, monitoring finances and growing your funds." href="/savings-product/" icon={icSavings} />
-      <ServiceCard title="Allied Businesses" text="Secure your savings, avoid taking a risk and get secured. Avail our allied businesses." href="/allied-businesses/" icon={icAllied} />
-      <ServiceCard title="Member Benefits" text="We value health care for our coop members and secure their savings." href="/member-benefits/" icon={icBenefits} />
+  <!-- D · Loan calculator -->
+  <section class="section-y bg-gradient-to-b from-ivory via-blue-50 to-ivory" aria-label="Loan calculator">
+    <div class="container-site">
+      <div data-reveal><LoanCalculator /></div>
     </div>
   </section>
 
-  <BgSection image={bgCalc} overlay="rgba(0,0,0,0.35)" class="py-10">
-    <div class="mx-auto max-w-[1100px] px-5">
-      <div class="bg-white/60 px-6 py-6 text-center">
-        <a href="https://tbmpc-loans.base44.app" class="inline-block bg-button px-5 py-2 text-sm font-medium text-white hover:bg-nav">CALCULATE</a>
-        <h2 class="mt-4 text-lg md:text-2xl font-semibold">Sample Calculate your Loan Package<br />according to your budget and desired loan product!</h2>
+  <!-- E · Why become a member -->
+  <section class="section-y" aria-labelledby="why-title">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div class="relative" data-reveal="mask">
+        <Image src={aboutPhoto} alt="The founding members of Tam-an Banaue Multipurpose Cooperative" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 45vw, 100vw" class="aspect-[4/3] w-full rounded-[var(--radius-card)] object-cover grayscale-[20%]" />
+        <figure class="absolute -bottom-8 right-4 max-w-xs rounded-2xl bg-navy-950 p-5 text-white shadow-[var(--shadow-lift)] sm:right-8">
+          <blockquote class="font-display text-lg font-semibold leading-snug">“Let’s Build a Better Future Together”</blockquote>
+          <figcaption class="mt-2 text-[13px] text-white/70">TAM-AN BMPC tagline</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div data-reveal>
+          <p class="eyebrow">Membership</p>
+          <!-- ✎ heading (navigation wording) -->
+          <h2 id="why-title" class="display-lg mt-3">Why become a Ka Tam-an member?</h2>
+          <p class="mt-5 text-body">Known for its tagline “Let’s Build a Better Future Together”, Tam-an BMPC manifests its commitment to the community in its brand of helping one another without regard to borders, ethnicity, or differences in beliefs, no matter how insurmountable the problems seem.</p>
+        </div>
+        <ol class="mt-8 grid gap-4">
+          <li class="card flex gap-4 p-5" data-reveal style="--i:0">
+            <span class="num grid size-10 shrink-0 place-items-center rounded-full bg-blue-700 font-display font-bold text-white">1</span>
+            <div>
+              <h3 class="font-display text-lg font-bold">Own a share of the cooperative</h3>
+              <p class="mt-1 text-[15px] text-body">Initial subscription of share capital is P100 for Associate members. Minimum share capital of P5,000 qualifies for a Regular membership</p>
+              <a href="/paid-up-share-capital/" class="link-arrow mt-2 text-sm">Paid-up Share Capital<Icon name="arrow-right" class="size-4" /></a>
+            </div>
+          </li>
+          <li class="card flex gap-4 p-5" data-reveal style="--i:1">
+            <span class="num grid size-10 shrink-0 place-items-center rounded-full bg-blue-700 font-display font-bold text-white">2</span>
+            <div>
+              <h3 class="font-display text-lg font-bold">Save and borrow as a member</h3>
+              <!-- ✎ summary line (facts from the product pages) -->
+              <p class="mt-1 text-[15px] text-body">Savings deposits from an initial deposit of P100.00, and loan products for personal, business, farming, housing and vehicle needs.</p>
+              <a href="/product-services/" class="link-arrow mt-2 text-sm">Products and services<Icon name="arrow-right" class="size-4" /></a>
+            </div>
+          </li>
+          <li class="card flex gap-4 p-5" data-reveal style="--i:2">
+            <span class="num grid size-10 shrink-0 place-items-center rounded-full bg-blue-700 font-display font-bold text-white">3</span>
+            <div>
+              <h3 class="font-display text-lg font-bold">Lifetime benefits</h3>
+              <p class="mt-1 text-[15px] text-body">Member is entitled to a LIFETIME HOSPITALIZATION BENEFIT upon reaching the required minimum balance of P5,000 for at least thirty (30) days before hospitalization admission</p>
+              <a href="/member-benefits/" class="link-arrow mt-2 text-sm">Member benefits<Icon name="arrow-right" class="size-4" /></a>
+            </div>
+          </li>
+        </ol>
+        <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+          <a href={site.memberCta.href} class="btn btn-primary">Register online<Icon name="arrow-right" class="size-4" /></a>
+          <a href="/faqs/" class="btn btn-outline">Membership FAQs</a>
+        </div>
       </div>
     </div>
-  </BgSection>
+  </section>
 
-  <BgSection image={bgAbout} class="py-12">
-    <div class="mx-auto grid max-w-[1290px] items-center gap-10 px-5 lg:grid-cols-2">
-      <Image src={aboutPhoto} alt="The founding members of Tam-an Banaue Multipurpose Cooperative" widths={[640, 1024]} sizes="(min-width: 1024px) 50vw, 100vw" class="w-full h-auto" />
-      <div class="text-white">
-        <h2 class="text-3xl md:text-[35px] font-semibold !text-white">About Us</h2>
-        <p class="mt-5 text-sm leading-relaxed">The story of Tam-an Banaue Multipurpose Cooperative is one of hard work and resilience in the midst of inundating trials. From its humble beginnings in the mountains of Banaue, it now stands as one with cooperatives at the pinnacle of success.Known for its tagline “Let’s Build a Better Future Together”, Tam-an BMPC manifests its commitment to the community in its brand of helping one another without regard to borders, ethnicity, or differences in beliefs, no matter how insurmountable the problems seem.</p>
-        <a href="/about-us/" class="mt-8 inline-block bg-button px-5 py-2.5 text-sm font-medium text-white hover:bg-nav">READ MORE<span class="sr-only">: About Us</span></a>
+  <!-- F · Impact and credibility (figures as published on tam-an.coop) -->
+  <section class="section-y bg-white" aria-labelledby="impact-title">
+    <div class="container-site">
+      <SectionHeading id="impact-title" eyebrow="Our growth in numbers" title="Three decades of growing together" lede="As published on tam-an.coop, August 2026." action={{ label: 'Our story', href: '/about-us/' }} />
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatTile value="437,183" label="Ka Tam-an members as of August 2026" icon="users" tone="navy" size="lg" class="sm:col-span-2 lg:row-span-2" i={0} />
+        <StatTile value="35" label="Years in service" icon="calendar" i={1} />
+        <StatTile value="85" label="Branches" icon="map-pin" i={2} />
+        <StatTile value="9.6" label="Assets in billions" icon="banknote" tone="gold" i={3} />
+        <StatTile value="81,279" label="Regular members" icon="users" i={4} />
+      </div>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <StatTile value="254,492" label="Associate members" i={5} />
+        <StatTile value="101,412" label="Legacy Savers members" i={6} />
+      </div>
+
+      <ul class="mt-16 grid gap-4 md:grid-cols-3">
+        {[
+          { img: imgAwards, title: 'Awards received', href: '/awards-received/', cta: 'View Awards' },
+          { img: imgBoard, title: 'THE BOARD OF DIRECTORS', href: '/about-us/#leadership', cta: 'Meet the board' },
+          { img: imgHiring, title: 'We are hiring', href: '/hiring/', cta: 'Check Vacancies' },
+        ].map((c, i) => (
+          <li class="card card-hover group relative overflow-hidden" data-reveal style={`--i:${i}`}>
+            <div class="overflow-hidden"><Image src={c.img} alt="" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 100vw" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+            <div class="flex items-center justify-between gap-3 p-5">
+              <h3 class="font-display text-lg font-bold"><a href={c.href} class="after:absolute after:inset-0">{c.title}</a></h3>
+              <span class="link-arrow text-sm" aria-hidden="true">{c.cta}<Icon name="arrow-right" class="size-4" /></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- G · Savings products -->
+  <section class="section-y" aria-labelledby="savings-title">
+    <div class="container-site">
+      <SectionHeading id="savings-title" eyebrow="Savings deposit products" title="Compare our savings at a glance" lede="At TAM-AN BMPC, we put emphasis on the importance of saving for our future needs and dreams." action={{ label: 'All savings products', href: '/savings-product/' }} />
+      <div class="mt-12"><SavingsCards rows={savings} /></div>
+    </div>
+  </section>
+
+  <!-- H · Branch network -->
+  <section class="section-y pt-0" aria-labelledby="branches-title">
+    <div class="container-site">
+      <div class="relative overflow-hidden rounded-[2rem] bg-blue-700 p-8 text-white sm:p-12 lg:p-16" data-reveal>
+        <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full border-[48px] border-white/5"></div>
+        <div class="relative grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
+          <div>
+            <p class="eyebrow !text-gold-500">Branch network</p>
+            <h2 id="branches-title" class="display-lg mt-3 !text-white">Find a branch near you</h2>
+            <p class="mt-4 text-lg text-white/85"><span class="num font-bold text-white">85</span> branches across 12 provinces, with the Business Operations Head Office in Solano, Nueva Vizcaya.</p>
+            <a href="/contact_us2/" class="btn btn-gold mt-8">Browse all branches<Icon name="arrow-right" class="size-4" /></a>
+          </div>
+          <ul class="flex flex-wrap gap-2" aria-label="Provinces">
+            {provinces.map((p) => (
+              <li><a href={`/contact_us2/#${slug(p)}`} class="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-[15px] font-medium text-white ring-1 ring-white/20 transition-colors duration-200 hover:bg-white hover:text-blue-700"><Icon name="map-pin" class="size-4" />{p}</a></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
-  </BgSection>
+  </section>
+
+  <!-- I · News -->
+  <section class="section-y bg-white" aria-labelledby="news-title">
+    <div class="container-site">
+      <SectionHeading id="news-title" eyebrow="Latest news" title="News and announcements" action={{ label: 'All news', href: '/news/' }} />
+      <div class="mt-12 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+        <article class="group relative" data-reveal>
+          <div class="overflow-hidden rounded-[var(--radius-card)]"><Image src={news[0].image} alt={news[0].alt} widths={[600, 900, 1200]} sizes="(min-width: 1024px) 55vw, 100vw" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+          <p class="eyebrow mt-6">Featured</p>
+          <h3 class="mt-2 font-display text-2xl font-bold leading-tight"><a href={news[0].href} class="after:absolute after:inset-0 group-hover:text-blue-700">{news[0].title}</a></h3>
+          <p class="mt-3 line-clamp-3 text-body">{news[0].text}</p>
+        </article>
+        <ul class="grid content-start gap-6">
+          {news.slice(1).map((n, i) => (
+            <li data-reveal style={`--i:${i + 1}`}>
+              <article class="group relative grid grid-cols-[112px_1fr] gap-4 sm:grid-cols-[160px_1fr]">
+                <div class="overflow-hidden rounded-2xl"><Image src={n.image} alt={n.alt} widths={[200, 320]} sizes="160px" class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+                <div>
+                  <h3 class="font-display text-[1.0625rem] font-bold leading-snug"><a href={n.href} class="after:absolute after:inset-0 group-hover:text-blue-700">{n.title}</a></h3>
+                  <p class="mt-2 line-clamp-2 text-sm text-muted">{n.text}</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- J · Community stories and member resources (existing pages; no invented testimonials) -->
+  <section class="section-y" aria-labelledby="stories-title">
+    <div class="container-site">
+      <SectionHeading id="stories-title" eyebrow="Community" title="Stories, answers and Ka Tam-an knowledge" />
+      <SearchBar id="home-search" class="mt-8 max-w-2xl" />
+      <ul class="mt-12 grid gap-4 md:grid-cols-3">
+        {[
+          { title: 'Testimonials', text: 'Providing 100% Customer care, We hear from our Members', href: '/testimony/', img: wTesti, icon: 'message' as const },
+          { title: 'FAQs', text: 'Frequently Asked Ka Tam-an Questions', href: '/faqs/', img: wFaq, icon: 'help' as const },
+          { title: 'Trivias', text: 'Kaalaman sa ating Kooperatiba.', href: '/trivias/', img: wTrivia, icon: 'sprout' as const },
+        ].map((c, i) => (
+          <li class="group relative isolate overflow-hidden rounded-[var(--radius-card)] bg-navy-950" data-reveal style={`--i:${i}`}>
+            <Image src={c.img} alt="" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-30 transition duration-700 group-hover:scale-105 group-hover:opacity-40" />
+            <div class="flex min-h-64 flex-col p-7 text-white">
+              <span class="grid size-11 place-items-center rounded-full bg-white/10 text-gold-500"><Icon name={c.icon} class="size-5" /></span>
+              <h3 class="mt-auto pt-10 font-display text-2xl font-bold !text-white"><a href={c.href} class="after:absolute after:inset-0">{c.title}</a></h3>
+              <p class="mt-2 text-white/80">{c.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- K · Final CTA (✎ brief copy) -->
+  <CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'Find a branch', href: '/contact_us2/' }} />
 </BaseLayout>

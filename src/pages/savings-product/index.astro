@@ -1,35 +1,46 @@
 ---
-// /savings-product/: verbatim from the live page (WP page 488).
+// /savings-product/: live h1, intro and the four product tiles (WP page 488), then a comparison built from each
+// product's own published features.
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ListingIntro from '../../components/ListingIntro.astro';
-import bg from '../../assets/listings/2026-04-HEAD-OOFFICE-BUILDING-1-scaled.jpg';
+import PageHeader from '../../components/PageHeader.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import SavingsCards from '../../components/SavingsCards.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { wpImage } from '../../lib/content';
+import { getSavingsRows } from '../../lib/savings';
 import { breadcrumb } from '../../lib/schema';
+import { site } from '../../data/site';
 const items = [
   { href: '/regular-saving-deposit/', label: 'REGULAR SAVINGS', src: 'New-Project-24-1.png' },
   { href: '/pangarap-saving-deposit/', label: 'PANGARAP SAVINGS', src: 'New-Project-25-1.png' },
   { href: '/paid-up-share-capital/', label: 'SHARE CAPITAL', src: 'New-Project-26-1.png' },
   { href: '/time-deposit/', label: 'TIME DEPOSIT', src: '2026-PUBMATS-1-1.png' },
 ].map((i) => ({ ...i, img: wpImage(`https://tam-an.coop/wp-content/uploads/2026/04/${i.src}`) }));
+const rows = (await getSavingsRows()).filter((r) => items.some((i) => i.href === r.href));
 const url = new URL('/savings-product/', Astro.site).href;
 ---
 <BaseLayout title="SAVINGS PRODUCT – TAM-AN BMPC" path="/savings-product/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'SAVINGS DEPOSIT PRODUCTS')]}>
-  <ListingIntro title="SAVINGS DEPOSIT PRODUCTS" color="#1B07F9" intro="At TAM-AN BMPC, we put emphasis on the importance of saving for our future needs and dreams. It is for this reason that we offer various savings and deposit products which you can choose from depending on your needs." />
-  <div class="relative isolate mt-8 mb-14">
-    <Image src={bg} alt="" widths={[800, 1600, 2560]} sizes="100vw" loading="eager" class="absolute inset-0 -z-10 size-full object-cover" aria-hidden="true" />
-    <span class="absolute inset-0 -z-10 bg-white/50"></span>
-  <ul class="grid grid-cols-2 md:grid-cols-4">
-    {items.map((i) => (
-      <li>
-        <a href={i.href} class="group block">
-          <span class="block px-4 py-6 md:px-8 md:py-10">
-            <Image src={i.img} alt="" loading="eager" widths={[300, 600]} sizes="(min-width: 768px) 25vw, 50vw" class="mx-auto aspect-square w-full max-w-[300px] object-contain transition-transform group-hover:scale-[1.03]" />
-          </span>
-          <span class="block bg-[#BED9FF] px-2 py-3 text-center text-sm font-semibold text-ink md:text-[22px]"><span class="leading-tight">{i.label}</span></span>
-        </a>
-      </li>
-    ))}
-  </ul>
-  </div>
+  <PageHeader title="SAVINGS DEPOSIT PRODUCTS" lede="At TAM-AN BMPC, we put emphasis on the importance of saving for our future needs and dreams. It is for this reason that we offer various savings and deposit products which you can choose from depending on your needs." crumbs={[{ label: 'Products & Services', href: '/product-services/' }, { label: 'Savings products' }]} />
+
+  <section class="section-y">
+    <ul class="container-site grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {items.map((i, n) => (
+        <li class="card card-hover group relative overflow-hidden" data-reveal={n < 4 ? undefined : ''} style={`--i:${n}`}>
+          <div class="bg-gradient-to-b from-blue-50 to-white p-5 sm:p-8"><Image src={i.img} alt="" loading="eager" widths={[240, 480]} sizes="(min-width: 1024px) 22vw, 42vw" class="mx-auto aspect-square w-full max-w-[260px] object-contain transition-transform duration-500 group-hover:scale-105" /></div>
+          <h2 class="flex items-center justify-between gap-2 border-t border-line px-5 py-4 font-display text-[15px] font-bold sm:text-lg"><a href={i.href} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{i.label}</a><Icon name="arrow-right" class="size-4 shrink-0 text-blue-700 transition-transform group-hover:translate-x-1" /></h2>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section-y bg-white" aria-labelledby="compare-title">
+    <div class="container-site">
+      <SectionHeading id="compare-title" eyebrow="At a glance" title="Compare rates and balances" lede="Taken from each product’s published details." />
+      <div class="mt-10"><SavingsCards rows={rows} /></div>
+      <p class="mt-8 text-sm text-muted">For kids and young savers, see <a href="/legacy-savers/" class="font-semibold text-blue-700 underline underline-offset-4">Legacy Savers</a>.</p>
+    </div>
+  </section>
+  <CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'Find a branch', href: '/contact_us2/' }} />
 </BaseLayout>

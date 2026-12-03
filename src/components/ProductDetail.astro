@@ -1,0 +1,151 @@
+---
+// Loan / savings product page (redesign template, brief §10.1): breadcrumb → overview → published rate & term →
+// one card per published section (Qualifications, Requirements, Interest rate…) → rate matrix → estimator (loans)
+// → related products → CTA. Every product string is verbatim from its live page; only UI labels are new.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import PageHeader from './PageHeader.astro';
+import PostByline from './PostByline.astro';
+import LoanCalculator from './LoanCalculator.astro';
+import CtaBand from './CtaBand.astro';
+import type { Crumb } from './Breadcrumbs.astro';
+import { getProducts, wpImage, type Product } from '../lib/content';
+import { calcLoans } from '../data/loanCalculator';
+import { site } from '../data/site';
+
+interface Props { entry: Product }
+const { entry } = Astro.props;
+const d = entry.data;
+const slug = d.path.slice(1, -1);
+const isLoan = d.kind === 'loan';
+
+// Parent listing, from the page's own back link (Legacy Savers kids' accounts go back to /legacy-savers/).
+const parent: Crumb = isLoan ? { label: 'Cash and loans', href: '/product-services-2/' }
+  : d.back.href === '/legacy-savers/' ? { label: 'Legacy Savers', href: '/legacy-savers/' }
+  : { label: 'Savings products', href: '/savings-product/' };
+const crumbs: Crumb[] = [{ label: 'Products & Services', href: '/product-services/' }, parent, { label: d.heroTitle ?? d.title }];
+
+// Group the flat feature list under its published headings.
+const sections: { heading: string; items: string[] }[] = [];
+for (const f of d.features) {
+  if (f.heading) sections.push({ heading: f.text, items: [] });
+  else (sections.at(-1) ?? (sections.push({ heading: '', items: [] }), sections[0])).items.push(f.text);
+}
+const sectionIcon = (h: string) => /QUALIF/i.test(h) ? 'shield' : /REQUIRE/i.test(h) ? 'file-text' : /INTEREST/i.test(h) ? 'banknote' : /BALANCE/i.test(h) ? 'piggy-bank' : 'info';
+
+const inCalculator = isLoan && calcLoans.some((c) => c.slug === slug);
+
+// Related: same kind and same listing first, then the rest; three cards.
+const siblings = (await getProducts(d.kind)).filter((p) => p.data.path !== d.path);
+const related = [...siblings.filter((p) => p.data.back.href === d.back.href), ...siblings.filter((p) => p.data.back.href !== d.back.href)].slice(0, 3);
+const relatedLine = (p: Product) => p.data.kind === 'loan' ? p.data.subheading
+  : p.data.features[p.data.features.findIndex((f) => /INTEREST RATE/i.test(f.text) && f.heading) + 1]?.text;
+---
+<PageHeader title={d.heroTitle ?? d.title} eyebrow={d.heroTitle ? d.title : undefined} lede={d.subheading} crumbs={crumbs}>
+  {inCalculator && <a href="#calculator" class="btn btn-primary"><Icon name="calculator" class="size-4" />Estimate payments</a>}
+  <a href={site.memberCta.href} class:list={['btn', inCalculator ? 'btn-outline' : 'btn-primary']}>{site.memberCta.label}<Icon name="arrow-right" class="size-4" /></a>
+  <a href="/contact_us2/" class="btn btn-outline">Ask a branch</a>
+  {d.imageUrl && (
+    <div slot="media" class="relative mx-auto w-full max-w-md lg:max-w-none">
+      {d.ribbon && <span class="absolute -top-3 left-5 z-10 inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3.5 py-1.5 text-[13px] font-bold uppercase tracking-wide text-navy-950 shadow-[var(--shadow-card)]"><Icon name="award" class="size-4" />{d.ribbon}</span>}
+      <Image src={wpImage(d.imageUrl)} alt={d.title} widths={[400, 640, 900]} sizes="(min-width: 1024px) 40vw, (min-width: 448px) 448px, 100vw" loading="eager" fetchpriority="high" class="h-auto w-full rounded-[var(--radius-card)] shadow-[var(--shadow-lift)]" />
+    </div>
+  )}
+</PageHeader>
+
+<PostByline byline={d.byline} categorySlug={d.categorySlug} pubDate={d.pubDate} />
+
+<div class="container-site grid gap-10 py-12 lg:grid-cols-[1fr_20rem] lg:gap-14 lg:py-16">
+  <div class="min-w-0">
+    {(d.price || d.period) && (
+      <dl class="grid gap-4 sm:grid-cols-2" data-reveal>
+        {d.price && (
+          <div class="rounded-[var(--radius-card)] bg-navy-950 p-6 text-white">
+            <dt class="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-white/70"><Icon name="banknote" class="size-4 text-gold-500" />{isLoan ? 'Interest rate' : 'Rate'}</dt>
+            <dd class="num mt-3 font-display text-2xl font-bold leading-snug">{d.price}</dd>
+          </div>
+        )}
+        {d.period && (
+          <div class="card p-6">
+            <dt class="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-muted"><Icon name="calendar" class="size-4 text-blue-700" />Term</dt>
+            <dd class="num mt-3 font-display text-2xl font-bold leading-snug text-navy-900">{d.period}</dd>
+          </div>
+        )}
+      </dl>
+    )}
+
+    <div class:list={['grid gap-4', (d.price || d.period) && 'mt-6', sections.length > 1 && isLoan && 'md:grid-cols-2']}>
+      {sections.map((s, i) => (
+        <section class="card p-6 sm:p-7" aria-labelledby={`sec-${i}`} data-reveal style={`--i:${i}`}>
+          <div class="flex items-center gap-3">
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon name={sectionIcon(s.heading)} class="size-5" /></span>
+            <h2 id={`sec-${i}`} class="text-lg font-bold uppercase tracking-[0.02em] text-navy-900">{s.heading}</h2>
+          </div>
+          <ul class="mt-5 grid gap-3">
+            {s.items.map((t) => <li class="flex gap-3 text-[15px] leading-relaxed text-body"><Icon name="check-circle" class="mt-0.5 size-5 shrink-0 text-ok" />{t}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    {d.matrix && (
+      <section class="card mt-6 overflow-hidden" aria-labelledby="matrix-title" data-reveal>
+        <h2 id="matrix-title" class="px-6 pt-6 text-lg font-bold text-navy-900 sm:px-7">{d.matrix.title}</h2>
+        <div class="mt-4 overflow-x-auto">
+          <table class="num w-full min-w-[28rem] text-left text-[15px]">
+            <thead class="bg-blue-50 text-navy-900"><tr>{d.matrix.columns.map((c) => <th scope="col" class="px-6 py-3 font-semibold sm:px-7">{c}</th>)}</tr></thead>
+            <tbody>{d.matrix.rows.map((r) => <tr class="border-t border-line">{r.map((c, j) => j === 0 ? <th scope="row" class="px-6 py-3.5 font-medium text-body sm:px-7">{c}</th> : <td class="px-6 py-3.5 font-bold text-blue-700 sm:px-7">{c}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <p class="mt-10"><a href={d.back.href} class="link-arrow group"><Icon name="arrow-left" class="size-4 transition-transform group-hover:-translate-x-1" />{d.back.label}</a></p>
+  </div>
+
+  <aside class="grid content-start gap-4 lg:sticky lg:top-28" aria-label="Next steps">
+    <div class="card p-6">
+      <h2 class="font-display text-lg font-bold">How to avail</h2>
+      <ol class="mt-4 grid gap-4 text-[15px]">
+        <li class="flex gap-3"><span class="num grid size-7 shrink-0 place-items-center rounded-full bg-blue-700 text-[13px] font-bold text-white">1</span><span>Be a Ka Tam-an member. <a href={site.memberCta.href} class="font-semibold text-blue-700 underline underline-offset-4">Register online</a></span></li>
+        <li class="flex gap-3"><span class="num grid size-7 shrink-0 place-items-center rounded-full bg-blue-700 text-[13px] font-bold text-white">2</span><span>Prepare the {isLoan ? 'qualifications and requirements' : 'details'} listed on this page.</span></li>
+        <li class="flex gap-3"><span class="num grid size-7 shrink-0 place-items-center rounded-full bg-blue-700 text-[13px] font-bold text-white">3</span><span>Visit or call your nearest branch. <a href="/contact_us2/" class="font-semibold text-blue-700 underline underline-offset-4">Find a branch</a></span></li>
+      </ol>
+    </div>
+    <div class="rounded-[var(--radius-card)] bg-gold-100 p-6 ring-1 ring-gold-500/30">
+      <p class="flex items-center gap-2 font-semibold text-ink"><Icon name="phone" class="size-4 text-gold-700" />Questions?</p>
+      <p class="num mt-2 text-[15px] text-body">{site.topbarPhone}</p>
+      <a href="/faqs/" class="link-arrow mt-3 text-sm">Read the FAQs<Icon name="arrow-right" class="size-4" /></a>
+    </div>
+  </aside>
+</div>
+
+{inCalculator && (
+  <section class="bg-gradient-to-b from-ivory via-blue-50 to-ivory pb-16" aria-label="Loan calculator">
+    <div class="container-site" data-reveal><LoanCalculator initial={slug} /></div>
+  </section>
+)}
+
+{related.length > 0 && (
+  <section class="section-y bg-white" aria-labelledby="related-title">
+    <div class="container-site">
+      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <h2 id="related-title" class="display-md">{isLoan ? 'Other loan products' : 'Other savings products'}</h2>
+        <a href={parent.href} class="link-arrow">See all<Icon name="arrow-right" class="size-4" /></a>
+      </div>
+      <ul class="mt-8 grid gap-4 md:grid-cols-3">
+        {related.map((p, i) => (
+          <li class="card card-hover group relative flex flex-col p-6" data-reveal style={`--i:${i}`}>
+            <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon name={isLoan ? 'banknote' : 'piggy-bank'} class="size-5" /></span>
+            <h3 class="mt-5 font-display text-lg font-bold"><a href={p.data.path} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{p.data.title}</a></h3>
+            {relatedLine(p) && <p class="mt-2 line-clamp-3 text-[15px] text-muted">{relatedLine(p)}</p>}
+            {p.data.price && <p class="num mt-4 text-sm font-semibold text-blue-700">{p.data.price}</p>}
+            <span class="link-arrow mt-auto pt-6 text-sm" aria-hidden="true">View details<Icon name="arrow-right" class="size-4" /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'Find a branch', href: '/contact_us2/' }} />

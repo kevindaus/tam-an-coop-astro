@@ -1,12 +1,14 @@
 ---
-// Blocksy post meta line: author / date / category (verbatim). Author archives are 301'd, so the author is plain text.
-interface Props { byline?: { author?: string; date?: string; category?: string }; categorySlug: string; pubDate: Date }
-const { byline, categorySlug, pubDate } = Astro.props;
+// Post meta line: author / date / category (verbatim from the Blocksy byline). Author archives are 301'd, so the
+// author is plain text.
+import Icon from './Icon.astro';
+interface Props { byline?: { author?: string; date?: string; category?: string }; categorySlug: string; pubDate: Date; class?: string }
+const { byline, categorySlug, pubDate, class: cls } = Astro.props;
 ---
 {byline && (
-  <ul class="mx-auto flex max-w-[750px] flex-wrap items-center gap-x-2 px-5 pt-8 text-xs font-semibold uppercase text-body">
-    {byline.author && <li>{byline.author}</li>}
-    {byline.date && <li class="before:mr-2 before:content-['/']"><time datetime={pubDate.toISOString()}>{byline.date}</time></li>}
-    {byline.category && <li class="before:mr-2 before:content-['/']"><a href={`/category/${categorySlug}/`} class="hover:text-nav">{byline.category}</a></li>}
+  <ul class:list={['flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-muted', cls ?? 'container-site pt-6']} aria-label="Post details">
+    {byline.author && <li class="inline-flex items-center gap-1.5"><Icon name="users" class="size-4" />{byline.author}</li>}
+    {byline.date && <li class="inline-flex items-center gap-1.5"><Icon name="calendar" class="size-4" /><time datetime={pubDate.toISOString()}>{byline.date}</time></li>}
+    {byline.category && <li><a href={`/category/${categorySlug}/`} class="inline-flex min-h-8 items-center rounded-full bg-blue-50 px-3 font-semibold text-blue-700 transition-colors hover:bg-blue-100">{byline.category}</a></li>}
   </ul>
 )}

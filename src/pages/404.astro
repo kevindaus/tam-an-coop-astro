@@ -1,12 +1,27 @@
 ---
-// Wording verbatim from the live WP 404 (2026-12-03). The search box is omitted until the search decision is made.
+// Wording verbatim from the live WP 404 (2026-12-03), plus the site search and the main hubs.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import SearchBar from '../components/SearchBar.astro';
+const links = [
+  { label: 'Products & Services', href: '/product-services/' },
+  { label: 'Cash and loans', href: '/product-services-2/' },
+  { label: 'Savings products', href: '/savings-product/' },
+  { label: 'Branches & contact', href: '/contact_us2/' },
+];
 ---
 <BaseLayout title="Page not found – TAM-AN BMPC" noindex>
-  <PageHero title="Oops! That page can’t be found." />
-  <section class="mx-auto max-w-[1290px] px-5 py-16 text-center">
-    <p>It looks like nothing was found at this location.</p>
-    <p class="mt-8"><a href="/" class="inline-flex rounded bg-button px-6 py-3 font-medium text-white">HOME</a></p>
+  <section class="relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-0 -z-10 size-[560px] -translate-x-1/2 rounded-full bg-blue-100/60 blur-3xl"></div>
+    <div class="container-text py-20 text-center lg:py-28">
+      <p class="num hero-fade font-display text-7xl font-extrabold tracking-tight text-blue-700/20" aria-hidden="true">404</p>
+      <h1 class="display-lg hero-fade mt-2 text-navy-900" style="--d:60ms">Oops! That page can’t be found.</h1>
+      <p class="lede hero-fade mt-4" style="--d:160ms">It looks like nothing was found at this location.</p>
+      <SearchBar id="nf-search" class="hero-fade mx-auto mt-10 max-w-xl" />
+      <p class="hero-fade mt-10" style="--d:300ms"><a href="/" class="btn btn-primary"><Icon name="home" class="size-4" />HOME</a></p>
+      <ul class="mt-10 flex flex-wrap justify-center gap-2">
+        {links.map((l) => <li><a href={l.href} class="inline-flex min-h-11 items-center rounded-full bg-white px-4 text-[15px] font-medium text-navy-900 ring-1 ring-line transition-colors hover:ring-blue-700">{l.label}</a></li>)}
+      </ul>
+    </div>
   </section>
 </BaseLayout>

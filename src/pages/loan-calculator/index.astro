@@ -1,0 +1,42 @@
+---
+// /loan-calculator/: NEW page (redesign). Estimator built only from each loan's published rate and term; the
+// interest method is unconfirmed (client), so both methods are shown and every figure is labelled an estimate.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LoanCalculator from '../../components/LoanCalculator.astro';
+import Notice from '../../components/Notice.astro';
+import Icon from '../../components/Icon.astro';
+import { getCalculatorLoans, OFFICIAL_CALCULATOR } from '../../lib/loans';
+import { breadcrumb } from '../../lib/schema';
+const loans = await getCalculatorLoans();
+const url = new URL('/loan-calculator/', Astro.site).href;
+---
+<BaseLayout title="Loan Calculator – TAM-AN BMPC" path="/loan-calculator/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'Loan calculator')]}>
+  <PageHeader title="Loan calculator" lede="Estimate monthly payments for TAM-AN BMPC loans, using the rates and terms published on each loan page." crumbs={[{ label: 'Products & Services', href: '/product-services/' }, { label: 'Loan calculator' }]} />
+  <section class="container-site py-12 lg:py-16">
+    <LoanCalculator headingLevel="h2" />
+    <Notice tone="info" title="How the two estimates differ" class="mt-8">
+      <p><strong>Add-on (flat):</strong> interest is charged on the full amount for the whole term, then the total is split into equal monthly payments. <strong>Diminishing balance:</strong> interest is charged only on the balance still owed, so it costs less overall. Ask your branch which method applies to your loan.</p>
+    </Notice>
+  </section>
+  <section class="section-y bg-white" aria-labelledby="rates-title">
+    <div class="container-site">
+      <h2 id="rates-title" class="display-md">Published rates and terms</h2>
+      <div class="card mt-8 overflow-x-auto">
+        <table class="w-full min-w-[36rem] text-left text-[15px]">
+          <thead class="bg-blue-50 text-navy-900"><tr><th scope="col" class="px-6 py-3 font-semibold">Loan</th><th scope="col" class="px-6 py-3 font-semibold">Interest rate</th><th scope="col" class="px-6 py-3 font-semibold">Term</th></tr></thead>
+          <tbody>
+            {loans.map((l) => (
+              <tr class="border-t border-line">
+                <th scope="row" class="px-6 py-3.5 font-semibold"><a href={l.href} class="text-blue-700 underline-offset-4 hover:underline">{l.title}</a></th>
+                <td class="num px-6 py-3.5 text-body">{l.rateText}</td>
+                <td class="num px-6 py-3.5 text-body">{l.termText}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm text-muted">Rice Loan and Emergency Loan are priced differently; see their pages. You can also use the <a href={OFFICIAL_CALCULATOR} rel="noopener" class="font-semibold text-blue-700 underline underline-offset-4">official TAM-AN loan calculator<Icon name="external" class="ml-1 inline size-3.5" /></a>.</p>
+    </div>
+  </section>
+</BaseLayout>

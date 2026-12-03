@@ -1,0 +1,24 @@
+---
+// Closing call-to-action band (navy, gold accent). Copy passed in by the page.
+import Icon from './Icon.astro';
+interface Props { title: string; text?: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } }
+const { title, text, primary, secondary } = Astro.props;
+---
+<section class="section-y">
+  <div class="container-site">
+    <div class="relative overflow-hidden rounded-[2rem] bg-navy-950 px-6 py-14 text-center sm:px-12 lg:py-20" data-reveal>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class="absolute -left-20 -top-24 size-80 rounded-full bg-blue-700/40 blur-3xl"></div>
+        <div class="absolute -bottom-32 -right-10 size-96 rounded-full bg-gold-500/20 blur-3xl"></div>
+      </div>
+      <div class="relative mx-auto max-w-2xl">
+        <h2 class="display-lg !text-white">{title}</h2>
+        {text && <p class="mt-5 text-lg text-white/80">{text}</p>}
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+          <a href={primary.href} class="btn btn-gold">{primary.label}<Icon name="arrow-right" class="size-4" /></a>
+          {secondary && <a href={secondary.href} class="btn btn-ghost-light">{secondary.label}</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,21 +1,35 @@
 ---
-// /product-services/: verbatim from the live page (WP page 1623).
+// /product-services/: hub page. Titles, texts and the h1 verbatim from the live page (WP page 1623).
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ListingIntro from '../../components/ListingIntro.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
-import icSavings from '../../assets/home/2025-08-Savings-Icon-1.png';
-import icLoans from '../../assets/home/2025-08-Cash-and-Loan-copy.png';
-import icBenefits from '../../assets/home/2025-08-Member-Benefits.png';
-import icAllied from '../../assets/home/2025-08-Allied-Business-Icon.png';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { breadcrumb } from '../../lib/schema';
+import { site } from '../../data/site';
 const url = new URL('/product-services/', Astro.site).href;
+const cards: { title: string; text: string; href: string; icon: IconName; span: string; dark?: boolean }[] = [
+  { title: 'Ka Tam-an 11 Quick Loans', text: 'Get to your goals faster. Turn your dreams into reality through our different kinds of loan product.', href: '/product-services-2/', icon: 'banknote', span: 'md:col-span-2', dark: true },
+  { title: 'Ka Tam-an Savings and Deposit Products', text: 'Our savings account products provide convenience in savings, managing, monitoring finances and growing your funds.', href: '/savings-product/', icon: 'piggy-bank', span: '' },
+  { title: 'Member Benefits', text: 'We value health care for our coop members and secure their savings.', href: '/member-benefits/', icon: 'heart-pulse', span: '' },
+  { title: 'Allied Businesses', text: 'Secure your savings, avoid taking a risk and get secured. Avail our allied businesses.', href: '/allied-businesses/', icon: 'store', span: 'md:col-span-2' },
+];
 ---
 <BaseLayout title="PRODUCT/SERVICES – TAM-AN BMPC" path="/product-services/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'PRODUCT AND SERVICES')]}>
-  <ListingIntro title="PRODUCT AND SERVICES" color="#0807F9" />
-  <div class="mx-auto grid max-w-[1140px] gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4">
-    <ServiceCard title="Ka Tam-an Savings and Deposit Products" text="Our savings account products provide convenience in savings, managing, monitoring finances and growing your funds." href="/savings-product/" icon={icSavings} />
-    <ServiceCard title="Ka Tam-an 11 Quick Loans" text="Get to your goals faster. Turn your dreams into reality through our different kinds of loan product." href="/product-services-2/" icon={icLoans} />
-    <ServiceCard title="Member Benefits" text="We value health care for our coop members and secure their savings." href="/member-benefits/" icon={icBenefits} />
-    <ServiceCard title="Allied Businesses" text="Secure your savings, avoid taking a risk and get secured. Avail our allied businesses." href="/allied-businesses/" icon={icAllied} />
-  </div>
+  <PageHeader title="PRODUCT AND SERVICES" crumbs={[{ label: 'Products & Services' }]}>
+    <a href="/loan-calculator/" class="btn btn-primary"><Icon name="calculator" class="size-4" />Loan calculator</a>
+    <a href={site.memberCta.href} class="btn btn-outline">{site.memberCta.label}</a>
+  </PageHeader>
+  <section class="section-y">
+    <ul class="container-site grid gap-4 md:grid-cols-4">
+      {cards.map((c, i) => (
+        <li class:list={['group relative flex flex-col p-7 lg:p-9', c.span, c.dark ? 'overflow-hidden rounded-[var(--radius-card)] bg-navy-950 text-white transition-transform duration-300 hover:-translate-y-1' : 'card card-hover']} data-reveal={i < 4 ? undefined : ''} style={`--i:${i}`}>
+          <span class:list={['grid size-12 place-items-center rounded-2xl', c.dark ? 'bg-white/10 text-gold-500' : 'bg-blue-50 text-blue-700']}><Icon name={c.icon} class="size-6" /></span>
+          <h2 class:list={['mt-6 font-display text-xl font-bold lg:text-2xl', c.dark && '!text-white']}><a href={c.href} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{c.title}</a></h2>
+          <p class:list={['mt-3 max-w-md', c.dark ? 'text-white/80' : 'text-body']}>{c.text}</p>
+          <span class:list={['link-arrow mt-auto pt-8', c.dark && '!text-gold-500']} aria-hidden="true">Read More<Icon name="arrow-right" class="size-4" /></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'Find a branch', href: '/contact_us2/' }} />
 </BaseLayout>

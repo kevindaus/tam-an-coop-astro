@@ -1,0 +1,183 @@
+---
+// Loan repayment estimator (vanilla TS island). Rates and term ranges come only from the published loan pages
+// (lib/loans.ts verifies them at build). Shows add-on (flat) and diminishing-balance estimates side by side because
+// the official method isn't published. Works without JS as a link list to the loans + official calculator.
+import Icon from './Icon.astro';
+import Notice from './Notice.astro';
+import { getCalculatorLoans, OFFICIAL_CALCULATOR } from '../lib/loans';
+interface Props { initial?: string; headingLevel?: 'h2' | 'h3'; id?: string }
+const { initial = 'regular-loan', headingLevel: H = 'h2', id = 'calculator' } = Astro.props;
+const loans = await getCalculatorLoans();
+const first = loans.find((l) => l.slug === initial) ?? loans[0];
+const peso = (n: number) => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Server-rendered starting result (so the panel is never empty, even before JS runs).
+const P0 = 50000, n0 = Math.min(Math.max(12, first.minMonths), first.maxMonths), r0 = first.rates[0] / 100;
+const addOn0 = (P0 + P0 * r0 * (n0 / 12)) / n0;
+const i0 = r0 / 12, dim0 = (P0 * i0) / (1 - Math.pow(1 + i0, -n0));
+---
+<div id={id} class="card grid overflow-hidden lg:grid-cols-[1.05fr_1fr]" data-calculator>
+  <script type="application/json" data-loans set:html={JSON.stringify(loans)} />
+
+  <form class="grid gap-6 p-6 sm:p-8 lg:p-10" novalidate data-calc-form>
+    <div>
+      <p class="eyebrow">Loan calculator</p>
+      <H class="display-md mt-2">Estimate your monthly payment</H>
+      <p class="mt-2 text-[15px] text-muted">Pick a loan, enter an amount and a term. Rates and terms come from each loan’s published details.</p>
+    </div>
+
+    <div class="grid gap-2">
+      <label for={`${id}-loan`} class="text-sm font-semibold text-ink">Loan product</label>
+      <div class="relative">
+        <select id={`${id}-loan`} name="loan" class="h-12 w-full appearance-none rounded-[var(--radius-control)] border border-line bg-white pl-4 pr-10 text-[16px] text-ink transition-colors focus:border-blue-700" data-calc-loan>
+          {loans.map((l) => <option value={l.slug} selected={l.slug === first.slug}>{l.title}</option>)}
+        </select>
+        <Icon name="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 size-5 -translate-y-1/2 text-muted" />
+      </div>
+      <p class="text-[13px] text-muted" data-calc-published>Published: {first.rateText} · {first.termText}</p>
+    </div>
+
+    <fieldset class="grid gap-2" data-calc-rates hidden={first.rates.length < 2}>
+      <legend class="text-sm font-semibold text-ink">Interest rate</legend>
+      <div class="flex flex-wrap gap-2" data-calc-rate-options>
+        {first.rates.map((r, i) => (
+          <label class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 has-[:checked]:border-blue-700 has-[:checked]:bg-blue-50 has-[:checked]:text-blue-700">
+            <input type="radio" name="rate" value={r} checked={i === 0} class="accent-blue-700" /><span class="num font-semibold">{r}% p.a.</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="grid gap-2">
+      <label for={`${id}-amount`} class="text-sm font-semibold text-ink">Loan amount</label>
+      <div class="relative">
+        <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-semibold text-muted">₱</span>
+        <input id={`${id}-amount`} name="amount" inputmode="decimal" autocomplete="off" value="50,000" aria-describedby={`${id}-amount-help ${id}-amount-err`}
+          class="num h-12 w-full rounded-[var(--radius-control)] border border-line bg-white pl-9 pr-4 text-[16px] font-semibold text-ink transition-colors focus:border-blue-700 aria-[invalid=true]:border-err" data-calc-amount />
+      </div>
+      <p id={`${id}-amount-help`} class="text-[13px] text-muted">Between ₱1,000 and ₱10,000,000.</p>
+      <p id={`${id}-amount-err`} class="flex items-center gap-1.5 text-[13px] font-medium text-err" data-calc-amount-err hidden><Icon name="alert" class="size-4" /><span></span></p>
+    </div>
+
+    <div class="grid gap-2">
+      <div class="flex items-baseline justify-between gap-4">
+        <label for={`${id}-term`} class="text-sm font-semibold text-ink">Term</label>
+        <output for={`${id}-term`} class="num text-sm font-semibold text-blue-700" data-calc-term-out>{n0} months</output>
+      </div>
+      <input id={`${id}-term`} name="term" type="range" min={first.minMonths} max={first.maxMonths} step="1" value={n0} disabled={first.minMonths === first.maxMonths}
+        class="h-11 w-full accent-blue-700 disabled:opacity-60" data-calc-term />
+      <p class="num flex justify-between text-[13px] text-muted"><span data-calc-min>{first.minMonths} mo</span><span data-calc-max>{first.maxMonths} mo</span></p>
+    </div>
+  </form>
+
+  <div class="relative grid content-start gap-6 bg-navy-950 p-6 text-white sm:p-8 lg:p-10">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-blue-700/40 blur-3xl"></div>
+    <div class="relative" aria-live="polite" aria-atomic="true" data-calc-results>
+      <p class="text-sm font-medium text-white/70">Estimated monthly payment</p>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/10">
+          <p class="text-[13px] text-white/70">Add-on (flat) method</p>
+          <p class="num mt-1 font-display text-[1.75rem] font-extrabold leading-tight text-white" data-calc-addon>{peso(addOn0)}</p>
+          <p class="num mt-1 text-[13px] text-white/70">Total interest <span data-calc-addon-int>{peso(P0 * r0 * (n0 / 12))}</span></p>
+        </div>
+        <div class="rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/10">
+          <p class="text-[13px] text-white/70">Diminishing balance</p>
+          <p class="num mt-1 font-display text-[1.75rem] font-extrabold leading-tight text-white" data-calc-dim>{peso(dim0)}</p>
+          <p class="num mt-1 text-[13px] text-white/70">Total interest <span data-calc-dim-int>{peso(dim0 * n0 - P0)}</span></p>
+        </div>
+      </div>
+      <p class="sr-only" data-calc-summary></p>
+    </div>
+
+    <ul class="relative grid gap-2 text-[13px] leading-relaxed text-white/75">
+      <li class="flex gap-2"><Icon name="info" class="mt-0.5 size-4 text-gold-500" /><span>An estimate, not a loan quotation. Final rate, charges and approval are set by TAM-AN BMPC.</span></li>
+      <li class="flex gap-2"><Icon name="info" class="mt-0.5 size-4 text-gold-500" /><span>Monthly payments, equal instalments. Excludes service fees, insurance, share capital and other deductions.</span></li>
+      <li class="flex gap-2" data-calc-aslowas hidden={!first.asLowAs}><Icon name="info" class="mt-0.5 size-4 text-gold-500" /><span>This loan is published “as low as” this rate; your actual rate may be higher.</span></li>
+    </ul>
+
+    <div class="relative mt-auto flex flex-wrap gap-3">
+      <a href={first.href} class="btn btn-gold" data-calc-link><span>View <span data-calc-name>{first.title}</span></span><Icon name="arrow-right" class="size-4" /></a>
+      <a href="/contact_us2/" class="btn btn-ghost-light">Ask a branch</a>
+    </div>
+    <a href={OFFICIAL_CALCULATOR} rel="noopener" class="relative inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline">Open the official TAM-AN loan calculator<Icon name="external" class="size-3.5" /></a>
+  </div>
+</div>
+
+<script>
+  type Loan = { slug: string; title: string; href: string; rates: number[]; rateText: string; asLowAs: boolean; minMonths: number; maxMonths: number; termText: string };
+  const peso = (n: number) => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const MIN = 1000, MAX = 10_000_000;
+
+  document.querySelectorAll<HTMLElement>('[data-calculator]').forEach((root) => {
+    const loans: Loan[] = JSON.parse(root.querySelector('[data-loans]')!.textContent!);
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const sel = $<HTMLSelectElement>('[data-calc-loan]');
+    const amount = $<HTMLInputElement>('[data-calc-amount]');
+    const term = $<HTMLInputElement>('[data-calc-term]');
+    const err = $<HTMLElement>('[data-calc-amount-err]');
+    const rateBox = $<HTMLFieldSetElement>('[data-calc-rates]');
+    const rateOpts = $<HTMLElement>('[data-calc-rate-options]');
+    let dirty = false;
+
+    const loan = () => loans.find((l) => l.slug === sel.value)!;
+    const rate = () => Number(root.querySelector<HTMLInputElement>('input[name=rate]:checked')?.value ?? loan().rates[0]);
+    const parseAmount = () => Number(amount.value.replace(/[₱,\s]/g, ''));
+
+    function validate(show: boolean) {
+      const v = parseAmount();
+      let msg = '';
+      if (!amount.value.trim() || !Number.isFinite(v)) msg = 'Enter the amount you want to borrow, in pesos.';
+      else if (v < MIN) msg = 'The minimum for this estimate is ₱1,000.';
+      else if (v > MAX) msg = 'The maximum for this estimate is ₱10,000,000.';
+      const bad = Boolean(msg);
+      if (show || !bad) {
+        amount.setAttribute('aria-invalid', String(bad));
+        err.hidden = !bad; err.querySelector('span')!.textContent = msg;
+      }
+      return !bad;
+    }
+
+    function render() {
+      const L = loan();
+      const ok = validate(dirty);
+      const P = parseAmount(), n = Number(term.value), r = rate() / 100;
+      $<HTMLOutputElement>('[data-calc-term-out]').textContent = `${n} month${n === 1 ? '' : 's'}`;
+      if (!ok) { root.querySelector('[data-calc-results]')!.classList.add('opacity-50'); return; }
+      root.querySelector('[data-calc-results]')!.classList.remove('opacity-50');
+      const addInt = P * r * (n / 12), addOn = (P + addInt) / n;
+      const i = r / 12, dim = i === 0 ? P / n : (P * i) / (1 - Math.pow(1 + i, -n)), dimInt = dim * n - P;
+      $('[data-calc-addon]').textContent = peso(addOn);
+      $('[data-calc-addon-int]').textContent = peso(addInt);
+      $('[data-calc-dim]').textContent = peso(dim);
+      $('[data-calc-dim-int]').textContent = peso(dimInt);
+      $('[data-calc-summary]').textContent = `${L.title}, ${peso(P)} over ${n} months at ${rate()}% per annum: about ${peso(addOn)} a month (add-on) or ${peso(dim)} a month (diminishing balance).`;
+    }
+
+    function onLoan() {
+      const L = loan();
+      $('[data-calc-published]').textContent = `Published: ${L.rateText} · ${L.termText}`;
+      term.min = String(L.minMonths); term.max = String(L.maxMonths);
+      term.value = String(Math.min(Math.max(Number(term.value), L.minMonths), L.maxMonths));
+      term.disabled = L.minMonths === L.maxMonths;
+      $('[data-calc-min]').textContent = `${L.minMonths} mo`; $('[data-calc-max]').textContent = `${L.maxMonths} mo`;
+      rateBox.hidden = L.rates.length < 2;
+      rateOpts.innerHTML = L.rates.map((r, i) => `<label class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 has-[:checked]:border-blue-700 has-[:checked]:bg-blue-50 has-[:checked]:text-blue-700"><input type="radio" name="rate" value="${r}" ${i === 0 ? 'checked' : ''} class="accent-blue-700" /><span class="num font-semibold">${r}% p.a.</span></label>`).join('');
+      $<HTMLElement>('[data-calc-aslowas]').hidden = !L.asLowAs;
+      $<HTMLAnchorElement>('[data-calc-link]').href = L.href;
+      $('[data-calc-name]').textContent = L.title;
+      render();
+    }
+
+    sel.addEventListener('change', onLoan);
+    term.addEventListener('input', render);
+    rateOpts.addEventListener('change', render);
+    amount.addEventListener('input', () => render());
+    amount.addEventListener('blur', () => {
+      dirty = true;
+      const v = parseAmount();
+      if (Number.isFinite(v) && v > 0) amount.value = v.toLocaleString('en-PH', { maximumFractionDigits: 2 });
+      render();
+    });
+    root.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); dirty = true; render(); if (amount.getAttribute('aria-invalid') === 'true') amount.focus(); });
+    render();
+  });
+</script>

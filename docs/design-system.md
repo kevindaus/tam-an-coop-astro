@@ -1,49 +1,91 @@
-# Design System: tam-an.coop (Path B, match)
+# Design System: TAM-AN BMPC, "Modern Cooperative Banking" (redesign)
 
-**Last updated:** 2026-12-03 · **Status: IN USE** (tokens in src/styles/global.css; built from computed styles 2026-12-03) (from the live site's Elementor kit `legacy/css/post-6.css` and screenshots in `legacy/screenshots/`). Goal: "faster, but it feels the same".
+**Last updated:** 2026-12-03 · **Status: IN USE** · Tokens: `src/styles/global.css` (`@theme`) · Motion: `src/scripts/motion.ts`
+Source: docs/tam-an-ui-ux-pro-max-redesign-brief.md, worked through the UI/UX Pro Max skill (banking product type: trust navy +
+gold accent, bento grids at 16–24px radius, WCAG AA, tabular figures, reduced motion). Mix: ~60% modern minimalism, ~25% bento
+grid (homepage services, statistics, product hubs), ~15% financial editorial (About, news, the founding story).
+Replaces the Path B "match" system (Poppins + Elementor kit colours, 2026-12-03 to the redesign).
 
-## Palette (Elementor global kit, verbatim hex)
-| Token | Hex | Elementor name | Use (to be confirmed against screenshots) |
-|---|---|---|---|
-| `ink` | `#323335` | primary | Headings, dark text |
-| `orange` | `#F98F07` | secondary | Accent / CTA |
-| `muted` | `#7A7A7A` | text | Body text. **Contrast on white is ~4.3:1, just under AA 4.5:1** → propose darkening slightly (logged divergence) |
-| `sky` | `#37ACEC` | accent | Accent |
-| `mist` | `#F5FAFB` | custom | Section background |
-| `snow` | `#FAFBFC` | custom | Section background |
-| `blue` | `#1155D1` | custom | Links / brand blue |
-| `blue-deep` | `#0143BB` | custom | Hover / dark blue |
-| `black` | `#000000` | custom | |
+## Colour
+| Token | Hex | Use |
+|---|---|---|
+| `navy-950` | `#081a4d` | Footer, utility bar, dark panels (results, stat lead, CTA band) |
+| `navy-900` | `#0d2a7a` | Display headings, nav text, `theme-color` |
+| `blue-700` | `#1a3fb0` | Primary buttons, links, icons, selected states |
+| `blue-600` | `#2350d4` | Primary hover |
+| `blue-100` / `blue-50` | `#e3e9fb` / `#f0f4fd` | Tints, soft panels, table heads |
+| `gold-500` | `#e3a43a` | Accent only: focus ring, rules, badges, icons on navy, the gold CTA button. **Never text on light** |
+| `gold-700` | `#8a5a08` | Gold text on light (eyebrows) |
+| `gold-100` | `#fbf0db` | Warm panels (assets stat, "Questions?" box) |
+| `ivory` | `#f7f5ef` | Page background |
+| `surface` | `#ffffff` | Cards |
+| `ink` / `body` / `muted` | `#151d2e` / `#2f3747` / `#5a6375` | Headings / body / secondary text |
+| `line` | `#dfe2e7` | Borders, dividers |
+| `ok` / `warn` / `err` | `#1d7348` / `#8f5400` / `#b42318` | Status, always with an icon or text |
+
+### Contrast (WCAG 2.2 AA, checked)
+| Pair | Ratio |
+|---|---|
+| white on blue-700 | 8.8:1 |
+| white on blue-600 | 6.6:1 |
+| white on navy-950 | 16:1 |
+| gold-500 on navy-950 | 7.6:1 |
+| navy-950 on gold-500 (gold button) | 7.6:1 |
+| muted on ivory | 5.5:1 |
+| gold-700 on ivory | 5.4:1 |
+| ok / warn / err on white | ≥ 5.8:1 |
+| white/70 on navy-950 (captions) | ≥ 7:1 |
+Before adding a new pairing, check it and add it here.
 
 ## Type
-- **Poppins** for everything (Elementor global: primary 600, secondary 400, text 400, accent 500). Roboto also loads (Elementor default), but the kit doesn't use it, so drop it if the screenshots confirm.
-- Self-host with Fontsource (OFL, no licence issue).
-- Scale: to be measured from the screenshots in Session 2.
+- **Inter Variable** (body, UI) + **Manrope Variable** (display), Fontsource, self-hosted, OFL. Latin subset only in practice;
+  the ₱ sign comes from a local system font (`Peso Sign` @font-face, `unicode-range: U+20B1`) so Inter latin-ext never loads.
+- Roles (utilities): `display-xl` (hero h1, clamp 36→68px), `display-lg` (page/section h1/h2, 30→48), `display-md` (24→34),
+  `lede` (17→20, muted), `eyebrow` (13px caps, gold-700), `num` (tabular lining figures, for every rate, amount and count).
+- Body 16px / 1.6; minimum UI text 13px; headings `text-wrap: balance`, paragraphs `pretty`.
 
-## Layout & components (from the screenshots; confirm in Session 2)
-- Blocksy header: logo, a mega/dropdown nav (PRODUCT/SERVICES → CASH AND LOANS, SAVINGS PRODUCT; WHAT'S NEW → ANNUAL REPORT, AWARDS RECEIVED, CAREER, FAQs, DOWNLOADABLES, LEGACY SAVERS; CONTACT US → COMPLAINTS/CONCERNS, MEMBER FEEDBACK FORM; ABOUT US), and a "Be a Ka Tam-an Member" CTA to `onlinemembership.tam-an.coop`
-- Footer: Contact Us (address, phone, email), Quick Links, Follow Us (Facebook, YouTube), copyright
-- Templates: page hero, post card grid (category archives), single-post layout (branch, loan, savings, benefit, news), counters (jquery-numerator on the homepage), a Swiper carousel, Google My Maps embed, Elementor forms, Chatway widget
-- **Observed on the homepage (1440 screenshot):** a deep royal-blue top bar and section bands (LATEST NEWS, PRODUCT AND SERVICES), the dark navy countdown card and blue footer, so **blue dominates, not orange**. These blues aren't in the kit's globals (they're set per widget), so sample exact hex values from `legacy/css/post-8.css` in Session 2. Sections in order: hero slider (35TH TAM-AN BMPC GA) → **live countdown** ("127 DAYS BEFORE 36TH GENERAL ASSEMBLY") → site search bar → "Our Growth in Numbers" stat tiles (437,183 members, etc., verbatim) → FAQs/Testimonials/Trivias image cards → Latest News 3×3 cards → Product and Services 4 icons → "Sample Calculate your Loan Package" CTA (to the base44 loans app) → About Us teaser → footer
-- Motion: number counters and a carousel. Reproduce them lightly with a `prefers-reduced-motion` guard
+## Layout
+- `container-site` max 80rem (1280) with 20/32px gutters; `container-text` 46rem for long-form; `section-y` 64/96px.
+- Reference widths 390 / 768 / 1280 / 1440 (Tailwind sm 640, md 768, lg 1024, xl 1280, 2xl 1440). No horizontal overflow at 390.
+- Radius: cards `--radius-card` 20px; controls 12px; buttons pill; feature panels 32px. Shadows: `--shadow-card`, `--shadow-lift`.
 
-## Component library (Session 3)
-| Component | Purpose |
+## Components (`src/components/`)
+| Component | Notes |
 |---|---|
-| `Header` / `Footer` | Site chrome (data in src/data/nav.ts, site.ts) |
-| `PageHero` | Navy title band holding the page `<h1>` |
-| `Carousel` (+ `scripts/carousel.ts`) | Scroll-snap carousel: arrows, dots, optional autoplay (reduced-motion safe) |
-| `HeroSlider` | Full-width homepage slides with overlay, title, text, button |
-| `Countdown` | Days-until counter with an expiry message |
-| `SearchBar` | Search form → /search/ (Pagefind) |
-| `StatTile` | Counter tile (icon, figure, label) with count-up |
-| `PromoCard` | Photo card with overlay, heading, line, arrow |
-| `SectionBand` | Navy band with a centred `<h2>` |
-| `NewsCard` | Image, title, excerpt, "Read Here" |
-| `ServiceCard` | Icon, title, text, "Read More" |
-| `BgSection` | Section with a full-bleed background photo + overlay |
-| `PriceTable` | Loan/savings price table: coloured header, rate, period, feature list (eye = section, check = item), ribbon |
-| `Blocks` | Renders an extracted Elementor block list (headings, divider, images, blue table rows, icon boxes, buttons, maps) |
-| `PostByline` | AUTHOR / DATE / CATEGORY meta line (CSS slash separators) |
-| `ListingIntro` | Listing-page `<h1>` + optional divider + intro |
-| `CategoryArchive` | "Category <name>" archive: 3-column cards + WP-style pagination |
+| `Header` | Utility bar (md+) · sticky bar, ivory/blur → white + shadow on scroll (72→64px) · disclosure dropdowns (`aria-expanded`, Escape returns focus, outside click closes, hover intent for mouse only) · mobile sheet with `<details>` groups, scroll lock. The one inline script. |
+| `Footer` | Navy, logo, verbatim NAP, socials (44px), 3 link groups, copyright, member CTA |
+| `PageHeader` | Breadcrumbs, eyebrow, the page h1, lede, actions slot, media slot |
+| `Breadcrumbs` | `aria-current` on the last crumb; light/dark tone. Schema breadcrumbs stay in `lib/schema` |
+| `SectionHeading` | Eyebrow + h2 + lede + "see all" action; `id` for `aria-labelledby` |
+| `CtaBand` | Navy panel, gold primary + ghost secondary |
+| `Notice` | info / warn / ok, icon + text |
+| `Icon` | Lucide paths, 1.75 stroke, `aria-hidden` unless `label` |
+| `StatTile` | Verified figure + label; `data-count` count-up |
+| `Countdown` | Days to the General Assembly (target in the page); swaps to the expiry message |
+| `LoanCalculator` | Estimator island; see below |
+| `SavingsCards` | Savings comparison from each product's published features |
+| `ProductDetail` | Loan/savings template |
+| `Blocks` | Migrated Elementor posts (benefit tables, icon boxes, images, buttons, maps) |
+| `CategoryArchive`, `PostByline`, `SearchBar` | Archives, meta line, Pagefind search box |
+Buttons: `btn` + `btn-primary` (blue) · `btn-gold` (on navy) · `btn-outline` · `btn-ghost-light` (on navy); 48px tall.
+Cards: `card` + `card-hover` (lift −4px, shadow, border tint, 300ms). Whole-card links use a stretched `::after` on the title link.
+
+## Loan calculator
+Data `src/data/loanCalculator.ts` (rate/term text must match the published loan page; `lib/loans.ts` fails the build if not).
+Add-on: `(P + P·r·n/12) / n`. Diminishing (amortised): `P·i / (1 − (1+i)^−n)`, `i = r/12`. Amount ₱1,000–₱10,000,000 with
+inline validation on blur (`aria-invalid`, message under the field); results in an `aria-live="polite"` region with a sentence
+summary for screen readers. Server-rendered starting values, so the panel is never empty without JS. **Method unconfirmed (client).**
+
+## Motion
+| Pattern | Duration / easing | Where |
+|---|---|---|
+| Micro (buttons, links, arrows, menus) | 180–220ms, `--ease-out-soft` | everywhere |
+| Card lift | 300ms | `card-hover` |
+| Reveal (fade-up, stagger 60ms × `--i`) | 600ms, once, IntersectionObserver | sections, cards (`data-reveal`) |
+| Mask reveal (clip-path on the image) | 900ms | feature photos (`data-reveal="mask"`) |
+| Hero (staggered lines, fades, media settle) | 700–900ms, CSS only | homepage hero, `PageHeader` |
+| Count-up | 1400ms easeOutCubic | verified statistics only |
+| Header shrink + shadow | 300ms | on scroll > 8px |
+Rules: content is hidden for reveal only once `<html class="js">` is set (no-JS shows everything); above-the-fold items never use
+`data-reveal`; the hero image animates by transform only (LCP); `prefers-reduced-motion` disables every animation, transition,
+reveal and count-up.

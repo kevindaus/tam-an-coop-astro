@@ -1,4 +1,19 @@
 ---
 // Chatway live chat, kept per kickoff (2026-12-03). Widget ID from the live site.
+// Deferred (redesign perf): injected after load + idle, or on the first interaction, whichever comes first, so its
+// ~800 KB never competes with the page's first paint / LCP. Same script id and URL as before.
 ---
-<script is:inline id="chatway" async src="https://cdn.chatway.app/widget.js?include%5B0%5D=faqs&id=rWAm95VIApze"></script>
+<script is:inline>
+  (function () {
+    var done = false;
+    function load() {
+      if (done) return; done = true;
+      var s = document.createElement('script');
+      s.id = 'chatway'; s.async = true;
+      s.src = 'https://cdn.chatway.app/widget.js?include%5B0%5D=faqs&id=rWAm95VIApze';
+      document.body.appendChild(s);
+    }
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
+    addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(load, { timeout: 4000 }); });
+  })();
+</script>

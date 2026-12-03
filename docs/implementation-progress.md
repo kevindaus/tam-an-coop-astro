@@ -2,9 +2,9 @@
 **Last Updated:** 2026-12-03 · **Mode:** rebuild
 
 ## Current Focus
-**Working on:** Session 4: collections. Products/benefits/allied are done; branches are next.
-**Next steps:** the 78 branches (`posts` collection, kind `branch`) + `/contact-us/`, `/contact_us2/` → the 15 news posts + `/news/` + RSS + the `/feed/` rewrite → the remaining pages (the 7 allied pages `/resort/` `/oil/`…, FAQs, awards, hiring, annual book…) → forms (Postmark).
-**Last completed:** **Session 4a**: 20 product posts (13 loans, 7 savings), 4 benefits, 6 allied, the 5 listing pages and 4 category archives (+ `/category/cash-and-loans/page/2/`). Word diff vs live: **0 differences** on all 30 posts, the 5 listings and the archives, except the logged ones (see Decisions). Lighthouse mobile (local) on a loan, a savings product, a benefit, an allied post, 2 listings and an archive: Perf 98–100, A11y 96–100, BP 96, SEO 92. LCP ≤ 2.3s, CLS ≤ 0.041. No horizontal overflow at 390.
+**Working on:** **Redesign** ("Modern Cooperative Banking", docs/tam-an-ui-ux-pro-max-redesign-brief.md). The design system, chrome, homepage and all 43 built pages are done; the remaining pages get built directly in the new design.
+**Next steps:** client sign-off on the copy and calculator items below → the 78 branches + branch locator (`/contact_us2/`, `/contact-us/`; filter by province, verified address/phone only, directions from each branch's own map embed) → the 15 news posts + `/news/` + RSS + `/feed/` → FAQs (searchable accordion + FAQPage), downloadables, awards, hiring, annual book, the 7 allied pages, testimony, trivias → forms (Postmark).
+**Last completed:** **Redesign, phase 1** (2026-12-03): tokens, components and motion (docs/design-system.md); new header/footer and the five-group nav; the homepage rebuilt to brief sections A–L; product and post templates; the 5 listings, About, the archives, 404 and search restyled; new `/loan-calculator/`. QA: `astro check` 0 errors · overflow 0 at 390/1440 on every template · calculator, menus (keyboard + Escape) and reduced motion tested in Playwright, no page errors · word diff: every inner page keeps all live words (reordering only) · Lighthouse mobile (gzip static server): Perf 97–100, A11y 100, BP 96 (local-only `_vercel` 404), SEO 92 (meta descriptions, deliberate), CLS ≤ 0.016.
 
 ## Page Status
 Full list: docs/content-inventory.md + docs/redirects.md (170 URLs).
@@ -17,7 +17,8 @@ Full list: docs/content-inventory.md + docs/redirects.md (170 URLs).
 | News | 15 | `news` collection | 🔍 |
 | Category archives | 6 (+ `/page/N/`) | `category/[cat]/` + `page/[n]` | 🚧 4 of 6 built (branch + news come with their collections) |
 | Author archives | 3 | 301 → /news/ | ✅ (vercel.json) |
-| `/` | 1 | page | ✅ |
+| `/` | 1 | page (redesign A–L) | ✅ |
+| `/loan-calculator/` (new) | 1 | page | ✅ (method awaiting client) |
 | `/about-us/` | 1 | page | ✅ |
 | `/search/` (new, noindex) | 1 | Pagefind | ✅ |
 Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭️ Removed
@@ -89,3 +90,28 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
 - Hand probe: WP 6.9.1, Blocksy + Elementor Pro 4.4.1, Sucuri WAF, no SEO plugin, no analytics, Google Workspace mail, no Postmark.
 - Captured 170 URLs, REST posts/pages/media/categories, kit CSS and Playwright screenshots into `legacy/`.
 - Wrote kickoff, content-inventory, redirects, seo, design-system (draft).
+
+### Redesign (2026-12-03): decisions & divergences
+- **Design intent changed: match → redesign** at the user's direction (brief: docs/tam-an-ui-ux-pro-max-redesign-brief.md, UI/UX Pro Max workflow). Palette: brand blue deepened + restrained gold + ivory (user choice "Brand blue + gold"). Inter (body) + Manrope (display), self-hosted variable fonts; Poppins removed. Every per-page Elementor colour (headings, price-table headers, buttons, benefit-table blues) is replaced by the system tokens.
+- **Navigation** regrouped into five menus (About Us, Products & Services, News & Updates, Member Resources, Contact) + "Become a Member" CTA (live label: "Be a Ka Tam-an Member", same URL). Menu labels like "Cash and loans", "Savings products", "Leadership", "Branches & contact" are UI wayfinding, not page copy. Utility bar adds FAQs, Downloadables, Find a branch, Search.
+- **Homepage** rebuilt to brief §9 sections A–L. Removed vs live: the 7-slide carousel (its facts reappear as hero text), news cards 5–9 (they stay on /news/), the "CALCULATE Sample Calculate your Loan Package" teaser (replaced by the working estimator), per-card "Read Here / Learn More / Visit News" buttons (whole cards are links). h1 is now the brief's tagline (was the slide title "TAM-AN BMPC"). Statistics are the live figures (count-up kept, real value in HTML). Section H lists the 12 provinces from /contact_us2/ and links there until the locator is built.
+- **Testimonials**: none are shown; the Community section links to /testimony/ (brief: authentic only).
+- **Product pages** use the new template: published rate/term as stat panels, one card per published heading (QUALIFICATIONS, REQUIREMENTS, INTEREST RATE…), time-deposit matrix as a real table, "Popular" ribbon as a badge, related products, CTA. The faint full-width backdrop images are dropped. Text verbatim; only order changed (word diff = reordering).
+- **Benefit/allied posts**: the swoosh divider images become a gold rule; benefit tables keep their two-column label/value structure (bold cells → blue labels); icon boxes become cards.
+- **Listings**: `/product-services-2/` cards now show each loan's own published title, purpose, rate and term under its image, and add Techno and Walang Iwanan (not on the live grid, but published products). `/product-services/` shows the loans card first (bento lead). `/savings-product/` adds a comparison built from each product's published features.
+- **About**: the two carousels became grids (no autoplay); the board grid has the anchor `#leadership` (nav "Leadership").
+- **Loan calculator** (new; user choice "Build, method flagged"): rates/terms only from the published loan pages (build fails if a page changes and stops matching, `src/lib/loans.ts`); Rice and Emergency excluded; shows add-on and diminishing-balance estimates side by side with "estimate, not a quotation" notices and a link to the official app https://tbmpc-loans.base44.app. ⚠ **Client must confirm the method** (or which one to show) before launch.
+- **Chatway** now loads after page load + idle (or first interaction) instead of at parse time: same widget, ~800 KB off the critical path.
+- **₱ glyph** served from a local system font (`Peso Sign` @font-face, unicode-range U+20B1) so pages with amounts don't download Inter latin-ext.
+- `build.inlineStylesheets: 'always'` (one ~15 KB gz stylesheet, inlined to drop a render-blocking request).
+- Above-the-fold cards are never hidden behind the reveal script (first row has no `data-reveal`); the hero image animates by transform only so LCP paints at full size.
+
+### Copy Awaiting Approval (client)
+New lines from the brief or written for the redesign; all are marked ✎ in the source. Facts, figures and product text are unchanged.
+- Hero: "Let’s build a better future together." (h1) · "Your trusted cooperative partner in savings, financial services, and community development." · "TAM-AN BMPC · Since 1991" · "Explore Products & Services"
+- Section headings: "Financial services for every stage of life." · "Why become a Ka Tam-an member?" (+ the three point titles and the summary line "Savings deposits from an initial deposit of P100.00, and loan products for personal, business, farming, housing and vehicle needs.") · "Three decades of growing together" · "Compare our savings at a glance" / "Compare rates and balances" · "Find a branch near you" + "85 branches across 12 provinces, with the Business Operations Head Office in Solano, Nueva Vizcaya." · "News and announcements" · "Stories, answers and Ka Tam-an knowledge"
+- Final CTA (every page): "Be part of something bigger." / "Become a Ka Tam-an member and start building a better future together." / "Register Today"
+- Product pages: "How to avail" (1 Be a Ka Tam-an member · 2 Prepare the qualifications and requirements listed on this page · 3 Visit or call your nearest branch), "Questions?", "Other loan/savings products", buttons "Estimate payments", "Ask a branch"
+- Calculator: all labels, the three notices and the /loan-calculator/ intro and method explanation
+- Footer description (from the live slide text, now in the footer)
+

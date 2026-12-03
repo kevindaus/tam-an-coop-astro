@@ -1,0 +1,20 @@
+---
+// Inner-page header: breadcrumbs, eyebrow, the page <h1>, lede, optional actions slot and media slot.
+import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
+interface Props { title: string; eyebrow?: string; lede?: string; crumbs: Crumb[]; class?: string }
+const { title, eyebrow, lede, crumbs, class: cls } = Astro.props;
+const hasMedia = Astro.slots.has('media');
+---
+<section class:list={['relative overflow-hidden border-b border-line bg-gradient-to-b from-blue-50 to-ivory', cls]}>
+  <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-gold-100/70 blur-3xl"></div>
+  <div class:list={['container-site relative grid gap-10 py-10 lg:py-14', hasMedia && 'lg:grid-cols-[1.1fr_1fr] lg:items-center']}>
+    <div>
+      <Breadcrumbs items={crumbs} />
+      {eyebrow && <p class="eyebrow hero-fade mt-8" style="--d:0ms">{eyebrow}</p>}
+      <h1 class:list={['display-lg hero-fade max-w-3xl', eyebrow ? 'mt-3' : 'mt-8']} style="--d:60ms">{title}</h1>
+      {lede && <p class="lede hero-fade mt-5 max-w-2xl" style="--d:160ms">{lede}</p>}
+      {Astro.slots.has('default') && <div class="hero-fade mt-8 flex flex-wrap gap-3" style="--d:240ms"><slot /></div>}
+    </div>
+    {hasMedia && <div class="hero-media"><slot name="media" /></div>}
+  </div>
+</section>

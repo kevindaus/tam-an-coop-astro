@@ -1,13 +1,18 @@
 ---
 // Site search (replaces WordPress ?s= search). Pagefind indexes <main data-pagefind-body> at build time.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import PageHeader from '../../components/PageHeader.astro';
 ---
 <BaseLayout title="Search – TAM-AN BMPC" path="/search/" noindex>
-  <PageHero title="Search" />
-  <section class="mx-auto max-w-[900px] px-5 py-12" data-pagefind-ignore="all">
+  <PageHeader title="Search" crumbs={[{ label: 'Search' }]} />
+  <section class="container-text py-12" data-pagefind-ignore="all">
     <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
-    <div id="search"></div>
+    <div id="search" class="pagefind-site"></div>
+    <style is:global>
+      .pagefind-site { --pagefind-ui-primary: var(--color-blue-700); --pagefind-ui-text: var(--color-ink); --pagefind-ui-background: #fff; --pagefind-ui-border: var(--color-line); --pagefind-ui-tag: var(--color-blue-50); --pagefind-ui-border-radius: 12px; --pagefind-ui-font: var(--font-sans); }
+      .pagefind-site .pagefind-ui__search-input { font-weight: 500; }
+      .pagefind-site .pagefind-ui__result-link { color: var(--color-blue-700); }
+    </style>
     <script is:inline src="/pagefind/pagefind-ui.js"></script>
     <script is:inline>
       window.addEventListener('DOMContentLoaded', () => {

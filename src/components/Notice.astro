@@ -1,0 +1,13 @@
+---
+// Inline notice: information / warning / success. Status is carried by icon + text, never colour alone.
+import Icon from './Icon.astro';
+interface Props { tone?: 'info' | 'warn' | 'ok'; title?: string; class?: string }
+const { tone = 'info', title, class: cls } = Astro.props;
+const styles = { info: 'border-blue-100 bg-blue-50 text-navy-900', warn: 'border-gold-500/40 bg-gold-100 text-ink', ok: 'border-ok/25 bg-[#e8f4ee] text-ink' };
+const icon = { info: 'info', warn: 'alert', ok: 'check-circle' } as const;
+const iconColor = { info: 'text-blue-700', warn: 'text-gold-700', ok: 'text-ok' };
+---
+<div class:list={['flex gap-3 rounded-2xl border p-4 text-sm leading-relaxed', styles[tone], cls]} role={tone === 'warn' ? 'note' : undefined}>
+  <Icon name={icon[tone]} class:list={['mt-0.5 size-5', iconColor[tone]]} />
+  <div>{title && <p class="font-semibold">{title}</p>}<div class:list={[title && 'mt-1']}><slot /></div></div>
+</div>

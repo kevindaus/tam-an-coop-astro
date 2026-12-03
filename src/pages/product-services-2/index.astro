@@ -1,11 +1,15 @@
 ---
-// /product-services-2/ (nav: CASH AND LOANS): verbatim from the live page (WP page 11). Image alts = each loan's own title.
+// /product-services-2/ (nav: Cash and loans): live h1, intro and order (WP page 11). Each card shows the loan's own
+// published title, purpose, rate and term. Techno and Walang Iwanan aren't on the live grid; they're added below it.
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ListingIntro from '../../components/ListingIntro.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import LoanCalculator from '../../components/LoanCalculator.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { getProducts, wpImage } from '../../lib/content';
 import { breadcrumb } from '../../lib/schema';
-// Live order and images (the grid shows 11 loans; techno and walang-iwanan aren't on it).
+import { site } from '../../data/site';
 const order: [string, string][] = [
   ['regular-loan', '1'], ['business-loan', '2'], ['market-vendors-loan', '4'], ['vehicle-loan', '5'],
   ['pangmatatag-na-negosyo-loan', '10'], ['housing-loan', '8'], ['rice-loan', '7'], ['agricultural-loan', '9'],
@@ -15,15 +19,49 @@ const loans = await getProducts('loan');
 const items = order.map(([slug, n]) => {
   const p = loans.find((l) => l.data.path === `/${slug}/`);
   if (!p) throw new Error(`Missing loan ${slug}`);
-  return { href: p.data.path, title: p.data.title, img: wpImage(`https://tam-an.coop/wp-content/uploads/2025/10/${n}-scaled.jpg`) };
+  return { ...p.data, img: wpImage(`https://tam-an.coop/wp-content/uploads/2025/10/${n}-scaled.jpg`) };
 });
+const extra = loans.filter((l) => !order.some(([s]) => l.data.path === `/${s}/`)).map((l) => l.data);
 const url = new URL('/product-services-2/', Astro.site).href;
 ---
 <BaseLayout title="CASH AND LOANS – TAM-AN BMPC" path="/product-services-2/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'CASH AND LOANS')]}>
-  <ListingIntro title="CASH AND LOANS" color="#0719F9" divider intro="Get to your goals faster. Turn your dreams into reality through our different kinds of loan product." />
-  <ul class="mx-auto grid max-w-[1140px] grid-cols-2 gap-4 px-5 py-12 md:grid-cols-4 md:gap-5 md:pb-20">
-    {items.map((i, n) => (
-      <li><a href={i.href} class="block transition-opacity hover:opacity-85"><Image src={i.img} alt={i.title} loading={n < 2 ? 'eager' : 'lazy'} fetchpriority={n === 0 ? 'high' : 'auto'} widths={[200, 300, 400, 600]} sizes="(min-width: 768px) 270px, 45vw" class="aspect-square w-full object-cover" /></a></li>
-    ))}
-  </ul>
+  <PageHeader title="CASH AND LOANS" lede="Get to your goals faster. Turn your dreams into reality through our different kinds of loan product." crumbs={[{ label: 'Products & Services', href: '/product-services/' }, { label: 'Cash and loans' }]}>
+    <a href="#calculator" class="btn btn-primary"><Icon name="calculator" class="size-4" />Estimate payments</a>
+    <a href="/contact_us2/" class="btn btn-outline">Ask a branch</a>
+  </PageHeader>
+
+  <section class="section-y">
+    <ul class="container-site grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {items.map((i, n) => (
+        <li class="card card-hover group relative flex flex-col overflow-hidden" data-reveal={n < 4 ? undefined : ''} style={`--i:${n % 4}`}>
+          <div class="overflow-hidden bg-blue-50"><Image src={i.img} alt={i.title} loading={n < 2 ? 'eager' : 'lazy'} fetchpriority={n === 0 ? 'high' : 'auto'} widths={[300, 450, 600]} sizes="(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw" class="aspect-square w-full object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-105" /></div>
+          <div class="flex flex-1 flex-col p-5">
+            <h2 class="font-display text-lg font-bold"><a href={i.path} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{i.title}</a></h2>
+            {i.subheading && <p class="mt-2 line-clamp-3 text-sm text-muted">{i.subheading}</p>}
+            <dl class="num mt-4 grid gap-1 border-t border-line pt-4 text-[13px]">
+              {i.price && <div class="flex gap-2"><dt class="sr-only">Interest rate</dt><dd class="font-semibold text-blue-700">{i.price}</dd></div>}
+              {i.period && <div class="flex gap-2"><dt class="sr-only">Term</dt><dd class="text-body">{i.period}</dd></div>}
+            </dl>
+          </div>
+        </li>
+      ))}
+    </ul>
+    {extra.length > 0 && (
+      <ul class="container-site mt-5 grid gap-5 md:grid-cols-2">
+        {extra.map((i, n) => (
+          <li class="card card-hover group relative flex flex-col p-6" data-reveal style={`--i:${n}`}>
+            <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon name="banknote" class="size-5" /></span>
+            <h2 class="mt-4 font-display text-lg font-bold"><a href={i.path} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{i.title}</a></h2>
+            {i.subheading && <p class="mt-2 text-sm text-muted">{i.subheading}</p>}
+            <p class="num mt-4 text-[13px] font-semibold text-blue-700">{i.price} · <span class="font-normal text-body">{i.period}</span></p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  <section class="bg-gradient-to-b from-ivory via-blue-50 to-ivory pb-16" aria-label="Loan calculator">
+    <div class="container-site" data-reveal><LoanCalculator /></div>
+  </section>
+  <CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'Find a branch', href: '/contact_us2/' }} />
 </BaseLayout>

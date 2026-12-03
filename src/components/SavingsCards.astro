@@ -1,0 +1,47 @@
+---
+// Savings comparison: one card per product with the published rate, maintaining balance, initial deposit and
+// withdrawal rule. Essential conditions are visible, never in tooltips. All strings verbatim from the product pages.
+import Icon from './Icon.astro';
+import type { SavingsRow } from '../lib/savings';
+interface Props { rows: SavingsRow[]; headingLevel?: 'h2' | 'h3' }
+const { rows, headingLevel: H = 'h3' } = Astro.props;
+// Split a published rate line so its leading percentage can be emphasised (same words, same order).
+const splitRate = (t: string) => { const m = t.match(/^(.*?)(\d+(?:\.\d+)?%)(.*)$/s); return m ? { pre: m[1], pct: m[2], post: m[3] } : { pre: t, pct: '', post: '' }; };
+---
+<ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  {rows.map((r, i) => {
+    const first = r.rate[0] ? splitRate(r.rate[0]) : null;
+    return (
+      <li class="card card-hover group relative flex flex-col p-6" data-reveal style={`--i:${i}`}>
+        <div class="flex items-start justify-between gap-3">
+          <H class="font-display text-lg font-bold text-ink"><a href={r.href} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus-visible:outline-none">{r.title}</a></H>
+          <span class="grid size-10 shrink-0 place-items-center rounded-full bg-blue-50 text-blue-700"><Icon name="piggy-bank" class="size-5" /></span>
+        </div>
+
+        <div class="mt-5 border-t border-line pt-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.08em] text-muted">Interest rate</p>
+          {first ? (
+            <p class="mt-1.5 text-sm text-body">
+              {first.pre}<span class="num font-display text-[1.75rem] font-extrabold leading-none text-blue-700">{first.pct}</span>{first.post}
+            </p>
+          ) : r.matrix ? (
+            <table class="num mt-2 w-full text-left text-[13px]">
+              <caption class="sr-only">{r.matrix.title}</caption>
+              <thead><tr class="text-muted">{r.matrix.columns.map((c) => <th scope="col" class="pb-1 pr-2 font-medium">{c}</th>)}</tr></thead>
+              <tbody>{r.matrix.rows.map((row) => <tr class="border-t border-line">{row.map((c, j) => j === 0 ? <th scope="row" class="py-1.5 pr-2 font-medium text-body">{c}</th> : <td class="py-1.5 pr-2 font-semibold text-blue-700">{c}</td>)}</tr>)}</tbody>
+            </table>
+          ) : null}
+          {r.rate.slice(1).map((t) => <p class="mt-2 text-sm text-body">{t}</p>)}
+        </div>
+
+        <dl class="mt-5 grid gap-3 text-sm">
+          {r.maintaining && <div class="flex items-baseline justify-between gap-3"><dt class="text-muted">Maintaining balance</dt><dd class="num font-semibold text-ink">{r.maintaining}</dd></div>}
+          {r.initial && <div><dt class="sr-only">Opening</dt><dd class="flex gap-2 text-body"><Icon name="check" class="mt-0.5 size-4 text-ok" />{r.initial}</dd></div>}
+          {r.withdrawal && <div><dt class="sr-only">Withdrawal</dt><dd class="flex gap-2 text-body"><Icon name="clock" class="mt-0.5 size-4 text-blue-700" />{r.withdrawal}</dd></div>}
+        </dl>
+
+        <span class="link-arrow mt-auto pt-6 text-sm" aria-hidden="true">Learn more<Icon name="arrow-right" class="size-4" /></span>
+      </li>
+    );
+  })}
+</ul>

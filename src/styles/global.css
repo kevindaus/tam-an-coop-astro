@@ -1,34 +1,150 @@
 @import 'tailwindcss';
 
-/* Tokens sampled from the live site (Elementor kit post-6.css + computed styles, 2026-12-03). See docs/design-system.md */
-@theme {
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+/*
+ * TAM-AN BMPC design system — "Modern Cooperative Banking" (redesign, 2026-12-03).
+ * Brand blue + warm gold on ivory. Documented in docs/design-system.md. Every text/background pair below
+ * was contrast-checked (WCAG 2.2 AA); see the table in the doc before introducing a new pairing.
+ */
+/* ₱ (U+20B1) sits outside Inter's latin subset: serve just that glyph from a system font so pages with peso
+   amounts don't download the 83 KB latin-ext Inter file. Falls through to Inter if no local font has it. */
+@font-face { font-family: 'Peso Sign'; src: local('Arial'), local('Helvetica Neue'), local('Roboto'), local('Segoe UI'), local('Noto Sans'); unicode-range: U+20B1; }
 
-  --color-royal: #0007cb;      /* header top bar */
-  --color-nav: #1559ed;        /* active nav item */
-  --color-cta: #2872fa;        /* "Be a Ka Tam-an Member" button */
-  --color-submenu: #0f6acb;    /* dropdown background */
-  --color-navy: #001e74;       /* section bands (LATEST NEWS, PRODUCT AND SERVICES) */
-  --color-navy-2: #002a80;     /* countdown card */
-  --color-footer: #025cb1;     /* footer background */
-  --color-footer-heading: #8ed1fc;
-  --color-button: #2f00db;     /* "Read Here" buttons */
-  --color-stat: #0f00ff;       /* counter icons */
-  --color-ink: #323335;        /* headings (kit primary) */
-  --color-body: #3a4f66;       /* body text (Blocksy) */
-  --color-page: #fafbfc;       /* page background */
-  --color-mist: #f5fafb;
-  --color-orange: #f98f07;     /* kit secondary */
-  --color-sky: #37acec;        /* kit accent */
-  --color-muted: #6e6e6e;      /* kit text #7A7A7A darkened for AA 4.5:1 (logged divergence) */
+@theme {
+  /* Type */
+  --font-sans: 'Peso Sign', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Peso Sign', 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand */
+  --color-navy-950: #081a4d;   /* footer, dark surfaces */
+  --color-navy-900: #0d2a7a;   /* display headings, header text */
+  --color-blue-700: #1a3fb0;   /* primary actions, links (8.8:1 on white) */
+  --color-blue-600: #2350d4;   /* primary hover */
+  --color-blue-100: #e3e9fb;   /* tints, selected states */
+  --color-blue-50: #f0f4fd;    /* soft panels */
+  --color-gold-500: #e3a43a;   /* restrained highlight: rules, badges on navy, icons. Never body text on light */
+  --color-gold-100: #fbf0db;
+  --color-gold-700: #8a5a08;   /* gold text on light surfaces (5.4:1 on ivory) */
+
+  /* Neutrals */
+  --color-ivory: #f7f5ef;      /* page background */
+  --color-surface: #ffffff;    /* cards */
+  --color-ink: #151d2e;        /* headings */
+  --color-body: #2f3747;       /* body text */
+  --color-muted: #5a6375;      /* secondary text, metadata (5.5:1 on ivory) */
+  --color-line: #dfe2e7;       /* borders, dividers */
+
+  /* Status (each ≥ 4.5:1 on white; always paired with an icon or text) */
+  --color-ok: #1d7348;
+  --color-warn: #8f5400;
+  --color-err: #b42318;
+
+  /* Radius, shadow */
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(13 42 122 / 0.04), 0 4px 16px -4px rgb(13 42 122 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(13 42 122 / 0.05), 0 18px 36px -12px rgb(13 42 122 / 0.18);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-soft: cubic-bezier(0.55, 0, 1, 0.45);
+  --duration-micro: 180ms;
+  --duration-card: 300ms;
+  --duration-reveal: 600ms;
+
+  /* Breakpoints: Tailwind defaults (sm 640, md 768, lg 1024, xl 1280) + 2xl 1440 reference */
+  --breakpoint-2xl: 90rem;
 }
 
 @layer base {
-  html { font-family: var(--font-sans); color: var(--color-body); background: var(--color-page); }
-  h1, h2, h3, h4 { color: var(--color-ink); font-weight: 600; }
-  :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 2px; }
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-body);
+    background: var(--color-ivory);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body { font-size: 1rem; line-height: 1.6; }
+  h1, h2, h3, h4, h5 { font-family: var(--font-display); color: var(--color-ink); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button, [role='button'], summary, label[for], select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-blue-100); color: var(--color-navy-950); }
 }
 
+/* Layout */
+@utility container-site { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; @media (width >= 48rem) { padding-inline: 2rem; } }
+@utility container-text { width: 100%; max-width: 46rem; margin-inline: auto; padding-inline: 1.25rem; }
+@utility section-y { padding-block: 4rem; @media (width >= 64rem) { padding-block: 6rem; } }
+
+/* Type roles */
+@utility eyebrow { font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold-700); }
+@utility display-xl { font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.03em; }
+@utility display-lg { font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem); line-height: 1.08; letter-spacing: -0.025em; }
+@utility display-md { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); line-height: 1.15; }
+@utility lede { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.6; color: var(--color-muted); }
+@utility num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: 'tnum' 1, 'lnum' 1; }
+
+/* Buttons: 48px tall (touch), 180–250ms state changes */
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0.75rem 1.375rem; border-radius: 999px;
+  font-weight: 600; font-size: 0.9375rem; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  transition: background-color var(--duration-micro) var(--ease-out-soft), color var(--duration-micro) var(--ease-out-soft),
+    border-color var(--duration-micro) var(--ease-out-soft), box-shadow var(--duration-micro) var(--ease-out-soft), transform var(--duration-micro) var(--ease-out-soft);
+  &:active { transform: scale(0.98); }
+  &[aria-disabled='true'], &:disabled { opacity: 0.45; pointer-events: none; }
+}
+@utility btn-primary { background: var(--color-blue-700); color: #fff; &:hover { background: var(--color-blue-600); box-shadow: 0 8px 20px -8px rgb(26 63 176 / 0.55); } }
+@utility btn-gold { background: var(--color-gold-500); color: var(--color-navy-950); &:hover { background: #ecb355; } }
+@utility btn-outline { border: 1.5px solid var(--color-line); background: var(--color-surface); color: var(--color-navy-900); &:hover { border-color: var(--color-blue-700); color: var(--color-blue-700); } }
+@utility btn-ghost-light { border: 1.5px solid rgb(255 255 255 / 0.4); color: #fff; &:hover { background: rgb(255 255 255 / 0.1); border-color: #fff; } }
+
+/* Text link with animated arrow */
+@utility link-arrow {
+  display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; color: var(--color-blue-700);
+  & svg { transition: transform var(--duration-micro) var(--ease-out-soft); }
+  &:hover svg, .group:hover & svg { transform: translateX(4px); }
+}
+
+/* Cards */
+@utility card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+@utility card-hover {
+  transition: transform var(--duration-card) var(--ease-out-soft), box-shadow var(--duration-card) var(--ease-out-soft), border-color var(--duration-card) var(--ease-out-soft);
+  &:hover, &:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: #c9d3ee; }
+}
+
+/* Long-form content (migrated WP rich text) */
+@utility prose-site {
+  color: var(--color-body); line-height: 1.75;
+  & p + p, & ul, & ol { margin-top: 1em; }
+  & ul { list-style: disc; padding-left: 1.25em; }
+  & ol { list-style: decimal; padding-left: 1.25em; }
+  & a { color: var(--color-blue-700); text-decoration: underline; text-underline-offset: 3px; }
+  & strong { color: var(--color-ink); font-weight: 600; }
+}
+
+/* ---------- Motion ----------
+ * Reveal: elements with [data-reveal] start hidden only once JS has marked <html class="js">, so content is never
+ * lost without JS. src/scripts/motion.ts adds .is-in once (no re-trigger on scroll back).
+ */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity var(--duration-reveal) var(--ease-out-soft), transform var(--duration-reveal) var(--ease-out-soft); transition-delay: calc(var(--i, 0) * 60ms); }
+.js [data-reveal='fade'] { transform: none; }
+/* Mask reveal clips the wrapper's media, not the observed wrapper itself (a fully clipped target never intersects). */
+.js [data-reveal='mask'] { opacity: 1; transform: none; }
+.js [data-reveal='mask'] :is(img, picture) { clip-path: inset(0 0 100% 0 round var(--radius-card)); transition: clip-path 900ms var(--ease-out-soft); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-reveal='mask'].is-in :is(img, picture) { clip-path: inset(0 0 0 0 round var(--radius-card)); }
+
+/* Hero entrance (CSS-only, runs once on load; 600–900ms) */
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+/* Hero media settles in by transform only: no clip/opacity, so the LCP image paints at full size on its first frame. */
+@keyframes settle { from { transform: scale(1.04) translateY(10px); } to { transform: none; } }
+.hero-line { display: block; animation: rise 800ms var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.hero-fade { animation: rise 700ms var(--ease-out-soft) both; animation-delay: var(--d, 350ms); }
+.hero-media { animation: settle 900ms var(--ease-out-soft) both; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal], .js [data-reveal] :is(img, picture) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }

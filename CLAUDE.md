@@ -11,11 +11,11 @@ curl the live page before touching it · check docs/redirects.md before any URL 
 ## Source of Truth
 - Live site: https://tam-an.coop/ (behind Sucuri, so use `curl -A "Mozilla/5.0"`, ~1 req/s; it 502'd once under load). It's the verbatim content source until decommissioned. `legacy/` is reference only.
 - Metadata plan: docs/seo.md → code: src/data/seo.ts (to come) · Org/NAP/footer: src/data/site.ts · Menus: src/data/nav.ts
-- Redirects: docs/redirects.md → vercel.json · Design: docs/design-system.md (Path B, match; tokens in src/styles/global.css)
+- Redirects: docs/redirects.md → vercel.json · Design: docs/design-system.md (redesign "Modern Cooperative Banking", 2026-12-03; tokens in src/styles/global.css; brief: docs/tam-an-ui-ux-pro-max-redesign-brief.md)
 Never invent content, NAP, metrics or meta. Missing → ask.
 
 ## Stack
-Astro 7 static · Tailwind v4 (`@tailwindcss/vite`) · Fontsource Poppins 400/500/600/700 (static: Poppins has no variable build) ·
+Astro 7 static · Tailwind v4 (`@tailwindcss/vite`) · Fontsource Inter Variable + Manrope Variable ·
 Postmark via api/*.ts (Session N: /com-form/, /mem-feedback/) · Vercel Web Analytics (`@vercel/analytics`) · Chatway widget (src/components/Chatway.astro) ·
 GitHub github.com/kevindaus/tam-an-coop-astro · Vercel https://tam-an-coop-astro.vercel.app/ (production alias; the domain isn't attached yet) · Node 22 (.nvmrc)
 

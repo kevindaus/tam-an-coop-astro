@@ -1,45 +1,53 @@
 ---
-// Verbatim from the live footer (2026-12-03), including the NAP values under client review (see src/data/site.ts).
+// Site footer (redesign). Contact details are VERBATIM from the live footer (NAP conflicts still open with the client,
+// see src/data/site.ts). The short description is the live homepage slide text. No legal/privacy page exists on the
+// live site, so none is linked (open item).
 import { Image } from 'astro:assets';
 import coopLogo from '../assets/brand/COOP-LOGO-BOTTOM-TITLE-2.png';
-import { footerLinks } from '../data/nav';
+import { footerGroups } from '../data/nav';
 import { site } from '../data/site';
+import Icon from './Icon.astro';
 const f = site.footer;
 ---
-<footer class="bg-footer text-white">
-  <div class="mx-auto max-w-[1290px] px-5 py-14 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.8fr_0.6fr]">
-    <div>
-      <Image src={coopLogo} alt="TAM-AN BMPC" width={401} height={212} densities={[1, 2]} class="w-full max-w-[401px] h-auto" />
-    </div>
-    <div class="space-y-3 text-[15px]">
-      <h2 class="text-[29px] font-bold !text-footer-heading">Contact Us</h2>
-      <p>➤ {f.address}</p>
-      <p>✆ {f.phone}</p>
-      <p>⍌ {f.email}</p>
-    </div>
-    <div class="space-y-3 text-[15px]">
-      <p class="text-[21px] font-bold">Quick Links</p>
-      {footerLinks.map((l) => <p><a href={l.href} class="hover:underline">{l.label}</a></p>)}
-    </div>
-    <div class="space-y-3">
-      <p class="text-sm font-bold">Follow Us</p>
-      <ul class="flex gap-2">
+<footer class="relative overflow-hidden bg-navy-950 text-white/80">
+  <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full bg-blue-700/25 blur-3xl"></div>
+  <div class="container-site relative grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr] lg:py-20">
+    <div class="max-w-sm">
+      <Image src={coopLogo} alt="TAM-AN BMPC" width={240} densities={[1, 2]} class="h-auto w-48" />
+      <p class="mt-6 text-[15px] leading-relaxed">TAM-AN BMPC is a multipurpose cooperative duly registered with the Cooperative Development Authority.</p>
+      <ul class="mt-6 space-y-3 text-[15px]">
+        <li class="flex gap-3"><Icon name="map-pin" class="mt-0.5 size-5 text-gold-500" /><span>{f.address}</span></li>
+        <li class="flex gap-3"><Icon name="phone" class="mt-0.5 size-5 text-gold-500" /><span class="num">{f.phone}</span></li>
+        <li class="flex gap-3"><Icon name="mail" class="mt-0.5 size-5 text-gold-500" /><span class="break-all">{f.email}</span></li>
+      </ul>
+      <ul class="mt-6 flex gap-2">
         {site.socials.map((s) => (
           <li>
-            <a href={s.href} class="grid size-9 place-items-center rounded-full bg-white text-cta hover:opacity-90" rel="noopener">
-              <span class="sr-only">{s.label}</span>
-              {s.network === 'facebook' ? (
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.57-.14-2.88-.14C11.9 2 10 3.66 10 6.7v2.8H7v4h3V22h4z" /></svg>
-              ) : (
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z" /></svg>
-              )}
+            <a href={s.href} rel="noopener" class="grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors duration-200 hover:border-gold-500 hover:bg-gold-500 hover:text-navy-950">
+              <span class="sr-only">{s.network === 'facebook' ? 'TAM-AN BMPC on Facebook' : 'TAM-AN BMPC on YouTube'}</span>
+              <Icon name={s.network === 'facebook' ? 'facebook' : 'youtube'} class="size-5" />
             </a>
           </li>
         ))}
       </ul>
     </div>
+    <div class="grid gap-10 sm:grid-cols-3">
+      {footerGroups.map((g) => (
+        <div>
+          <h2 class="font-sans text-sm font-semibold uppercase tracking-[0.08em] !text-gold-500">{g.title}</h2>
+          <ul class="mt-4 space-y-1">
+            {g.links.map((l) => (
+              <li><a href={l.href} class="inline-flex min-h-10 items-center gap-1.5 text-[15px] transition-colors duration-200 hover:text-white">{l.label}{l.external && <Icon name="external" class="size-3.5 opacity-70" />}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   </div>
-  <div class="border-t border-white/15">
-    <p class="mx-auto max-w-[1290px] px-5 py-6 text-center text-xs">{f.copyright}</p>
+  <div class="relative border-t border-white/10">
+    <div class="container-site flex flex-col gap-4 py-6 text-[13px] sm:flex-row sm:items-center sm:justify-between">
+      <p>{f.copyright}</p>
+      <a href={site.memberCta.href} class="inline-flex items-center gap-1.5 font-semibold text-gold-500 hover:text-white">{site.memberCta.label}<Icon name="arrow-right" class="size-4" /></a>
+    </div>
   </div>
 </footer>
