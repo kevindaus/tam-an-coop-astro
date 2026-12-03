@@ -2,9 +2,9 @@
 **Last Updated:** 2026-12-03 · **Mode:** rebuild
 
 ## Current Focus
-**Working on:** Session 3 (homepage + /about-us/), not started.
-**Next steps:** build the homepage + /about-us/ verbatim (re-curl live), establishing the component library. Check that Vercel Web Analytics is collecting.
-**Last completed:** **Session 2**: the scaffold is deployed to https://tam-an-coop-astro.vercel.app/ (Vercel ← GitHub main). Verified 2026-12-03: all 6 security headers, `X-Robots-Tag: noindex` on *.vercel.app, every vercel.json redirect returns 301 to the right target, a slashless URL gets a 308 to the slash form, real 404, robots/sitemap/og image all 200, `lang=en-PH`, Chatway + Analytics scripts present.
+**Working on:** Session 4: remaining pages, starting with the collections (branches, loans, savings, allied, benefits, news) via §18.8.
+**Next steps:** set up §18.8 content collections → migrate the 13 loans + 8 savings + 4 benefits + 6 allied (verbatim, with a per-item word diff) → the listing pages (/product-services/, /product-services-2/, /savings-product/, /allied-businesses/, /member-benefits/) → branches → news + /feed/.
+**Last completed:** **Session 3**: homepage + /about-us/ built verbatim. Word diff vs live: /about-us/ 0 differences; / has only the logged ones (see Decisions). Lighthouse mobile (local): Perf 99/99, A11y 100/100, BP 96 (local-only analytics 404), SEO 92 (no meta descriptions, by design). LCP 1.9s / 2.0s, CLS 0.043 / 0.
 
 ## Page Status
 Full list: docs/content-inventory.md + docs/redirects.md (170 URLs).
@@ -16,7 +16,9 @@ Full list: docs/content-inventory.md + docs/redirects.md (170 URLs).
 | News | 15 | `news` collection | 🔍 |
 | Category archives | 6 | collection listings | 🔍 |
 | Author archives | 3 | 301 → /news/ | ✅ (vercel.json) |
-| `/` | 1 | placeholder (noindex) | 🚧 |
+| `/` | 1 | page | ✅ |
+| `/about-us/` | 1 | page | ✅ |
+| `/search/` (new, noindex) | 1 | Pagefind | ✅ |
 Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭️ Removed
 
 ## Decisions & Divergences
@@ -36,6 +38,15 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
 - 2026-12-03 Added a "Skip to content" link and "Menu" (screen-reader label on the mobile toggle): permitted a11y wayfinding.
 - 2026-12-03 Fonts: self-hosted Poppins (Fontsource, static weights) replaces Google Fonts CDN Poppins + unused Roboto.
 
+- 2026-12-03 **Search → Pagefind**: a static index of `<main>` at build time. The homepage search bar and the new `/search/` page (noindex, not in the sitemap) replace WP's `/?s=`. `/?s=foo` 301s to `/search/?q=foo`. The header search icon isn't reproduced yet.
+- 2026-12-03 Homepage slider: the two image-only slides whose caption was a lone "." have that "." dropped (template placeholder, §10.2). The slider is now a scroll-snap carousel (autoplay 7s, paused on hover/focus, off under reduced motion) instead of Swiper.
+- 2026-12-03 Homepage counters render the real figures in the HTML (live renders 0 and counts up with JS). The count-up is kept as progressive enhancement.
+- 2026-12-03 Homepage `<h1>` = the first slide's title "TAM-AN BMPC" (the live homepage has no h1). The /about-us/ h1 = "Three Decades of God's Unfailing Grace" (live h2). The About pull-quote paragraphs were `<h5>` live and are now `<p>` (same words, same order).
+- 2026-12-03 Zero-width spaces after "NOW OPEN!" / "OILS!" in two homepage news titles were dropped. The news card titles are `<h3>` under the section `<h2>` (live: all h2). The loan-calculator line ("Sample Calculate your Loan Package…") is an `<h2>` (live h4, to avoid a skipped level).
+- 2026-12-03 Alt text written for all content images (WP left them empty). The board/officer and vision/mission/goal/values alt text is **transcribed from the text printed on each image**; check the spellings with the client.
+- 2026-12-03 Screen-reader-only suffixes on repeated link text ("Read Here: <title>", "Read More: <title>", "READ MORE: About Us"): permitted descriptive-link wording.
+- 2026-12-03 Two oversized originals were downscaled to 2560px before import (about hero 8256px, core-values 8000px).
+
 ## Copy Awaiting Approval (new mode)
 - n/a (rebuild)
 
@@ -47,8 +58,13 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
 2. `onlinemembership.tam-an.coop` (A 124.105.199.58) must survive the DNS cutover (docs/deployment.md).
 3. The footer `⍌` glyph isn't in Poppins, so it falls back to a system font (same as live). It shows as a box in headless Chromium only.
 4. `/feed/` → `/rss.xml` gets added with the news collection.
+5. SEO score stays at 92 until meta descriptions are written (seo mode, needs approved copy).
+6. Homepage stats ("AS OF AUGUST 2026") and the countdown are time-sensitive; the client must keep them updated. They're hardcoded in src/pages/index.astro.
 
 ## Session Log
+### 2026-12-03: Session 3, homepage + about
+- Components: HeroSlider, Carousel (+ scripts/carousel.ts), Countdown, SearchBar, StatTile, PromoCard, SectionBand, NewsCard, ServiceCard, BgSection. Images: originals from wp-content/uploads → src/assets/{home,about}/.
+- Verified: word diff, Playwright 1440/390 (no overflow), Lighthouse.
 ### 2026-12-03: Session 2, hosting
 - Repo pushed to GitHub, imported into Vercel by the user. Preview checks passed (see Last completed).
 ### 2026-12-03: Session 2, scaffold (local)

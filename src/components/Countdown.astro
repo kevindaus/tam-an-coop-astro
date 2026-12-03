@@ -1,0 +1,29 @@
+---
+// Elementor countdown (days only). The build-time value is the no-JS fallback; a script keeps it current.
+interface Props { target: number; label: string; expiredMessage: string }
+const { target, label, expiredMessage } = Astro.props;
+const days = Math.max(0, Math.floor((target * 1000 - Date.now()) / 86_400_000));
+const expired = target * 1000 <= Date.now();
+---
+<div class="mx-auto -mt-10 relative z-10 max-w-[900px] px-5" data-countdown={target}>
+  <div class="rounded-[26px] bg-navy-2 p-4 text-center text-white">
+    <div data-live class:list={[expired && 'hidden']}>
+      <p data-days class="text-4xl md:text-5xl font-medium">{days}</p>
+      <p class="text-lg md:text-2xl">{label}</p>
+    </div>
+    <p data-expired class:list={['text-lg md:text-2xl font-medium', !expired && 'hidden']}>{expiredMessage}</p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
+    const t = Number(el.dataset.countdown) * 1000;
+    const left = t - Date.now();
+    if (left <= 0) {
+      el.querySelector('[data-live]')?.classList.add('hidden');
+      el.querySelector('[data-expired]')?.classList.remove('hidden');
+    } else {
+      const d = el.querySelector('[data-days]');
+      if (d) d.textContent = String(Math.floor(left / 86_400_000));
+    }
+  });
+</script>

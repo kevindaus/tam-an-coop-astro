@@ -22,7 +22,7 @@ const seo = Astro.props;
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
     <Header />
-    <main id="main" class="flex-1">
+    <main id="main" class="flex-1" data-pagefind-body={seo.noindex ? undefined : true}>
       <slot />
     </main>
     <Footer />

@@ -7,5 +7,5 @@ export default defineConfig({
   site: 'https://tam-an.coop',
   trailingSlash: 'always',
   vite: { plugins: [tailwindcss()] },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/search/') })],
 });

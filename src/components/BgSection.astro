@@ -1,0 +1,12 @@
+---
+// Section with a full-bleed background photo + colour overlay (Elementor container background).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { image: ImageMetadata; overlay?: string; class?: string; position?: string; imgClass?: string; eager?: boolean }
+const { image, overlay, class: cls = '', position = 'center', imgClass = '', eager = false } = Astro.props;
+---
+<section class:list={['relative isolate overflow-hidden', cls]}>
+  <Image src={image} alt="" widths={[640, 1280, 1920]} sizes="100vw" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} class:list={['absolute inset-0 -z-10 size-full object-cover', imgClass]} style={`object-position:${position}`} />
+  {overlay && <div class="absolute inset-0 -z-10" style={`background:${overlay}`}></div>}
+  <slot />
+</section>

@@ -3,6 +3,18 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "(?<q>.*)"
+        }
+      ],
+      "destination": "/search/?q=:q",
+      "statusCode": 301
+    },
+    {
       "source": "/home-2/",
       "destination": "/",
       "statusCode": 301

@@ -1,0 +1,20 @@
+---
+// Site search (replaces WordPress ?s= search). Pagefind indexes <main data-pagefind-body> at build time.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+---
+<BaseLayout title="Search – TAM-AN BMPC" path="/search/" noindex>
+  <PageHero title="Search" />
+  <section class="mx-auto max-w-[900px] px-5 py-12" data-pagefind-ignore="all">
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <div id="search"></div>
+    <script is:inline src="/pagefind/pagefind-ui.js"></script>
+    <script is:inline>
+      window.addEventListener('DOMContentLoaded', () => {
+        const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false, resetStyles: false });
+        const q = new URLSearchParams(location.search).get('q') || new URLSearchParams(location.search).get('s');
+        if (q) ui.triggerSearch(q);
+      });
+    </script>
+  </section>
+</BaseLayout>

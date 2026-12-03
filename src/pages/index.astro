@@ -1,9 +1,148 @@
 ---
-// Session 2 placeholder. The real homepage is built in Session 3 (verbatim from the live site).
+// Homepage — verbatim from https://tam-an.coop/ (re-fetched 2026-12-03). Section order and copy match the live page.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlider, { type Slide } from '../components/HeroSlider.astro';
+import Countdown from '../components/Countdown.astro';
+import SearchBar from '../components/SearchBar.astro';
+import StatTile from '../components/StatTile.astro';
+import PromoCard from '../components/PromoCard.astro';
+import SectionBand from '../components/SectionBand.astro';
+import NewsCard from '../components/NewsCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import BgSection from '../components/BgSection.astro';
+import { Image } from 'astro:assets';
+
+import sHead from '../assets/home/2026-04-HEAD-OOFFICE-BUILDING-1-scaled.jpg';
+import sGa from '../assets/home/2026-04-Screenshot-2026-04-28-101820.png';
+import s3 from '../assets/home/2025-09-3.jpg';
+import s6 from '../assets/home/2025-09-6-1.jpg';
+import sBoard from '../assets/home/2026-03-Untitled-design-4-1.jpg';
+import sAwards from '../assets/home/2025-09-AWARDS-RECEIVED.jpg';
+import sHiring from '../assets/home/2026-01-WE-ARE.jpg';
+import iMembers from '../assets/home/2025-09-2.png';
+import iYears from '../assets/home/2025-09-3.png';
+import iAssets from '../assets/home/2025-09-4.png';
+import iBranches from '../assets/home/2025-09-1.png';
+import wFaq from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-.jpg';
+import wTesti from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-1.jpg';
+import wTrivia from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-2.jpg';
+import n1 from '../assets/home/2026-08-762974384_1067336995694231_2846399670917578555_n.jpg';
+import n2 from '../assets/home/2026-08-760862196_1996259427759568_8909594136538242663_n.jpg';
+import n3 from '../assets/home/2026-08-758915208_1574664787495292_7198815576883136641_n.jpg';
+import n4 from '../assets/home/2026-04-682504592_987328146996580_1057699172651389801_n.jpg';
+import n5 from '../assets/home/2026-04-Screenshot-2026-04-28-101820.png';
+import n6 from '../assets/home/2026-04-678629535_986362183759843_2160681719016042158_n.jpg';
+import n7 from '../assets/home/2025-08-647262977_949486194114109_8939736169691792178_n.jpg';
+import n8 from '../assets/home/2026-03-642136991_944233221306073_911749245779291425_n.jpg';
+import n9 from '../assets/home/2026-03-640895473_938623015200427_6019730831775286361_n.jpg';
+import icLoans from '../assets/home/2025-08-Cash-and-Loan-copy.png';
+import icSavings from '../assets/home/2025-08-Savings-Icon-1.png';
+import icAllied from '../assets/home/2025-08-Allied-Business-Icon.png';
+import icBenefits from '../assets/home/2025-08-Member-Benefits.png';
+import bgCalc from '../assets/home/2025-08-accountant-expert-doing-finances-and-calculating-t-2025-02-20-03-37-36-utc-scaled.jpg';
+import bgAbout from '../assets/home/2025-09-Untitled-design-25.jpg';
+import aboutPhoto from '../assets/home/2025-08-9A-BNW.jpg';
+
+const slides: Slide[] = [
+  { image: sHead, alt: 'TAM-AN BMPC head office building', overlay: '#0000005C', titleTag: 'h1', title: 'TAM-AN BMPC',
+    text: 'TAM-AN BMPC is a multipurpose cooperative duly registered with the Cooperative Development Authority. Our Head Office is strategically located in Poblacion South, Solano, Nueva Vizcaya. The cooperative was founded in 1991 by Mr. Jose D. Tomas Sr.',
+    button: 'Learn More >', href: '/about-us/' },
+  { image: sGa, alt: 'Members gathered at the 35th TAM-AN BMPC General Assembly', overlay: '#0000005C', title: '35TH TAM-AN BMPC GA', button: 'Visit News >', href: '/news-35thga/' },
+  { image: s3, alt: "TAM-AN BMPC – Let's Build a Better Future Together, Ka Tam-an" },
+  { image: s6, alt: "Let's build a better future together, Ka Tam-an" },
+  { image: sBoard, alt: 'The TAM-AN BMPC Board of Directors', overlay: '#09058280', title: 'THE BOARD OF DIRECTORS' },
+  { image: sAwards, alt: 'Awards received by TAM-AN BMPC', overlay: '#00000036', button: 'View Awards >', href: '/awards-received/', wholeLink: true },
+  { image: sHiring, alt: 'We are continuously hiring – join our team', overlay: 'rgba(0,0,0,0.5)', button: 'Check Vacancies >', href: '/hiring/', wholeLink: true },
+];
 ---
-<BaseLayout title="TAM-AN BMPC – Let's build A Better Future Together Ka Tam-an" path="/" noindex>
-  <section class="mx-auto max-w-[1290px] px-5 py-24 text-center">
-    <h1 class="text-3xl font-semibold">TAM-AN BMPC</h1>
+<BaseLayout title="TAM-AN BMPC – Let's build A Better Future Together Ka Tam-an" path="/">
+  <HeroSlider slides={slides} />
+
+  <Countdown target={1807316220} label="DAYS BEFORE 36TH GENERAL ASSEMBLY" expiredMessage="HAPPY 36TH ANNUAL GENERAL ASSEMBLY KA TAM-AN!" />
+  <SearchBar />
+
+  <section class="mx-auto max-w-[1100px] px-5 py-12">
+    <h2 class="text-center text-2xl md:text-[35px] font-semibold">Our Growth in Numbers</h2>
+    <div class="mt-8 grid gap-4">
+      <StatTile wide value="437,183" label="KA TAM-AN MEMBERS AS OF AUGUST 2026" />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StatTile icon={iMembers} value="81,279" label="REGULAR MEMBERS" />
+        <StatTile icon={iMembers} value="254,492" label="ASSOCIATE MEMBERS" />
+        <StatTile icon={iMembers} value="101,412" label="LEGACY SAVERS MEMBERS" />
+        <StatTile icon={iYears} value="35" label="YEARS IN SERVICE" />
+        <StatTile icon={iAssets} value="9.6" label="ASSETS IN BILLIONS" />
+        <StatTile icon={iBranches} value="85" label="BRANCHES" />
+      </div>
+    </div>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <PromoCard title="FAQs" text="Frequently Asked Ka Tam-an Questions" href="/faqs/" image={wFaq} overlay="rgba(0,21,136,0.75)" />
+      <PromoCard title="Testimonials" text="Providing 100% Customer care, We hear from our Members" href="/testimony/" image={wTesti} overlay="rgba(1,0,158,0.71)" />
+      <PromoCard title="Trivias" text="Kaalaman sa ating Kooperatiba." href="/trivias/" image={wTrivia} overlay="rgba(0,8,83,0.73)" />
+    </div>
   </section>
+
+  <section>
+    <SectionBand title="LATEST NEWS" />
+    <div class="mx-auto grid max-w-[1100px] gap-x-6 gap-y-14 px-5 py-12 md:grid-cols-2 lg:grid-cols-3">
+      <NewsCard title="KAMUSTAHAN KA TAM-AN CONTINUES TO SERVE KA TAM-AN MEMBERS" href="/kamustahan/" image={n1} alt="Kamustahan Ka Tam-an activity with members">
+        <p>Ang goal ng activity na ito ay kumustahin ang kanilang membership journey sa ating Kooperatiba, pakinggan ang kanilang experiences, feedback, suggestions, at mas maintindihan ang kanilang mga pangangailangan. Isa rin itong pagkakataon para ma-remind sila sa mga benefits, responsibilities, at value ng pagiging bahagi ng ating Kooperatiba.</p>
+      </NewsCard>
+      <NewsCard title="EMPLOYEE'S SPORTSFEST IGNITES ITS FIRST STRETCH" href="/sportfest/" image={n2} alt="Employees at the Ka Tam-an Sportsfest trainings">
+        <p>Behind every great game is days of dedication, teamwork, and preparation. The trainings and try-outs for the 𝟑𝐫𝐝 𝐊𝐚 𝐓𝐚𝐦-𝐚𝐧 𝐒𝐩𝐨𝐫𝐭𝐬𝐟𝐞𝐬𝐭 𝟐𝟎𝟐𝟔 have officially begun, bringing out the true spirit of camaraderie and excellence across our community.</p>
+      </NewsCard>
+      <NewsCard title="LEGACY SAVERS LAB COOP STRENGTHEN ITS OPERATIONS BY ONE-ON-ONE PMES" href="/lc-pmes/" image={n3} alt="Legacy Savers one-on-one PMES session">
+        <p>Legacy Savers visited Quezon, Solano and Solano West Elementary School, connecting with community members through one-on-one PMES sessions on the cooperative’s savings and deposit products for their children and families.</p>
+      </NewsCard>
+      <NewsCard title="OATH TAKING CEREMONY OF NEWLY APPOINTED COMMITTEE OFFICERS" href="/news-oath/" image={n4} alt="Newly appointed committee officers taking their oath">
+        <p>Our cooperative’s newly appointed officers of the Education and Training Comittee, Ethics Committee, Mediation and Conciliation Committee, Gender and Development Committee, and Committee on Social Responsibility formally took their oath today, April 25, 2026, at Tam-an Mt. Resort and Hotel, Busilac, Bayombong, Nueva Vizcaya.</p>
+      </NewsCard>
+      <NewsCard title="HAPPY 35TH ANNUAL GENERAL ASSEMBLY" href="/news-35thga/" image={n5} alt="Members at the 35th Annual General Assembly">
+        <p>A meaningful celebration of unity, growth, and shared purpose marked our 35th Annual General Assembly.</p>
+      </NewsCard>
+      <NewsCard title="STRENGTHENING PARTNERSHIPS, EMPOWERING COMMUNITIES" href="/news-dswd/" image={n6} alt="TAM-AN BMPC partnership signing">
+        <p>It’s official! Our 𝐓𝐀𝐌-𝐀𝐍 𝐄𝐕𝐄𝐍𝐓𝐒 𝐏𝐋𝐀𝐂𝐄 𝐀𝐍𝐃 𝐇𝐎𝐓𝐄𝐋 is now open!</p>
+        <p>From breathtaking views to unparalleled service, your new home away from home is finally here. Come experience your best memories with us!</p>
+      </NewsCard>
+      <NewsCard title="TAM-AN EVENTS PLACE AND HOTEL IS NOW OPEN!" href="/2nd-community-support-program-at-nueva-vizcaya/" image={n7} alt="TAM-AN Events Place and Hotel">
+        <p>It’s official! Our 𝐓𝐀𝐌-𝐀𝐍 𝐄𝐕𝐄𝐍𝐓𝐒 𝐏𝐋𝐀𝐂𝐄 𝐀𝐍𝐃 𝐇𝐎𝐓𝐄𝐋 is now open!</p>
+        <p>From breathtaking views to unparalleled service, your new home away from home is finally here. Come experience your best memories with us!</p>
+      </NewsCard>
+      <NewsCard title="KA TAM-AN FIELD TRIP AND STUDY TOUR" href="/tam-an-school-support-program-grants-three-schools-in-benguet-with-brand-new-school-equipment-2/" image={n8} alt="Participants of the Ka Tam-an field trip and study tour">
+        <p>Participants had an unforgettable time filled with picture-taking, laughter, shared meals, and new friendships formed along the journey. Beyond the fun and excitement, they also gained valuable insights into the cooperative’s programs, activities, and allied businesses.</p>
+      </NewsCard>
+      <NewsCard title="NEW FACE OF OUR TAM-AN OILS!" href="/tam-an-bmpc-receives-4-prestigious-awards-from-natcco/" image={n9} alt="The new TAM-AN Oil gas station">
+        <p>Sa bawat biyahe ninyo—maikli man o malayo—lagi ninyong kasama ang TAM-AN OIL.</p>
+      </NewsCard>
+    </div>
+  </section>
+
+  <section>
+    <SectionBand title="PRODUCT AND SERVICES" />
+    <div class="mx-auto grid max-w-[1100px] gap-12 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <ServiceCard title="Cash & Loans" text="Get to your goals faster. Turn your dreams into reality through our different kinds of loan product." href="/product-services-2/" icon={icLoans} />
+      <ServiceCard title="Savings" text="Our savings account products provide convenience in savings, managing, monitoring finances and growing your funds." href="/savings-product/" icon={icSavings} />
+      <ServiceCard title="Allied Businesses" text="Secure your savings, avoid taking a risk and get secured. Avail our allied businesses." href="/allied-businesses/" icon={icAllied} />
+      <ServiceCard title="Member Benefits" text="We value health care for our coop members and secure their savings." href="/member-benefits/" icon={icBenefits} />
+    </div>
+  </section>
+
+  <BgSection image={bgCalc} overlay="rgba(0,0,0,0.35)" class="py-10">
+    <div class="mx-auto max-w-[1100px] px-5">
+      <div class="bg-white/60 px-6 py-6 text-center">
+        <a href="https://tbmpc-loans.base44.app" class="inline-block bg-button px-5 py-2 text-sm font-medium text-white hover:bg-nav">CALCULATE</a>
+        <h2 class="mt-4 text-lg md:text-2xl font-semibold">Sample Calculate your Loan Package<br />according to your budget and desired loan product!</h2>
+      </div>
+    </div>
+  </BgSection>
+
+  <BgSection image={bgAbout} class="py-12">
+    <div class="mx-auto grid max-w-[1290px] items-center gap-10 px-5 lg:grid-cols-2">
+      <Image src={aboutPhoto} alt="The founding members of Tam-an Banaue Multipurpose Cooperative" widths={[640, 1024]} sizes="(min-width: 1024px) 50vw, 100vw" class="w-full h-auto" />
+      <div class="text-white">
+        <h2 class="text-3xl md:text-[35px] font-semibold !text-white">About Us</h2>
+        <p class="mt-5 text-sm leading-relaxed">The story of Tam-an Banaue Multipurpose Cooperative is one of hard work and resilience in the midst of inundating trials. From its humble beginnings in the mountains of Banaue, it now stands as one with cooperatives at the pinnacle of success.Known for its tagline “Let’s Build a Better Future Together”, Tam-an BMPC manifests its commitment to the community in its brand of helping one another without regard to borders, ethnicity, or differences in beliefs, no matter how insurmountable the problems seem.</p>
+        <a href="/about-us/" class="mt-8 inline-block bg-button px-5 py-2.5 text-sm font-medium text-white hover:bg-nav">READ MORE<span class="sr-only">: About Us</span></a>
+      </div>
+    </div>
+  </BgSection>
 </BaseLayout>
