@@ -1,0 +1,64 @@
+---
+// Playbook §18.5. All <head> output goes through here.
+// Parity with the live site: robots "max-image-preview:large", no meta description (none exists on the live site).
+import { buildSchema, type PageType } from '../lib/schema';
+import { site } from '../data/site';
+
+export interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+  pageType?: PageType;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  modified?: string;
+  schemaNodes?: Record<string, unknown>[];
+}
+
+const {
+  title, description, path = Astro.url.pathname, pageType = 'WebPage',
+  ogType = 'website', ogImage, noindex = false, modified, schemaNodes,
+} = Astro.props;
+
+const canonical = new URL(path, Astro.site).href;
+const ogImageUrl = new URL(ogImage ?? '/og-default.jpg', Astro.site).href;
+
+const schema = buildSchema({
+  site: Astro.site!.href,
+  canonical, title, description, modified, pageType,
+  org: { ...site.org, logo: new URL(site.org.logo, Astro.site).href },
+  extraNodes: schemaNodes,
+});
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'max-image-preview:large'} />
+<meta name="theme-color" content={site.themeColor} />
+
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<meta property="og:locale" content="en_PH" />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={site.org.name} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+{ogType === 'article' && modified && <meta property="article:modified_time" content={modified} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+{description && <meta name="twitter:description" content={description} />}
+<meta name="twitter:image" content={ogImageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

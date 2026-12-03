@@ -1,0 +1,102 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/home-2/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-3/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/time-deposit-2/",
+      "destination": "/time-deposit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/online-banking-login/",
+      "destination": "https://onlinemembership.tam-an.coop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/membership/",
+      "destination": "https://onlinemembership.tam-an.coop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/membership/online-membership/",
+      "destination": "https://onlinemembership.tam-an.coop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/view-applicatio-status/",
+      "destination": "https://onlinemembership.tam-an.coop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-:name.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<sub>.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

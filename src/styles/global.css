@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+
+/* Tokens sampled from the live site (Elementor kit post-6.css + computed styles, 2026-12-03). See docs/design-system.md */
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  --color-royal: #0007cb;      /* header top bar */
+  --color-nav: #1559ed;        /* active nav item */
+  --color-cta: #2872fa;        /* "Be a Ka Tam-an Member" button */
+  --color-submenu: #0f6acb;    /* dropdown background */
+  --color-navy: #001e74;       /* section bands (LATEST NEWS, PRODUCT AND SERVICES) */
+  --color-navy-2: #002a80;     /* countdown card */
+  --color-footer: #025cb1;     /* footer background */
+  --color-footer-heading: #8ed1fc;
+  --color-button: #2f00db;     /* "Read Here" buttons */
+  --color-stat: #0f00ff;       /* counter icons */
+  --color-ink: #323335;        /* headings (kit primary) */
+  --color-body: #3a4f66;       /* body text (Blocksy) */
+  --color-page: #fafbfc;       /* page background */
+  --color-mist: #f5fafb;
+  --color-orange: #f98f07;     /* kit secondary */
+  --color-sky: #37acec;        /* kit accent */
+  --color-muted: #6e6e6e;      /* kit text #7A7A7A darkened for AA 4.5:1 (logged divergence) */
+}
+
+@layer base {
+  html { font-family: var(--font-sans); color: var(--color-body); background: var(--color-page); }
+  h1, h2, h3, h4 { color: var(--color-ink); font-weight: 600; }
+  :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
