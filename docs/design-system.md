@@ -42,3 +42,8 @@
 | `NewsCard` | Image, title, excerpt, "Read Here" |
 | `ServiceCard` | Icon, title, text, "Read More" |
 | `BgSection` | Section with a full-bleed background photo + overlay |
+| `PriceTable` | Loan/savings price table: coloured header, rate, period, feature list (eye = section, check = item), ribbon |
+| `Blocks` | Renders an extracted Elementor block list (headings, divider, images, blue table rows, icon boxes, buttons, maps) |
+| `PostByline` | AUTHOR / DATE / CATEGORY meta line (CSS slash separators) |
+| `ListingIntro` | Listing-page `<h1>` + optional divider + intro |
+| `CategoryArchive` | "Category <name>" archive: 3-column cards + WP-style pagination |

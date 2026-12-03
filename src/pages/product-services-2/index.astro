@@ -1,0 +1,29 @@
+---
+// /product-services-2/ (nav: CASH AND LOANS): verbatim from the live page (WP page 11). Image alts = each loan's own title.
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListingIntro from '../../components/ListingIntro.astro';
+import { getProducts, wpImage } from '../../lib/content';
+import { breadcrumb } from '../../lib/schema';
+// Live order and images (the grid shows 11 loans; techno and walang-iwanan aren't on it).
+const order: [string, string][] = [
+  ['regular-loan', '1'], ['business-loan', '2'], ['market-vendors-loan', '4'], ['vehicle-loan', '5'],
+  ['pangmatatag-na-negosyo-loan', '10'], ['housing-loan', '8'], ['rice-loan', '7'], ['agricultural-loan', '9'],
+  ['bayanihan-loan', '13'], ['pondo-sa-pagbabago-at-pagaasenso-loan', '11'], ['emergency-loan', '3'],
+];
+const loans = await getProducts('loan');
+const items = order.map(([slug, n]) => {
+  const p = loans.find((l) => l.data.path === `/${slug}/`);
+  if (!p) throw new Error(`Missing loan ${slug}`);
+  return { href: p.data.path, title: p.data.title, img: wpImage(`https://tam-an.coop/wp-content/uploads/2025/10/${n}-scaled.jpg`) };
+});
+const url = new URL('/product-services-2/', Astro.site).href;
+---
+<BaseLayout title="CASH AND LOANS – TAM-AN BMPC" path="/product-services-2/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'CASH AND LOANS')]}>
+  <ListingIntro title="CASH AND LOANS" color="#0719F9" divider intro="Get to your goals faster. Turn your dreams into reality through our different kinds of loan product." />
+  <ul class="mx-auto grid max-w-[1140px] grid-cols-2 gap-4 px-5 py-12 md:grid-cols-4 md:gap-5 md:pb-20">
+    {items.map((i, n) => (
+      <li><a href={i.href} class="block transition-opacity hover:opacity-85"><Image src={i.img} alt={i.title} loading={n < 2 ? 'eager' : 'lazy'} fetchpriority={n === 0 ? 'high' : 'auto'} widths={[200, 300, 400, 600]} sizes="(min-width: 768px) 270px, 45vw" class="aspect-square w-full object-cover" /></a></li>
+    ))}
+  </ul>
+</BaseLayout>

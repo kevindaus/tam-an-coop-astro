@@ -1,0 +1,62 @@
+{
+  "kind": "savings",
+  "path": "/regular-saving-deposit/",
+  "wpTitle": "Regular Saving Deposit – TAM-AN BMPC",
+  "pubDate": "2025-08-16T10:34:45",
+  "updatedDate": "2026-04-17T01:06:30",
+  "byline": {
+    "author": "admin",
+    "date": "August 16, 2025",
+    "category": "Savings Product"
+  },
+  "categorySlug": "savings-and-product",
+  "title": "Regular Saving Deposit",
+  "features": [
+    {
+      "text": "INTEREST RATE",
+      "heading": true
+    },
+    {
+      "text": "2% per annum with average daily balance of P1,000.00"
+    },
+    {
+      "text": "MAINTAINING BALANCE",
+      "heading": true
+    },
+    {
+      "text": "P100.00"
+    },
+    {
+      "text": "DESCRIPTION",
+      "heading": true
+    },
+    {
+      "text": "Initial deposit of P100.00"
+    },
+    {
+      "text": "Interest is computed quarterly"
+    },
+    {
+      "text": "Can be withdrawn anytime."
+    },
+    {
+      "text": "Deposits below P1,000.00 with no transaction for one year is subject for dormancy."
+    },
+    {
+      "text": "Member is entitled to a LIFETIME HOSPITALIZATION BENEFIT upon reaching the required minimum balance of P5,000 for at least thirty (30) days before hospitalization admission"
+    }
+  ],
+  "ribbon": "Popular",
+  "imageUrl": "https://tam-an.coop/wp-content/uploads/2026/04/New-Project-24-1.png",
+  "back": {
+    "label": "BACK TO SAVINGS PRODUCT",
+    "href": "/savings-product/",
+    "liveHref": "/product-services-2/savings-product/"
+  },
+  "accent": {
+    "header": "#0100B4",
+    "button": "#070CF9"
+  },
+  "postTitle": "Regular Saving Deposit",
+  "excerpt": "Regular Saving Deposit INTEREST RATE 2% per annum with average daily balance of P1,000.00 MAINTAINING BALANCE P100.00 DESCRIPTION Initial deposit of P100.00 Interest is computed quarterly Can be withdrawn anytime. Deposits below P1,000.00 with no transaction for one year is…"
+}

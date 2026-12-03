@@ -1,0 +1,84 @@
+{
+ "kind": "allied",
+ "path": "/tam-an-oil-gas-station/",
+ "wpTitle": "TAM-AN Oil Gas Station – TAM-AN BMPC",
+ "pubDate": "2025-08-16T13:49:59",
+ "updatedDate": "2025-09-17T02:18:48",
+ "byline": {
+  "author": "admin",
+  "date": "August 16, 2025",
+  "category": "ALLIED BUSINESSES"
+ },
+ "categorySlug": "allied-businesses",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "TAM-AN OIL GAS STATION"
+  },
+  {
+   "type": "divider",
+   "src": "https://tam-an.coop/wp-content/uploads/2025/08/line-divider-2.png"
+  },
+  {
+   "type": "image",
+   "src": "https://tam-an.coop/wp-content/uploads/2025/08/TAM-AN-OIL-GAS-STATIONS.jpg"
+  },
+  {
+   "type": "image",
+   "src": "https://tam-an.coop/wp-content/uploads/2025/08/TAM-AN-OIL-GAS-STATIONS-2.jpg"
+  },
+  {
+   "type": "iconBox",
+   "title": "ADDRESS",
+   "text": "Purok 6 Brgy. Busilac, Bayombong, Nueva Vizcaya\n\nBambang, Nueva Vizcaya\n\nPurok 3, Guinatan, City of Ilagan, Isabela\n\nSan Leonardo, Aglipay, Quirino\n\nAndres Bonifacio, Diffun, Quirino\n\nTAM-AN BMPC Bldg, Buenavista, Maddela, Quirino\n\nNational Highway, Bugallon Proper, Ramon, Nueva Vizcaya\n\nNational Highway, Brgy. Poblacion, Diadi, Nueva Vizcaya",
+   "icon": "e-font-icon-svg e-fas-map-marker-alt",
+   "stacked": true
+  },
+  {
+   "type": "iconBox",
+   "title": "EMAIL",
+   "text": "banaueresort16@yahoo.com",
+   "icon": "e-font-icon-svg e-fas-envelope"
+  },
+  {
+   "type": "iconBox",
+   "title": "FB PAGE",
+   "text": "www.facebook.com/tamanoil2 www.facebook.com/tamanbambang www.facebook.com/TamanOil4 www.facebook.com/TamAnOilDiffun www.facebook.com/profile.php?id=61555418473348 www.facebook.com/profile.php?id=61556116130143",
+   "icon": "e-font-icon-svg e-fab-facebook-f"
+  },
+  {
+   "type": "iconBox",
+   "title": "CONTACT NO.",
+   "text": "0926-539-6334 / 0935-420-4299",
+   "icon": "e-font-icon-svg e-fas-phone-square-alt"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO ALLIED BUSINESS",
+   "href": "/allied-businesses/",
+   "liveHref": "/product-services-2__trashed/allied-businesses/"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "text",
+      "html": "<p>Bambang, Nueva Vizcaya</p>"
+     }
+    ],
+    [],
+    [],
+    []
+   ]
+  }
+ ],
+ "accent": {
+  "button": "#F98F07",
+  "heading": "#F98F07",
+  "icon": "#F98F07"
+ },
+ "postTitle": "TAM-AN Oil Gas Station",
+ "excerpt": "TAM-AN OIL GAS STATION ADDRESS Purok 6 Brgy. Busilac, Bayombong, Nueva Vizcaya Bambang, Nueva Vizcaya Purok 3, Guinatan, City of Ilagan, Isabela San Leonardo, Aglipay, Quirino Andres Bonifacio, Diffun, Quirino TAM-AN BMPC Bldg, Buenavista, Maddela, Quirino National Highway, Bugallon Proper,…"
+}

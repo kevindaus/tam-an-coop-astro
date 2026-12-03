@@ -1,0 +1,12 @@
+---
+// Blocksy post meta line: author / date / category (verbatim). Author archives are 301'd, so the author is plain text.
+interface Props { byline?: { author?: string; date?: string; category?: string }; categorySlug: string; pubDate: Date }
+const { byline, categorySlug, pubDate } = Astro.props;
+---
+{byline && (
+  <ul class="mx-auto flex max-w-[750px] flex-wrap items-center gap-x-2 px-5 pt-8 text-xs font-semibold uppercase text-body">
+    {byline.author && <li>{byline.author}</li>}
+    {byline.date && <li class="before:mr-2 before:content-['/']"><time datetime={pubDate.toISOString()}>{byline.date}</time></li>}
+    {byline.category && <li class="before:mr-2 before:content-['/']"><a href={`/category/${categorySlug}/`} class="hover:text-nav">{byline.category}</a></li>}
+  </ul>
+)}

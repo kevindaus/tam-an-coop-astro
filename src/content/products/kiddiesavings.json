@@ -1,0 +1,63 @@
+{
+  "kind": "savings",
+  "path": "/kiddiesavings/",
+  "wpTitle": "Kiddie Savings – TAM-AN BMPC",
+  "pubDate": "2026-04-22T05:41:00",
+  "updatedDate": "2026-05-05T06:42:32",
+  "byline": {
+    "author": "Shanleigh Lubong",
+    "date": "April 22, 2026",
+    "category": "Savings Product"
+  },
+  "categorySlug": "savings-and-product",
+  "title": "Kiddie Savings Account",
+  "features": [
+    {
+      "text": "INTEREST RATE",
+      "heading": true
+    },
+    {
+      "text": "2% Interest per year upon reaching the minimum balance of 500.00 peso"
+    },
+    {
+      "text": "MAINTAINING BALANCE",
+      "heading": true
+    },
+    {
+      "text": "P100.00"
+    },
+    {
+      "text": "DESCRIPTION",
+      "heading": true
+    },
+    {
+      "text": "100.00 Initial Deposit"
+    },
+    {
+      "text": "Can be withdrawn anytime"
+    },
+    {
+      "text": "Interest is computed quarterly"
+    },
+    {
+      "text": "No Dormancy"
+    },
+    {
+      "text": "Direct beneficiary of Lifetime Hospitalization Benefit upon reaching the required minimum balance of P5,000 for at least thirty (30) days before hospitalization admission"
+    }
+  ],
+  "ribbon": "Popular",
+  "imageUrl": "https://tam-an.coop/wp-content/uploads/2026/04/New-Project-30-1.png",
+  "back": {
+    "label": "BACK TO SAVINGS PRODUCT",
+    "href": "/legacy-savers/",
+    "liveHref": "/legacy-savers/"
+  },
+  "accent": {
+    "header": "#0100B4",
+    "button": "#070CF9"
+  },
+  "backdrop": "https://tam-an.coop/wp-content/uploads/2026/04/650802104_122170672358624323_1551554124143999792_n.jpg",
+  "postTitle": "Kiddie Savings",
+  "excerpt": "Kiddie Savings Account INTEREST RATE 2% Interest per year upon reaching the minimum balance of 500.00 peso MAINTAINING BALANCE P100.00 DESCRIPTION 100.00 Initial Deposit Can be withdrawn anytime Interest is computed quarterly No Dormancy Direct beneficiary of Lifetime Hospitalization Benefit…"
+}

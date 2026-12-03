@@ -1,0 +1,70 @@
+{
+  "kind": "savings",
+  "path": "/time-deposit/",
+  "wpTitle": "Time Deposit – TAM-AN BMPC",
+  "pubDate": "2025-08-16T11:15:34",
+  "updatedDate": "2025-08-17T05:52:54",
+  "byline": {
+    "author": "admin",
+    "date": "August 16, 2025",
+    "category": "Savings Product"
+  },
+  "categorySlug": "savings-and-product",
+  "title": "Time Deposit",
+  "features": [
+    {
+      "text": "DESCRIPTION",
+      "heading": true
+    },
+    {
+      "text": "The deposit will be TAX FREE and shall also be free of any service charges."
+    },
+    {
+      "text": "Monthly computation of interest"
+    },
+    {
+      "text": "If pre terminated, savings deposit rate of 2% per annum shall apply."
+    },
+    {
+      "text": "If not renewed at maturity date, the interest rate after maturity date shall be computed at two (2) percent per annum. The cooperative reserves the right to be notified twenty (20) days in advance in case of pre-termination."
+    }
+  ],
+  "ribbon": "Popular",
+  "matrix": {
+    "title": "TIME DEPOSIT MATRIX",
+    "columns": [
+      "AMOUNT",
+      "5-8 MONTHS",
+      "9-12 MONTHS"
+    ],
+    "rows": [
+      [
+        "P100,000.00-P1,000,000.00",
+        "4%",
+        "4.25%"
+      ],
+      [
+        "P1,000,001.00-P2,000,000.00",
+        "4.25%",
+        "4.75&"
+      ],
+      [
+        "P2,000,001 and Above",
+        "4.75%",
+        "5%"
+      ]
+    ]
+  },
+  "back": {
+    "label": "BACK TO SAVINGS PRODUCT",
+    "href": "/savings-product/",
+    "liveHref": "/product-services-2/savings-product/"
+  },
+  "brokenImageOnLive": "https://tam-an.coop/wp-content/uploads/2025/08/TBMPC_TIME-DEPOSIT.jpg",
+  "accent": {
+    "header": "#F98F07",
+    "button": "#F98F07"
+  },
+  "postTitle": "Time Deposit",
+  "excerpt": "Time Deposit DESCRIPTION The deposit will be TAX FREE and shall also be free of any service charges. Monthly computation of interest If pre terminated, savings deposit rate of 2% per annum shall apply. If not renewed at maturity date,…"
+}

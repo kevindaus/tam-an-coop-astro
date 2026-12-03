@@ -1,0 +1,8 @@
+---
+import CategoryArchive from '../../../components/CategoryArchive.astro';
+import { getArchivePages } from '../../../lib/content';
+export async function getStaticPaths() {
+  return (await getArchivePages()).filter((p) => p.page === 1).map((p) => ({ params: { cat: p.category.slug }, props: p }));
+}
+---
+<CategoryArchive {...Astro.props} />

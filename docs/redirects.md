@@ -179,5 +179,7 @@ Default: every URL keeps its path (trailing slash, as on WP). ❓ = needs a clie
 | `/feed/` | `/rss.xml` (rewrite) | migrate | WP RSS, kept per §10.4 (added with the news collection) |
 | `/wp-sitemap.xml`, `/wp-sitemap-*.xml` | `/sitemap-index.xml` | 301 | Core WP sitemaps → the Astro sitemap |
 | `/wp-content/uploads/*` (linked images/files) | new asset paths | 301 where linked externally | Decided per file in the build sessions (§10.3) |
-| `/?s=…` (search) | ❓ | ❓ | The live site has search. Drop it (log it) or add Pagefind |
+| `/?s=…` (search) | `/search/?q=…` | 301 | Pagefind replaces WP search (decided 2026-12-03) |
 | `/category/*/page/N/` | category listing | 301 or reproduce | Decided in the build |
+| `/product-services-2__trashed/{product-services,savings-product,member-benefits,allied-businesses}/` | `/{slug}/` | 301 | WP old-slug redirects, still linked from live pages (found 2026-12-03, Session 4) |
+| `/product-services-2/{product-services,savings-product,member-benefits,allied-businesses}/` | `/{slug}/` | 301 | Same (WP old-slug redirects) |

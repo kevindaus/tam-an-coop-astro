@@ -1,0 +1,39 @@
+{
+ "kind": "allied",
+ "path": "/tam-an-commercial-stalls/",
+ "wpTitle": "TAM-AN Commercial Stalls – TAM-AN BMPC",
+ "pubDate": "2025-08-16T14:02:34",
+ "updatedDate": "2025-09-17T02:20:58",
+ "byline": {
+  "author": "admin",
+  "date": "August 16, 2025",
+  "category": "ALLIED BUSINESSES"
+ },
+ "categorySlug": "allied-businesses",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "TAM-AN COMMERCIAL STALLS"
+  },
+  {
+   "type": "divider",
+   "src": "https://tam-an.coop/wp-content/uploads/2025/08/line-divider-1.png"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO ALLIED BUSINESS",
+   "href": "/allied-businesses/",
+   "liveHref": "/product-services-2__trashed/allied-businesses/"
+  }
+ ],
+ "brokenImagesOnLive": [
+  "https://tam-an.coop/wp-content/uploads/2025/08/TAM-AN-COMMERCIAL-STALLS-1.jpg"
+ ],
+ "accent": {
+  "button": "#F98F07",
+  "heading": "#F98F07"
+ },
+ "postTitle": "TAM-AN Commercial Stalls",
+ "excerpt": "TAM-AN COMMERCIAL STALLS BACK TO ALLIED BUSINESS"
+}

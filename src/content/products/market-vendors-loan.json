@@ -1,0 +1,77 @@
+{
+  "kind": "loan",
+  "path": "/market-vendors-loan/",
+  "wpTitle": "Market Vendors Loan – TAM-AN BMPC",
+  "pubDate": "2025-08-16T02:43:37",
+  "updatedDate": "2025-10-28T01:53:32",
+  "byline": {
+    "author": "admin",
+    "date": "August 16, 2025",
+    "category": "CASH AND LOANS"
+  },
+  "categorySlug": "cash-and-loans",
+  "title": "Market Vendors Loan",
+  "subheading": "For additional capital of market vendor members with at least 1 year business operation.",
+  "price": "As low as 24% per annum of Interest Rate",
+  "period": "TERMS: 1-12 Months",
+  "features": [
+    {
+      "text": "QUALIFICATIONS",
+      "heading": true
+    },
+    {
+      "text": "1. Must be 18 to 60 years old."
+    },
+    {
+      "text": "2. Must have passed the 6 C’s of Credit: Capital, Condition, Capacity, Collateral, Character and Cash Flow."
+    },
+    {
+      "text": "3. Must have a good credit reputation in the community or barangay and other financial institutions."
+    },
+    {
+      "text": "4. Must have an existing business for at least one year prior to loan application. The borrower including family members who are co-makers must have a stable and reliable source of income to ensure that the loan will be sufficiently paid at maturity date."
+    },
+    {
+      "text": "5. Must have a clear loan purpose. The borrower must use the loan according to the purpose or intention he planned to engage. The line of expertise whom the borrower had an experience and knowledge will be considered in the loan approval."
+    },
+    {
+      "text": "REQUIREMENTS",
+      "heading": true
+    },
+    {
+      "text": "1. 2 pcs. 2x2 ID pictures each (husband and wife)"
+    },
+    {
+      "text": "2. Photocopies of at least 2 valid ID’s each (husband and wife)"
+    },
+    {
+      "text": "3. Sketch of permanent address"
+    },
+    {
+      "text": "4. Barangay Clearance"
+    },
+    {
+      "text": "5. Business permit(if with registered Business)"
+    },
+    {
+      "text": "6. CI/BI Fee"
+    },
+    {
+      "text": "7. Other Pertinent documents if with collateral"
+    }
+  ],
+  "ribbon": "Popular",
+  "imageUrl": "https://tam-an.coop/wp-content/uploads/2025/10/4-scaled.jpg",
+  "back": {
+    "label": "BACK TO CASH AND LOANS",
+    "href": "/product-services/",
+    "liveHref": "/product-services-2/product-services/"
+  },
+  "accent": {
+    "header": "#0011AE",
+    "button": "#0011AE"
+  },
+  "backdrop": "https://tam-an.coop/wp-content/uploads/2025/10/4-scaled.jpg",
+  "postTitle": "Market Vendors Loan",
+  "excerpt": "Market Vendors Loan For additional capital of market vendor members with at least 1 year business operation. As low as 24% per annum of Interest Rate TERMS: 1-12 Months QUALIFICATIONS 1. Must be 18 to 60 years old. 2. Must…"
+}

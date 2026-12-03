@@ -1,0 +1,37 @@
+---
+// Elementor price table (loan / savings products). Colours per product from its Elementor CSS.
+interface Props {
+  title: string; subheading?: string; price?: string; period?: string;
+  features: { text: string; heading?: boolean }[]; ribbon?: string; headerColor?: string; headingTag?: 'h1' | 'h2';
+}
+const { title, subheading, price, period, features, ribbon, headerColor = '#0011AE', headingTag: H = 'h1' } = Astro.props;
+---
+<div class="relative overflow-hidden bg-mist text-center">
+  <div class="px-6 py-4" style={`background:${headerColor}`}>
+    <H class="text-2xl font-semibold !text-white">{title}</H>
+    {subheading && <p class="mt-1 text-[13px] text-white">{subheading}</p>}
+  </div>
+  {(price || period) && (
+    <div class="px-6 pt-6">
+      {price && <p class="text-xl font-semibold text-[#555]">{price}</p>}
+      {period && <p class="text-orange">{period}</p>}
+    </div>
+  )}
+  <ul class="px-6 py-6 text-sm text-muted">
+    {features.map((f) => (
+      <li class="mx-auto flex max-w-[560px] items-start justify-center gap-2 border-b border-black/10 py-3 last:border-0">
+        {f.heading ? (
+          <svg aria-hidden="true" class="mt-0.5 size-4 shrink-0 fill-orange" viewBox="0 0 576 512"><path d="M572.52 241.4C518.29 135.59 410.93 64 288 64S57.68 135.64 3.48 241.41a32.35 32.35 0 0 0 0 29.19C57.71 376.41 165.07 448 288 448s230.32-71.64 284.52-177.41a32.35 32.35 0 0 0 0-29.19zM288 400a144 144 0 1 1 144-144 143.93 143.93 0 0 1-144 144zm0-240a95.31 95.31 0 0 0-25.31 3.79 47.85 47.85 0 0 1-66.9 66.9A95.78 95.78 0 1 0 288 160z" /></svg>
+        ) : (
+          <svg aria-hidden="true" class="mt-0.5 size-4 shrink-0 fill-cta" viewBox="0 0 512 512"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 48c110.5 0 200 89.5 200 200s-89.5 200-200 200S56 366.5 56 256 145.5 56 256 56m140.2 130.3l-22.5-22.7c-4.7-4.7-12.3-4.7-17-.1L215.3 303.7l-59.8-60.3c-4.7-4.7-12.3-4.7-17-.1l-22.7 22.5c-4.7 4.7-4.7 12.3-.1 17l90.8 91.5c4.7 4.7 12.3 4.7 17 .1l172.6-171.2c4.7-4.7 4.7-12.3.1-17z" /></svg>
+        )}
+        <span class:list={[f.heading && 'uppercase']}>{f.text}</span>
+      </li>
+    ))}
+  </ul>
+  {ribbon && (
+    <div class="pointer-events-none absolute right-0 top-0 h-24 w-24 overflow-hidden">
+      <div class="absolute right-[-34px] top-[18px] w-[140px] rotate-45 bg-sky py-1 text-center text-[13px] font-medium uppercase text-white">{ribbon}</div>
+    </div>
+  )}
+</div>

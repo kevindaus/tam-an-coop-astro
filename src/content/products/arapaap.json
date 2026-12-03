@@ -1,0 +1,63 @@
+{
+  "kind": "savings",
+  "path": "/arapaap/",
+  "wpTitle": "Arapaap Ko – TAM-AN BMPC",
+  "pubDate": "2026-04-22T05:49:25",
+  "updatedDate": "2026-04-27T01:36:18",
+  "byline": {
+    "author": "Shanleigh Lubong",
+    "date": "April 22, 2026",
+    "category": "Savings Product"
+  },
+  "categorySlug": "savings-and-product",
+  "title": "Arapaap Ko Savings",
+  "features": [
+    {
+      "text": "INTEREST RATE",
+      "heading": true
+    },
+    {
+      "text": "4% Interest per year upon reaching the minimum balance of 500.00 peso"
+    },
+    {
+      "text": "MAINTAINING BALANCE",
+      "heading": true
+    },
+    {
+      "text": "P100.00"
+    },
+    {
+      "text": "DESCRIPTION",
+      "heading": true
+    },
+    {
+      "text": "100.00 Initial Deposit"
+    },
+    {
+      "text": "Can be withdrawn after one year"
+    },
+    {
+      "text": "Interest is computed annually"
+    },
+    {
+      "text": "No Dormancy"
+    },
+    {
+      "text": "Direct beneficiary of Lifetime Hospitalization Benefit upon reaching the required minimum balance of P5,000 for at least thirty (30) days before hospitalization admission"
+    }
+  ],
+  "ribbon": "Popular",
+  "imageUrl": "https://tam-an.coop/wp-content/uploads/2026/04/New-Project-29-1.png",
+  "back": {
+    "label": "BACK TO SAVINGS PRODUCT",
+    "href": "/legacy-savers/",
+    "liveHref": "/legacy-savers/"
+  },
+  "accent": {
+    "header": "#0100B4",
+    "button": "#070CF9"
+  },
+  "backdrop": "https://tam-an.coop/wp-content/uploads/2026/04/650802104_122170672358624323_1551554124143999792_n.jpg",
+  "postTitle": "Arapaap Ko",
+  "excerpt": "Arapaap Ko Savings INTEREST RATE 4% Interest per year upon reaching the minimum balance of 500.00 peso MAINTAINING BALANCE P100.00 DESCRIPTION 100.00 Initial Deposit Can be withdrawn after one year Interest is computed annually No Dormancy Direct beneficiary of Lifetime…"
+}

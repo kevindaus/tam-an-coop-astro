@@ -1,0 +1,57 @@
+{
+  "kind": "savings",
+  "path": "/paid-up-share-capital/",
+  "wpTitle": "Paid-up Share Capital – TAM-AN BMPC",
+  "heroTitle": "Paid-up Share Capital",
+  "pubDate": "2025-08-16T10:47:07",
+  "updatedDate": "2026-04-17T01:04:48",
+  "byline": {
+    "author": "admin",
+    "date": "August 16, 2025",
+    "category": "Savings Product"
+  },
+  "categorySlug": "savings-and-product",
+  "title": "Paid-up Share Capital",
+  "features": [
+    {
+      "text": "INTEREST RATE",
+      "heading": true
+    },
+    {
+      "text": "for P1,000 to 4,999.99 at least 2% per annum after computation of Net Surplus of the cooperative"
+    },
+    {
+      "text": "for P5,000 and above at least 5% per annum declared after computation of Net Surplus of the cooperative."
+    },
+    {
+      "text": "MANTAINING BALANCE",
+      "heading": true
+    },
+    {
+      "text": "P1,000.00"
+    },
+    {
+      "text": "DESCRIPTION",
+      "heading": true
+    },
+    {
+      "text": "Initial subscription of share capital is P100 for Associate members. Minimum share capital of P5,000 qualifies for a Regular membership"
+    },
+    {
+      "text": "A regular member with at least P5,000 share capital shall be qualified for the benefits of a Regular Member which include Hospitalization Benefits and Damayan Benefit"
+    }
+  ],
+  "ribbon": "Popular",
+  "imageUrl": "https://tam-an.coop/wp-content/uploads/2026/04/New-Project-26-1.png",
+  "back": {
+    "label": "BACK TO SAVINGS PRODUCT",
+    "href": "/savings-product/",
+    "liveHref": "/product-services-2/savings-product/"
+  },
+  "accent": {
+    "header": "#0719F9",
+    "button": "#0713F9"
+  },
+  "postTitle": "Paid-up Share Capital",
+  "excerpt": "Paid-up Share Capital INTEREST RATE for P1,000 to 4,999.99 at least 2% per annum after computation of Net Surplus of the cooperative for P5,000 and above at least 5% per annum declared after computation of Net Surplus of the cooperative.…"
+}

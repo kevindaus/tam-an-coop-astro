@@ -1,0 +1,28 @@
+---
+// /member-benefits/: verbatim from the live page (WP page 680). The four <h3> labels sit under their images.
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListingIntro from '../../components/ListingIntro.astro';
+import { wpImage } from '../../lib/content';
+import { breadcrumb } from '../../lib/schema';
+const items = [
+  { href: '/hospitalization-benefit-regular/', label: 'LIFETIME HOSPITALIZATION BENEFIT', src: 'c7659cb4-bbda-480e-9bf5-27aae34c67d6.jpg' },
+  { href: '/accident-benefit/', label: 'LIFETIME ACCIDENT HOSPITALIZATION BENEFIT', src: '87913308-d641-4f9f-98ad-a4c3998be91b.jpg' },
+  { href: '/damayan-benefit/', label: 'DAMAYAN BENEFIT', src: '257ea79c-f76e-49d1-9095-69f41807e314.jpg' },
+  { href: '/accident-death-benefit/', label: 'ACCIDENT DEATH BENEFIT', src: '42bb6771-8a37-47ea-b8a0-6ef199e6d5da.jpg' },
+].map((i) => ({ ...i, img: wpImage(`https://tam-an.coop/wp-content/uploads/2026/04/${i.src}`) }));
+const url = new URL('/member-benefits/', Astro.site).href;
+---
+<BaseLayout title="MEMBER BENEFITS – TAM-AN BMPC" path="/member-benefits/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'MEMBER BENEFITS')]}>
+  <ListingIntro title="MEMBER BENEFITS" color="#001BB5" intro="At Tam-an Banaue Multipurpose Cooperative, we put emphasis on the importance of saving for our future needs and dreams. It is for this reason that we offer various savings and deposit products which you can choose from depending on your needs." />
+  <ul class="mx-auto grid max-w-[1000px] grid-cols-2 gap-5 px-5 pt-10 pb-20 md:grid-cols-4">
+    {items.map((i) => (
+      <li>
+        <a href={i.href} class="group block text-center">
+          <span class="grid aspect-square place-items-center bg-white"><Image src={i.img} alt="" widths={[250, 500]} sizes="(min-width: 768px) 230px, 45vw" class="max-h-full w-full object-contain transition-opacity group-hover:opacity-85" /></span>
+          <h2 class="mt-8 text-base font-medium uppercase leading-tight text-ink group-hover:text-nav md:text-[24px]">{i.label}</h2>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

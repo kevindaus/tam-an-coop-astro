@@ -2,9 +2,9 @@
 **Last Updated:** 2026-12-03 · **Mode:** rebuild
 
 ## Current Focus
-**Working on:** Session 4: remaining pages, starting with the collections (branches, loans, savings, allied, benefits, news) via §18.8.
-**Next steps:** set up §18.8 content collections → migrate the 13 loans + 8 savings + 4 benefits + 6 allied (verbatim, with a per-item word diff) → the listing pages (/product-services/, /product-services-2/, /savings-product/, /allied-businesses/, /member-benefits/) → branches → news + /feed/.
-**Last completed:** **Session 3**: homepage + /about-us/ built verbatim. Word diff vs live: /about-us/ 0 differences; / has only the logged ones (see Decisions). Lighthouse mobile (local): Perf 99/99, A11y 100/100, BP 96 (local-only analytics 404), SEO 92 (no meta descriptions, by design). LCP 1.9s / 2.0s, CLS 0.043 / 0.
+**Working on:** Session 4: collections. Products/benefits/allied are done; branches are next.
+**Next steps:** the 78 branches (`posts` collection, kind `branch`) + `/contact-us/`, `/contact_us2/` → the 15 news posts + `/news/` + RSS + the `/feed/` rewrite → the remaining pages (the 7 allied pages `/resort/` `/oil/`…, FAQs, awards, hiring, annual book…) → forms (Postmark).
+**Last completed:** **Session 4a**: 20 product posts (13 loans, 7 savings), 4 benefits, 6 allied, the 5 listing pages and 4 category archives (+ `/category/cash-and-loans/page/2/`). Word diff vs live: **0 differences** on all 30 posts, the 5 listings and the archives, except the logged ones (see Decisions). Lighthouse mobile (local) on a loan, a savings product, a benefit, an allied post, 2 listings and an archive: Perf 98–100, A11y 96–100, BP 96, SEO 92. LCP ≤ 2.3s, CLS ≤ 0.041. No horizontal overflow at 390.
 
 ## Page Status
 Full list: docs/content-inventory.md + docs/redirects.md (170 URLs).
@@ -12,9 +12,10 @@ Full list: docs/content-inventory.md + docs/redirects.md (170 URLs).
 |---|---|---|---|
 | Pages | 37 (5 → 301, 2 duplicates) | page | 🔍 |
 | Branches | 78 | `branches` collection | 🔍 |
-| Loans / savings / allied / benefits | 13 / 8 / 6 / 4 | collections | 🔍 |
+| Loans / savings / allied / benefits | 13 / 8 (7 + `-2` → 301) / 6 / 4 | `products` + `posts` collections, `[...path].astro` | ✅ |
+| Listings `/product-services/`, `/product-services-2/`, `/savings-product/`, `/member-benefits/`, `/allied-businesses/` | 5 | pages | ✅ |
 | News | 15 | `news` collection | 🔍 |
-| Category archives | 6 | collection listings | 🔍 |
+| Category archives | 6 (+ `/page/N/`) | `category/[cat]/` + `page/[n]` | 🚧 4 of 6 built (branch + news come with their collections) |
 | Author archives | 3 | 301 → /news/ | ✅ (vercel.json) |
 | `/` | 1 | page | ✅ |
 | `/about-us/` | 1 | page | ✅ |
@@ -47,6 +48,17 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
 - 2026-12-03 Screen-reader-only suffixes on repeated link text ("Read Here: <title>", "Read More: <title>", "READ MORE: About Us"): permitted descriptive-link wording.
 - 2026-12-03 Two oversized originals were downscaled to 2560px before import (about hero 8256px, core-values 8000px).
 
+- 2026-12-03 **Collections (§18.8, adapted)**: WP posts are extracted from `legacy/raw` into JSON (`src/content/products/*.json`: price-table fields; `src/content/posts/*.json`: an Elementor block list). Text is verbatim; text-editor HTML is sanitised to p/br/strong/em/a/lists. Every post renders at its old root URL through `src/pages/[...path].astro`, which throws on duplicate paths. Per-post colours (price-table header, button, heading, icon) are read from each post's Elementor CSS.
+- 2026-12-03 Post `<h1>`: the price-table heading (loans/savings) or the first heading (benefits/allied). `/paid-up-share-capital/` keeps its Blocksy hero title as the `<h1>`, so its price-table heading becomes an `<h2>`. Benefit/allied secondary headings stay `<h2>`; icon-box titles become `<h2>` (live: h3 under no h2).
+- 2026-12-03 Broken images on live are **omitted**: `TBMPC_TIME-DEPOSIT.jpg` (time deposit), `10-WALANG-IWANAN-NEGOSYO-LOAN.jpg`, `TAM-AN-COMMERCIAL-STALLS-1.jpg`, `TAM-AN-AGRITECH-TOURISM-AND-TRAINING-CENTER-1.jpg` (all 404 at origin). Recorded per entry (`brokenImageOnLive`, `brokenImagesOnLive`). The client may want to re-upload them.
+- 2026-12-03 `/emergency-loan/`: the price table's fractional part "5sdfsdfsdfsdfdsf" (placeholder text) is rendered at `font-size: 0` on live, so it's invisible and omitted. The **category archive excerpt shows it visibly**, so it's kept verbatim there. **Client:** ask whether the "2" rate is right and remove the junk text.
+- 2026-12-03 The author avatar (Gravatar) in post bylines and the author archive links are dropped (author archives 301 to /news/). The author name stays as plain text.
+- 2026-12-03 Back buttons and listing links point straight at final URLs (live links go through WP old-slug 301s such as `/product-services-2/savings-product/`). Those old nested paths now 301 in vercel.json too.
+- 2026-12-03 Listing pages: the savings and benefit cards are one link (image + label) instead of two. The loan grid images get alt text = each loan's own title. Image alt elsewhere is empty (decorative, the label is adjacent). The savings band background is one photo at 50% white overlay (live: Elementor overlay 0.5).
+- 2026-12-03 Product backdrop photos: the Elementor scroll motion effect is dropped (static, at 15% opacity to match the look). The divider "swoosh" PNGs are reused as-is.
+- 2026-12-03 Category archives: Blocksy's 10-per-page pagination is reproduced at `/category/<slug>/page/N/`, excluded from the sitemap (WP's wasn't listing them either). `/category/savings-and-product/` shows 7 cards (live: 8, including the `time-deposit-2` duplicate that now 301s).
+- 2026-12-03 **Open (contrast, brand colours):** the live accent colours fail WCAG AA in places: orange `#F98F07` text/buttons with white (2.2:1), the white text on `#2872fa` benefit cells at 12–13px (4.2:1), and the sky-blue "POPULAR" ribbon. Lighthouse A11y is still 96 (target ≥ 95), but WCAG 2.2 AA isn't fully met. **Needs a decision** (darken the accents slightly, as with the grey, or keep them for brand fidelity).
+
 ## Copy Awaiting Approval (new mode)
 - n/a (rebuild)
 
@@ -62,6 +74,9 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
 6. Homepage stats ("AS OF AUGUST 2026") and the countdown are time-sensitive; the client must keep them updated. They're hardcoded in src/pages/index.astro.
 
 ## Session Log
+### 2026-12-03: Session 4a, products / benefits / allied
+- Extractors (scratchpad, BeautifulSoup): price table, Elementor block walker (rows → cells with bg + font weight, columns, icon boxes stacked/default), byline, archive cards (title + excerpt). Images: originals → src/assets/{products,posts,listings,dividers}/ (`wpImage()` maps WP URLs to assets).
+- New: content.config.ts (`products`, `posts`), lib/content.ts, `[...path].astro`, PriceTable, Blocks, PostByline, ListingIntro, CategoryArchive, data/categories.ts. vercel.json: +2 old-slug redirects.
 ### 2026-12-03: Session 3, homepage + about
 - Components: HeroSlider, Carousel (+ scripts/carousel.ts), Countdown, SearchBar, StatTile, PromoCard, SectionBand, NewsCard, ServiceCard, BgSection. Images: originals from wp-content/uploads → src/assets/{home,about}/.
 - Verified: word diff, Playwright 1440/390 (no overflow), Lighthouse.

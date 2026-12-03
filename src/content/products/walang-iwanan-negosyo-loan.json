@@ -1,0 +1,76 @@
+{
+  "kind": "loan",
+  "path": "/walang-iwanan-negosyo-loan/",
+  "wpTitle": "Walang Iwanan Negosyo Loan – TAM-AN BMPC",
+  "pubDate": "2025-08-16T03:04:17",
+  "updatedDate": "2025-09-15T05:49:02",
+  "byline": {
+    "author": "admin",
+    "date": "August 16, 2025",
+    "category": "CASH AND LOANS"
+  },
+  "categorySlug": "cash-and-loans",
+  "title": "Walang Iwanan Negosyo Loan",
+  "subheading": "For additional working capital for regular members with a deposit history in the cooperative for at least three years and must patronized the cooperative for at least one year.",
+  "price": "As low as 12% per annum of Interest Rate",
+  "period": "TERMS: 1 to 5 Years",
+  "features": [
+    {
+      "text": "QUALIFICATIONS",
+      "heading": true
+    },
+    {
+      "text": "1. Must be 18 to 60 years old."
+    },
+    {
+      "text": "2. Must have passed the 6 C’s of Credit: Capital, Condition, Capacity, Collateral, Character and Cash Flow."
+    },
+    {
+      "text": "3. Must have a good credit reputation in the community or barangay and other financial institutions."
+    },
+    {
+      "text": "4. Must have an existing business for at least one year prior to loan application. The borrower including family members who are co-makers must have a stable and reliable source of income to ensure that the loan will be sufficiently paid at maturity date."
+    },
+    {
+      "text": "5. Must have a clear loan purpose. The borrower must use the loan according to the purpose or intention he planned to engage. The line of expertise whom the borrower had an experience and knowledge will be considered in the loan approval."
+    },
+    {
+      "text": "REQUIREMENTS",
+      "heading": true
+    },
+    {
+      "text": "1. 2 pcs. 2x2 ID pictures each (husband and wife)"
+    },
+    {
+      "text": "2. Photocopies of at least 2 valid ID’s each (husband and wife)"
+    },
+    {
+      "text": "3. Sketch of permanent address"
+    },
+    {
+      "text": "4. Barangay Clearance"
+    },
+    {
+      "text": "5. Business permit(if with registered Business)"
+    },
+    {
+      "text": "6. CI/BI Fee"
+    },
+    {
+      "text": "7. Other Pertinent documents if with collateral"
+    }
+  ],
+  "ribbon": "Popular",
+  "back": {
+    "label": "BACK TO CASH AND LOANS",
+    "href": "/product-services/",
+    "liveHref": "/product-services-2/product-services/"
+  },
+  "brokenImageOnLive": "https://tam-an.coop/wp-content/uploads/2025/08/10-WALANG-IWANAN-NEGOSYO-LOAN.jpg",
+  "accent": {
+    "header": "#F98F07",
+    "button": "#F98F07"
+  },
+  "postTitle": "Walang Iwanan Negosyo Loan",
+  "excerpt": "Walang Iwanan Negosyo Loan For additional working capital for regular members with a deposit history in the cooperative for at least three years and must patronized the cooperative for at least one year. As low as 12% per annum of…"
+}

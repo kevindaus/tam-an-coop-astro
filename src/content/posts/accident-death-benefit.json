@@ -1,0 +1,186 @@
+{
+ "kind": "benefit",
+ "path": "/accident-death-benefit/",
+ "wpTitle": "Accident Death Benefit – TAM-AN BMPC",
+ "pubDate": "2025-08-17T07:13:33",
+ "updatedDate": "2026-05-14T06:39:57",
+ "byline": {
+  "author": "admin",
+  "date": "August 17, 2025",
+  "category": "Member Benefits"
+ },
+ "categorySlug": "member-benefits",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "ACCIDENT DEATH BENEFIT"
+  },
+  {
+   "type": "divider",
+   "src": "https://tam-an.coop/wp-content/uploads/2025/08/lINE-divider-3.png"
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>Description:</p>",
+     "bg": "#2872fa",
+     "weight": 700
+    },
+    {
+     "html": "<p>Accident Death Benefit</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>Requirement for Benefit claim:</p>",
+     "bg": "#2872fa",
+     "weight": 700
+    },
+    {
+     "html": "<p>Death certificate, Passbook and Police Blotter</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>PAID UP SHARE CAPITAL</p>",
+     "bg": "#1155D1",
+     "weight": 700
+    },
+    {
+     "html": "<p>ACCIDENT DEATH BENEFIT</p>",
+     "bg": "#1155D1",
+     "weight": 700
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>P5,000.00 to P 9,999.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    },
+    {
+     "html": "<p>P30,000.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>P10,000.00 to P14, 999.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    },
+    {
+     "html": "<p>P50,000.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>P15,000.00 to P19, 999.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    },
+    {
+     "html": "<p>P70,000.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>P20,000.00 to P24, 999.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    },
+    {
+     "html": "<p>P90,000.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>P25,000.00 to P44, 999.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    },
+    {
+     "html": "<p>P100,000.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>P35,000.00 to P49, 999.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    },
+    {
+     "html": "<p>P150,000.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "cells": [
+    {
+     "html": "<p>P50,000.00 and above</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    },
+    {
+     "html": "<p>P200,000.00</p>",
+     "bg": "#2872fa",
+     "weight": 400
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "label": "BACK TO MEMBER BENEFITS",
+   "href": "/member-benefits/",
+   "liveHref": "/product-services-2/member-benefits/"
+  }
+ ],
+ "accent": {
+  "button": "#F98F07",
+  "heading": "#070CF9"
+ },
+ "postTitle": "Accident Death Benefit",
+ "excerpt": "ACCIDENT DEATH BENEFIT Description: Accident Death Benefit Requirement for Benefit claim: Death certificate, Passbook and Police Blotter PAID UP SHARE CAPITAL ACCIDENT DEATH BENEFIT P5,000.00 to P 9,999.00 P30,000.00 P10,000.00 to P14, 999.00 P50,000.00 P15,000.00 to P19, 999.00 P70,000.00 P20,000.00…"
+}

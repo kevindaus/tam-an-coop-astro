@@ -28,4 +28,4 @@ Deferred: no GSC data yet (client ask #1). Seeds from the site itself, not ranke
 - Schema plan per template: home → `Organization` + `WebSite`; branch posts → `FinancialService`/`LocalBusiness` with `parentOrganization`, **only** with the address/phone shown on that branch page; loans/savings/benefits → `WebPage` (+ `BreadcrumbList`); news → `BlogPosting` (`datePublished` from WP); FAQs → `FAQPage` using the verbatim Q&A.
 
 ## 4. Internal links
-To be filled during the build: each loan/savings/benefit/allied page ↔ its listing page; each branch ↔ the `/contact_us2/` / `/contact-us/` province lists.
+Loans ↔ `/product-services-2/` (11 of 13: techno and walang-iwanan are only reachable via `/category/cash-and-loans/`, as on live); savings ↔ `/savings-product/` (4 of 7: arapaap, alkansaya, kiddiesavings only via the archive); benefits ↔ `/member-benefits/`; allied posts only via `/category/allied-businesses/` (the listing links to the allied *pages*). Kept as on live; flag for seo mode. Branches ↔ the `/contact_us2/` / `/contact-us/` province lists (to come).

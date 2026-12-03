@@ -1,0 +1,21 @@
+---
+// /product-services/: verbatim from the live page (WP page 1623).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListingIntro from '../../components/ListingIntro.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import icSavings from '../../assets/home/2025-08-Savings-Icon-1.png';
+import icLoans from '../../assets/home/2025-08-Cash-and-Loan-copy.png';
+import icBenefits from '../../assets/home/2025-08-Member-Benefits.png';
+import icAllied from '../../assets/home/2025-08-Allied-Business-Icon.png';
+import { breadcrumb } from '../../lib/schema';
+const url = new URL('/product-services/', Astro.site).href;
+---
+<BaseLayout title="PRODUCT/SERVICES – TAM-AN BMPC" path="/product-services/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'PRODUCT AND SERVICES')]}>
+  <ListingIntro title="PRODUCT AND SERVICES" color="#0807F9" />
+  <div class="mx-auto grid max-w-[1140px] gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4">
+    <ServiceCard title="Ka Tam-an Savings and Deposit Products" text="Our savings account products provide convenience in savings, managing, monitoring finances and growing your funds." href="/savings-product/" icon={icSavings} />
+    <ServiceCard title="Ka Tam-an 11 Quick Loans" text="Get to your goals faster. Turn your dreams into reality through our different kinds of loan product." href="/product-services-2/" icon={icLoans} />
+    <ServiceCard title="Member Benefits" text="We value health care for our coop members and secure their savings." href="/member-benefits/" icon={icBenefits} />
+    <ServiceCard title="Allied Businesses" text="Secure your savings, avoid taking a risk and get secured. Avail our allied businesses." href="/allied-businesses/" icon={icAllied} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,59 @@
+{
+  "kind": "savings",
+  "path": "/pangarap-saving-deposit/",
+  "wpTitle": "Pangarap Saving Deposit – TAM-AN BMPC",
+  "pubDate": "2025-08-16T11:11:22",
+  "updatedDate": "2026-04-17T01:04:58",
+  "byline": {
+    "author": "admin",
+    "date": "August 16, 2025",
+    "category": "Savings Product"
+  },
+  "categorySlug": "savings-and-product",
+  "title": "Pangarap Saving Deposit",
+  "features": [
+    {
+      "text": "INTEREST RATE",
+      "heading": true
+    },
+    {
+      "text": "4% per annum with average daily balance of P1,000.00"
+    },
+    {
+      "text": "MANTAINING BALANCE",
+      "heading": true
+    },
+    {
+      "text": "P100.00"
+    },
+    {
+      "text": "DESCRIPTION",
+      "heading": true
+    },
+    {
+      "text": "Initial deposit of P100.00"
+    },
+    {
+      "text": "Withdrawable after 1 year."
+    },
+    {
+      "text": "Deposits below P1,000.00 with no transaction for one year is subject for dormancy."
+    },
+    {
+      "text": "Member is entitled to a LIFETIME HOSPITALIZATION BENEFIT upon reaching the required minimum balance of P5,000 for at least thirty (30) days before hospitalization admission"
+    }
+  ],
+  "ribbon": "Popular",
+  "imageUrl": "https://tam-an.coop/wp-content/uploads/2026/04/New-Project-25-1.png",
+  "back": {
+    "label": "BACK TO SAVINGS PRODUCT",
+    "href": "/savings-product/",
+    "liveHref": "/product-services-2/savings-product/"
+  },
+  "accent": {
+    "header": "#2107F9",
+    "button": "#1507F9"
+  },
+  "postTitle": "Pangarap Saving Deposit",
+  "excerpt": "Pangarap Saving Deposit INTEREST RATE 4% per annum with average daily balance of P1,000.00 MANTAINING BALANCE P100.00 DESCRIPTION Initial deposit of P100.00 Withdrawable after 1 year. Deposits below P1,000.00 with no transaction for one year is subject for dormancy. Member…"
+}

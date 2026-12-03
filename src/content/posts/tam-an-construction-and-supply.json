@@ -1,0 +1,65 @@
+{
+ "kind": "allied",
+ "path": "/tam-an-construction-and-supply/",
+ "wpTitle": "TAM-AN Construction and Supply – TAM-AN BMPC",
+ "pubDate": "2025-08-16T12:52:16",
+ "updatedDate": "2025-09-17T02:16:40",
+ "byline": {
+  "author": "admin",
+  "date": "August 16, 2025",
+  "category": "ALLIED BUSINESSES"
+ },
+ "categorySlug": "allied-businesses",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "TAM-AN CONSTRUCTION AND SUPPLY"
+  },
+  {
+   "type": "divider",
+   "src": "https://tam-an.coop/wp-content/uploads/2025/08/line-divider-2.png"
+  },
+  {
+   "type": "image",
+   "src": "https://tam-an.coop/wp-content/uploads/2025/08/TAM-AN-CONSTRUCTION-AND-SUPPLY-1.jpg"
+  },
+  {
+   "type": "iconBox",
+   "title": "ADDRESS",
+   "text": "Purok 6 Brgy. Busilac, Bayombong, Nueva Vizcaya",
+   "icon": "e-font-icon-svg e-fas-map-marker-alt"
+  },
+  {
+   "type": "iconBox",
+   "title": "EMAIL",
+   "text": "tam-anmpc@yahoo.com",
+   "icon": "e-font-icon-svg e-fas-envelope"
+  },
+  {
+   "type": "iconBox",
+   "title": "FB PAGE",
+   "text": "www.facebook.com/tbmpcconstruction",
+   "icon": "e-font-icon-svg e-fab-facebook-f"
+  },
+  {
+   "type": "iconBox",
+   "title": "CONTACT NO.",
+   "text": "0927-487-3806",
+   "icon": "e-font-icon-svg e-fas-phone-square-alt"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO ALLIED BUSINESS",
+   "href": "/allied-businesses/",
+   "liveHref": "/product-services-2__trashed/allied-businesses/"
+  }
+ ],
+ "accent": {
+  "button": "#F98F07",
+  "heading": "#F98F07",
+  "icon": "#F98F07"
+ },
+ "postTitle": "TAM-AN Construction and Supply",
+ "excerpt": "TAM-AN CONSTRUCTION AND SUPPLY ADDRESS Purok 6 Brgy. Busilac, Bayombong, Nueva Vizcaya EMAIL tam-anmpc@yahoo.com FB PAGE www.facebook.com/tbmpcconstruction CONTACT NO. 0927-487-3806 BACK TO ALLIED BUSINESS"
+}
