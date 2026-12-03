@@ -13,6 +13,8 @@ import SavingsCards from '../components/SavingsCards.astro';
 import CtaBand from '../components/CtaBand.astro';
 import SearchBar from '../components/SearchBar.astro';
 import { getSavingsRows } from '../lib/savings';
+import { getProvinces } from '../lib/branches';
+import faqs from '../data/faqs.json';
 import { site } from '../data/site';
 
 import heroHead from '../assets/home/2026-04-HEAD-OOFFICE-BUILDING-1-scaled.jpg';
@@ -35,8 +37,7 @@ import wTrivia from '../assets/home/2026-04-TAM-AN-BMPC-NEW-WATERMARK-2.jpg';
 
 const savings = (await getSavingsRows()).filter((r) => ['regular-saving-deposit', 'pangarap-saving-deposit', 'paid-up-share-capital', 'time-deposit'].includes(r.href.slice(1, -1)));
 
-const provinces = ['Nueva Vizcaya', 'Quirino', 'Isabela', 'Nueva Ecija', 'Ifugao', 'Mountain Province', 'Benguet', 'La Union', 'Pangasinan', 'Tarlac', 'Cagayan', 'Aurora'];
-const slug = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
+const provinces = await getProvinces();
 
 const news = [
   { title: 'KAMUSTAHAN KA TAM-AN CONTINUES TO SERVE KA TAM-AN MEMBERS', href: '/kamustahan/', image: n1, alt: 'Kamustahan Ka Tam-an activity with members',
@@ -202,9 +203,16 @@ const news = [
             </div>
           </li>
         </ol>
+        <details class="card mt-4 overflow-hidden group" data-reveal style="--i:3">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display font-bold text-ink [&::-webkit-details-marker]:hidden">
+            {faqs.items[2].q}
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-blue-50 text-blue-700 transition-transform duration-300 group-open:rotate-45"><Icon name="plus" class="size-4" /></span>
+          </summary>
+          <div class="prose-site border-t border-line px-5 pb-5 pt-4 text-[15px]" set:html={faqs.items[2].html} />
+        </details>
         <div class="mt-8 flex flex-wrap gap-3" data-reveal>
           <a href={site.memberCta.href} class="btn btn-primary">Register online<Icon name="arrow-right" class="size-4" /></a>
-          <a href="/faqs/" class="btn btn-outline">Membership FAQs</a>
+          <a href="/faqs/#faq-3" class="btn btn-outline">Membership FAQs</a>
         </div>
       </div>
     </div>
@@ -261,12 +269,17 @@ const news = [
           <div>
             <p class="eyebrow !text-gold-500">Branch network</p>
             <h2 id="branches-title" class="display-lg mt-3 !text-white">Find a branch near you</h2>
-            <p class="mt-4 text-lg text-white/85"><span class="num font-bold text-white">85</span> branches across 12 provinces, with the Business Operations Head Office in Solano, Nueva Vizcaya.</p>
-            <a href="/contact_us2/" class="btn btn-gold mt-8">Browse all branches<Icon name="arrow-right" class="size-4" /></a>
+            <p class="mt-4 text-lg text-white/85">Tam-an BMPC has <span class="num font-bold text-white">85</span> credit branches strategically located across <span class="num font-bold text-white">14</span> provinces.</p>
+            <form action="/contact_us2/" method="get" role="search" class="mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
+              <label for="home-branch-q" class="sr-only">Search branches by province, city or municipality</label>
+              <input id="home-branch-q" name="q" type="search" autocomplete="off" placeholder="Province, city or municipality" class="h-12 min-w-0 flex-1 rounded-full border-0 bg-white px-5 text-[16px] text-ink placeholder:text-muted" />
+              <button type="submit" class="btn btn-gold shrink-0"><Icon name="search" class="size-4" />Find a branch</button>
+            </form>
+            <a href="/contact_us2/" class="link-arrow mt-5 !text-white">Browse all branches<Icon name="arrow-right" class="size-4" /></a>
           </div>
           <ul class="flex flex-wrap gap-2" aria-label="Provinces">
             {provinces.map((p) => (
-              <li><a href={`/contact_us2/#${slug(p)}`} class="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-[15px] font-medium text-white ring-1 ring-white/20 transition-colors duration-200 hover:bg-white hover:text-blue-700"><Icon name="map-pin" class="size-4" />{p}</a></li>
+              <li><a href={`/contact_us2/#${p.id}`} class="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-[15px] font-medium text-white ring-1 ring-white/20 transition-colors duration-200 hover:bg-white hover:text-blue-700"><Icon name="map-pin" class="size-4" />{p.name}</a></li>
             ))}
           </ul>
         </div>

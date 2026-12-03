@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/kapangan-branch/",
+ "wpTitle": "Kapangan Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T02:45:44",
+ "updatedDate": "2025-09-15T06:45:42",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/KAPANGAN.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Brgy. Paykek, Kapangan, Benguet</p> <p>tamankapangan@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61566711792984\">tamanbanauemultipurposecoop</a></p> <p>0955-277-4533</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=ERNEST%20DANGWA%20BLDG.&t=m&z=13&output=embed&iwloc=near",
+   "title": "ERNEST DANGWA BLDG."
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Kapangan Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Brgy. Paykek, Kapangan, Benguet tamankapangan@gmail.com tamanbanauemultipurposecoop 0955-277-4533 BACK TO CONTACT"
+}

@@ -1,0 +1,86 @@
+---
+// Branch page (77 posts, kind "branch"): verbatim contact block restructured into tap-to-call / mail / directions,
+// the branch photo, the page's own map embed (lazy), and the other branches in the same province.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import BranchCard from './BranchCard.astro';
+import PostByline from './PostByline.astro';
+import { getBranches } from '../lib/branches';
+import { wpImage, type Post } from '../lib/content';
+interface Props { entry: Post; name: string }
+const { entry, name } = Astro.props;
+const d = entry.data;
+const all = await getBranches();
+const b = all.find((x) => x.path === d.path)!;
+const blocks = d.blocks as any[];
+const walk = (bs: any[]): any[] => bs.flatMap((x) => x.type === 'columns' ? x.cols.flatMap(walk) : [x]);
+const flat = walk(blocks);
+const heading = flat.find((x) => x.type === 'heading')?.text;           // "GET IN TOUCH"
+const intro = flat.find((x) => x.type === 'text' && /Reach out to us/.test(x.html))?.html;
+const photo = flat.find((x) => x.type === 'image');
+const map = flat.find((x) => x.type === 'map');
+const back = flat.find((x) => x.type === 'button' && x.href);
+const siblings = all.filter((x) => x.province === b.province && x.path !== d.path).slice(0, 6);
+const provinceId = b.province.toLowerCase().replace(/\s+/g, '-');
+---
+<div class="border-b border-line bg-gradient-to-b from-blue-50 to-ivory">
+  <div class="container-site py-10 lg:py-14">
+    <Breadcrumbs items={[{ label: 'Branches', href: '/contact_us2/' }, { label: b.province, href: `/contact_us2/#${provinceId}` }, { label: name }]} />
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+      <div>
+        {heading && <p class="eyebrow hero-fade" style="--d:0ms">{heading}</p>}
+        <h1 class="display-lg hero-fade mt-3 text-navy-900" style="--d:60ms">{name}</h1>
+        <PostByline byline={d.byline} categorySlug={d.categorySlug} pubDate={d.pubDate} class="hero-fade mt-4" />
+        {intro && <div class="lede hero-fade mt-4 max-w-xl" style="--d:160ms" set:html={intro} />}
+
+        <div class="card hero-fade mt-8 p-6" style="--d:240ms">
+          <p class="flex gap-3 text-[17px] text-ink"><Icon name="map-pin" class="mt-1 size-5 shrink-0 text-blue-700" /><span>{b.address}</span></p>
+          {b.phones.length > 0 && (
+            <ul class="mt-4 grid gap-2 border-t border-line pt-4">
+              {b.phones.map((p) => <li class="flex flex-wrap items-baseline gap-x-3"><Icon name="phone" class="size-5 shrink-0 translate-y-1 text-blue-700" /><a href={p.tel} class="num text-[17px] font-semibold text-blue-700 underline-offset-4 hover:underline">{p.number}</a>{p.label && <span class="text-sm text-muted">{p.label}</span>}</li>)}
+            </ul>
+          )}
+          {(b.email || b.facebook) && (
+            <ul class="mt-4 grid gap-2 border-t border-line pt-4">
+              {b.email && <li class="flex min-w-0 gap-3"><Icon name="mail" class="mt-0.5 size-5 shrink-0 text-blue-700" /><a href={`mailto:${b.email}`} class="min-w-0 [overflow-wrap:anywhere] font-semibold text-blue-700 underline-offset-4 hover:underline">{b.email}</a></li>}
+              {b.facebook && <li class="flex gap-3"><Icon name="facebook" class="mt-0.5 size-5 shrink-0 text-blue-700" /><a href={b.facebook.href} rel="noopener" class="font-semibold text-blue-700 underline-offset-4 hover:underline">{b.facebook.label}</a></li>}
+            </ul>
+          )}
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href={b.directions} target="_blank" rel="noopener" class="btn btn-primary"><Icon name="map-pin" class="size-4" />Get directions<span class="sr-only"> (opens Google Maps)</span></a>
+            {b.phones[0] && <a href={b.phones[0].tel} class="btn btn-outline"><Icon name="phone" class="size-4" />Call the branch</a>}
+          </div>
+        </div>
+      </div>
+      {photo && (
+        <div class="hero-media">
+          <Image src={wpImage(photo.src)} alt={`${name} office`} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 42vw, 100vw" loading="eager" fetchpriority="high" class="aspect-[3/2] w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-lift)]" />
+        </div>
+      )}
+    </div>
+  </div>
+</div>
+
+{map && (
+  <section class="container-site py-12" aria-labelledby="map-title">
+    <h2 id="map-title" class="display-md">Location</h2>
+    <div class="mt-6 overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
+      <iframe src={map.src} title={map.title || `Map: ${name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="block h-[360px] w-full border-0"></iframe>
+    </div>
+  </section>
+)}
+
+{siblings.length > 0 && (
+  <section class="bg-white section-y" aria-labelledby="near-title">
+    <div class="container-site">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="near-title" class="display-md">Other branches in {b.province}</h2>
+        <a href={`/contact_us2/?province=${encodeURIComponent(b.province)}`} class="link-arrow">All {b.province} branches<Icon name="arrow-right" class="size-4" /></a>
+      </div>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{siblings.map((s) => <BranchCard branch={s} />)}</ul>
+    </div>
+  </section>
+)}
+
+{back && <p class="container-site pt-10"><a href={back.href} class="link-arrow group"><Icon name="arrow-left" class="size-4 transition-transform group-hover:-translate-x-1" />{back.label}</a></p>}

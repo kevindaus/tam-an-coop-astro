@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/aurora-branch/",
+ "wpTitle": "Aurora Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T06:19:12",
+ "updatedDate": "2026-01-15T01:03:01",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/AURORA-BRANCH.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>San Pedro-San Pablo, Aurora,Isabela</p> <p>aurorabr.tam-anbmpc@gmail.com</p> <p><a href=\"https://www.facebook.com/TamAnAurora\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0997-961-0117</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=TAM-AN%20BMPC%20San%20Pedro-San%20Pablo%2C%20Aurora%2CIsabela&t=m&z=13&output=embed&iwloc=near",
+   "title": "TAM-AN BMPC San Pedro-San Pablo, Aurora,Isabela"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Aurora Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. San Pedro-San Pablo, Aurora,Isabela aurorabr.tam-anbmpc@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0997-961-0117 HEAD OFFICE: 09770810288 BACK TO CONTACT"
+}

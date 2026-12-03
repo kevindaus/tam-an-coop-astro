@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/binalonan-branch/",
+ "wpTitle": "Binalonan Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T03:50:38",
+ "updatedDate": "2025-09-15T06:09:40",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/BINALONAN.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>LS-10 CB Square Pardo De Tavera St., Poblacion, Binalonan, Pangasinan</p> <p>tamanbmpcbinalonan@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61566858928324\">tamanbanauemultipurposecoop</a></p> <p>0921-635-1500</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=CB%20Square%20Pardo%20De%20Tavera%20St.%2C%20Poblacion%2C%20Binalonan%2C%20Pangasinan&t=m&z=13&output=embed&iwloc=near",
+   "title": "CB Square Pardo De Tavera St., Poblacion, Binalonan, Pangasinan"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Binalonan Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. LS-10 CB Square Pardo De Tavera St., Poblacion, Binalonan, Pangasinan tamanbmpcbinalonan@gmail.com tamanbanauemultipurposecoop 0921-635-1500 BACK TO CONTACT"
+}

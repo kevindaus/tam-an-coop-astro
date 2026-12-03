@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/la-trinidad-branch/",
+ "wpTitle": "La Trinidad Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T02:54:13",
+ "updatedDate": "2025-09-17T01:25:35",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/LA-TRINIDAD.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>FA 277 Hallelujah Bldg., KM 4, Balili, La Trinidad, Benguet</p> <p>taman.latrinidadbranch@gmail.com</p> <p><a href=\"https://www.facebook.com/people/Tam-an-BMPC-La-Trinidad-Branch/100088434409497/\">tamanbanauemultipurposecoop</a></p> <p>0955-277-4533</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Hallelujah%20Balili%20Rd%2C%20La%20Trinidad%2C%202601%20Benguet&t=m&z=13&output=embed&iwloc=near",
+   "title": "Hallelujah Balili Rd, La Trinidad, 2601 Benguet"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "La Trinidad Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. FA 277 Hallelujah Bldg., KM 4, Balili, La Trinidad, Benguet taman.latrinidadbranch@gmail.com tamanbanauemultipurposecoop 0955-277-4533 BACK TO CONTACT"
+}

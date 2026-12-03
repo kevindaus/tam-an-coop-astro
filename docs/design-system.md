@@ -67,6 +67,12 @@ Before adding a new pairing, check it and add it here.
 | `ProductDetail` | Loan/savings template |
 | `Blocks` | Migrated Elementor posts (benefit tables, icon boxes, images, buttons, maps) |
 | `CategoryArchive`, `PostByline`, `SearchBar` | Archives, meta line, Pagefind search box |
+| `BranchCard` | One branch: name (→ page), province pill, address, tap-to-call numbers with labels, email, Directions + Branch details. `data-search`/`data-province` feed the locator |
+| `BranchLocator` | Search (province/city/municipality) + province select + Clear; grouped list per province (`#province-id` anchors); `aria-live` count; empty state; "Show map" loads the My Maps iframe on demand; `?q=` / `?province=` deep links. Controls hidden without JS (full list shows) |
+| `BranchDetail` | Branch page: crumbs (Branches › Province › Branch), contact card, photo (LCP, eager), lazy map, nearby branches |
+| `NewsCard` | Image, category pill, date, headline (stretched link), excerpt; `size="lg"` = horizontal lead card |
+| `NewsArticle` | Article: meta line, h1, featured image, body (`Blocks`), full-story button, share + copy link (`aria-live` status), More news |
+FAQ pattern (`/faqs/`, product pages, homepage): native `<details>` cards with a rotating plus; search + topic chips (`has-[:checked]` radio pills) on `/faqs/`.
 Buttons: `btn` + `btn-primary` (blue) · `btn-gold` (on navy) · `btn-outline` · `btn-ghost-light` (on navy); 48px tall.
 Cards: `card` + `card-hover` (lift −4px, shadow, border tint, 300ms). Whole-card links use a stretched `::after` on the title link.
 

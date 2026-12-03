@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/alfonso-castaneda-branch/",
+ "wpTitle": "Alfonso Castañeda Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T02:33:13",
+ "updatedDate": "2025-09-15T06:23:59",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/ALFONSO-CASTANEDA-BRANCH.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Lublub, Alfonso Castañeda, Nueva Vizcaya</p> <p>alfonsocastanedabr.tbmpc@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=100063971170249\">tamanbanauemultipurposecoop</a></p> <p>(078) 321 6021 |<br/>0966-280-5413/0955-430-4616</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Lublub%2C%20Alfonso%20Casta%C3%B1eda%2C%20Nueva%20Vizcaya&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Lublub, Alfonso Castañeda, Nueva Vizcaya"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Alfonso Castañeda Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Lublub, Alfonso Castañeda, Nueva Vizcaya alfonsocastanedabr.tbmpc@gmail.com tamanbanauemultipurposecoop (078) 321 6021 |0966-280-5413/0955-430-4616 BACK TO CONTACT"
+}

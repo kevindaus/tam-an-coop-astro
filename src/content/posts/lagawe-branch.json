@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/lagawe-branch/",
+ "wpTitle": "Lagawe Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T05:48:27",
+ "updatedDate": "2026-01-15T00:54:08",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/LAGAWE-BRANCH.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Dullagan, Poblacion West, Lagawe, Ifugao</p> <p>Tamanlagawe2019@gmail.com</p> <p><a href=\"https://www.facebook.com/TamAnLagawe\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0919-674-0383</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=TAM-AN%20BMPC%20Lagawe&t=m&z=13&output=embed&iwloc=near",
+   "title": "TAM-AN BMPC Lagawe"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Lagawe Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Dullagan, Poblacion West, Lagawe, Ifugao Tamanlagawe2019@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0919-674-0383 HEAD OFFICE: 09770810288 BACK TO CONTACT"
+}

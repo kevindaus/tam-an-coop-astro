@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/alfonso-lista-branch/",
+ "wpTitle": "Alfonso Lista Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T05:34:26",
+ "updatedDate": "2026-01-14T07:31:52",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/ALFONSO-LISTA.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Sta. Maria, Alfonso Lista, Ifugao</p> <p>Alfonsolistabr.tamanbmpc@gmail.com</p> <p><a href=\"https://www.facebook.com/TamAnAlfonsoLista\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0951-444-6058</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=TAM-AN%20BMPC%20Sta.%20Maria%2C%20Alfonso%20Lista%2C%20Ifugao&t=m&z=13&output=embed&iwloc=near",
+   "title": "TAM-AN BMPC Sta. Maria, Alfonso Lista, Ifugao"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Alfonso Lista Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Sta. Maria, Alfonso Lista, Ifugao Alfonsolistabr.tamanbmpc@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0951-444-6058 HEAD OFFICE: 09770810288 BACK TO CONTACT"
+}

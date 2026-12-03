@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/san-fernando-branch/",
+ "wpTitle": "San Fernando Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T08:04:46",
+ "updatedDate": "2025-09-15T06:30:17",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/SAN-FERNANDO-.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Gov. Ortega St. Ilocanos Sur, San Fernando City, La Union</p> <p>tbmpcsanfernando@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61550966701912\">tamanbanauemultipurposecoop</a></p> <p>0926-401-7994</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Gov.%20Ortega%20St.%20Ilocanos%20Sur%2C%20San%20Fernando%20City%2C%20La%20Union&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Gov. Ortega St. Ilocanos Sur, San Fernando City, La Union"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "San Fernando Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Gov. Ortega St. Ilocanos Sur, San Fernando City, La Union tbmpcsanfernando@gmail.com tamanbanauemultipurposecoop 0926-401-7994 BACK TO CONTACT"
+}

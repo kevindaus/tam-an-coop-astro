@@ -2,20 +2,22 @@
 **Last Updated:** 2026-12-03 · **Mode:** rebuild
 
 ## Current Focus
-**Working on:** **Redesign** ("Modern Cooperative Banking", docs/tam-an-ui-ux-pro-max-redesign-brief.md). The design system, chrome, homepage and all 43 built pages are done; the remaining pages get built directly in the new design.
-**Next steps:** client sign-off on the copy and calculator items below → the 78 branches + branch locator (`/contact_us2/`, `/contact-us/`; filter by province, verified address/phone only, directions from each branch's own map embed) → the 15 news posts + `/news/` + RSS + `/feed/` → FAQs (searchable accordion + FAQPage), downloadables, awards, hiring, annual book, the 7 allied pages, testimony, trivias → forms (Postmark).
-**Last completed:** **Redesign, phase 1** (2026-12-03; merged to `main` and live on https://tam-an-coop-astro.vercel.app/, still noindex): tokens, components and motion (docs/design-system.md); new header/footer and the five-group nav; the homepage rebuilt to brief sections A–L; product and post templates; the 5 listings, About, the archives, 404 and search restyled; new `/loan-calculator/`. QA: `astro check` 0 errors · overflow 0 at 390/1440 on every template · calculator, menus (keyboard + Escape) and reduced motion tested in Playwright, no page errors · word diff: every inner page keeps all live words (reordering only) · Lighthouse mobile (gzip static server): Perf 97–100, A11y 100, BP 96 (local-only `_vercel` 404), SEO 92 (meta descriptions, deliberate), CLS ≤ 0.016.
+**Working on:** **Redesign, phase 2: the brief's gaps** (§9H, §10), on branch `redesign-gaps` (user choice "Keep blue, build the gaps").
+**Next steps:** client answers to the flags below → the remaining pages in the new design (awards, hiring, annual book, the 7 allied pages, testimony, trivias, `/head-office/`, `/elementor-877/`) → forms (Postmark: /com-form/, /mem-feedback/, the FAQ inquiry form) → seo mode.
+**Last completed:** **Redesign, phase 2** (2026-12-03): branch locator `/contact_us2/` (search by province/city/municipality, province filter, `?q=`/`?province=` deep links, results count in `aria-live`, client's Google My Maps loaded only on demand, full list without JS), contact hub `/contact-us/`, the 77 branch pages (tap-to-call, email, directions, lazy map, nearby branches), `/news/` hub + news article template (gallery, video, full-story link, share + copy link, related) + `/rss.xml` (`/feed/` rewrite), searchable/categorised `/faqs/` with FAQPage schema, `/downloadables/` (member resources), FAQ sections on every product page, homepage branch search + membership requirements, branch & news category archives. QA: `astro check` 0 errors · overflow 0 at 390/1280/1440 on every new template · Playwright: locator search, province filter, `?q=`/`?province=` deep links, empty state + clear (focus returns), map loads on demand, FAQ search/topics, no-JS full list (85 cards), no page errors · word diff: no live words lost (reordering, plus the logged FAQ inner headings and form) · Lighthouse mobile (gzip static): Perf 97–99 (`/news/` 97, `/contact_us2/` 99, articles/branches/FAQ 99), A11y 100, BP 93–96 (local `_vercel` 404; YouTube cookies on `/news-35thga/`), SEO 92 (no meta descriptions, deliberate).
 
 ## Page Status
 Full list: docs/content-inventory.md + docs/redirects.md (170 URLs).
 | Group | Count | Template | Status |
 |---|---|---|---|
 | Pages | 37 (5 → 301, 2 duplicates) | page | 🔍 |
-| Branches | 78 | `branches` collection | 🔍 |
+| Branches | 78 (77 in the directory + `/head-office/`, `/elementor-877/`) | `posts` (kind branch) → `BranchDetail`; head-office posts keep `Blocks` | ✅ 77 · 🔍 2 |
+| `/contact_us2/` (locator), `/contact-us/` (hub) | 2 | pages + `BranchLocator` | ✅ |
+| `/faqs/`, `/downloadables/` | 2 | pages (data: `src/data/faqs.json`, `downloadables.json`) | ✅ (FAQ inquiry form → forms session) |
 | Loans / savings / allied / benefits | 13 / 8 (7 + `-2` → 301) / 6 / 4 | `products` + `posts` collections, `[...path].astro` | ✅ |
 | Listings `/product-services/`, `/product-services-2/`, `/savings-product/`, `/member-benefits/`, `/allied-businesses/` | 5 | pages | ✅ |
-| News | 15 | `news` collection | 🔍 |
-| Category archives | 6 (+ `/page/N/`) | `category/[cat]/` + `page/[n]` | 🚧 4 of 6 built (branch + news come with their collections) |
+| News | 15 (+ `/news/` hub, `/rss.xml`) | `posts` (kind news) → `NewsArticle` | ✅ (3 empty on live: title only) |
+| Category archives | 6 (+ `/page/N/`) | `category/[cat]/` + `page/[n]` | ✅ 6 of 6 |
 | Author archives | 3 | 301 → /news/ | ✅ (vercel.json) |
 | `/` | 1 | page (redesign A–L) | ✅ |
 | `/loan-calculator/` (new) | 1 | page | ✅ (method awaiting client) |
@@ -106,12 +108,38 @@ Legend: 🔍 Researched · ✏️ Drafting · 🚧 Building · ✅ Built · ⏭�
 - `build.inlineStylesheets: 'always'` (one ~15 KB gz stylesheet, inlined to drop a render-blocking request).
 - Above-the-fold cards are never hidden behind the reveal script (first row has no `data-reveal`); the hero image animates by transform only so LCP paints at full size.
 
+### Redesign phase 2 (2026-12-03): decisions & divergences
+- **Branch data** joins three live sources (`src/lib/branches.ts`): `/contact_us2/` (names, addresses, photos, 85 entries → `src/data/branch-directory.json`, `legacy/tools/extract_branch_directory.py`), `/contact-us/` (province of each branch page, `src/data/contact-us-grid.json`) and each branch page (address, phones, email, Facebook). The page's own address wins over the directory's. Phones are parsed from the published lines and dialled as `tel:+63…`; labels ("Branch Manager", "Head Office") are the page's own.
+- **Directions** link to a Google Maps search for the branch's *published address*, not its map embed (at least one embed is wrong, see flags). The embed itself is kept on the branch page, lazy-loaded.
+- **Provinces**: 14, matching the FAQ ("85 credit branches strategically located across 14 provinces"). Kalinga comes from `/contact-us/` (Tabuk); **Angeles City is placed in Pampanga** (its address; `/contact_us2/` lists it under Cagayan). 8 directory branches have no page (Gabaldon, San Leonardo, Tinoc, Rosales, Angeles City, Mallig, Santiago City Branch 2, Jones): listed with their directory address and directions only.
+- **`/contact_us2/`** keeps its live `<title>` "CONTACT US2 – TAM-AN BMPC" (titles change only in seo mode); h1 "TAM-AN BMPC BRANCHES" and intro verbatim. The province headings are now plain names ("Isabela", not "ISABELA BRANCHES"). The all-branches My Maps iframe is behind a "Show map" button (the list is the accessible alternative; saves the third-party load).
+- **`/contact-us/`**: the image-only branch tiles became named text links grouped by "X PROVINCE" (same targets); contact channels shown as cards from the verbatim footer NAP; head-office entry links to `/elementor-877/` as on live.
+- **Branch pages**: contact block restructured (address, phones, email, Facebook) with "Get directions" / "Call the branch"; adds "Other branches in {province}" and the province crumb. "GET IN TOUCH", the intro and "BACK TO CONTACT" verbatim.
+- **`/news/`** is built from the collection, newest first, instead of the live hand-made cards (several of which link to the wrong post). The 3 posts with no body on live stay at their URLs (title only) and in the category archive, not on the hub. Card excerpts drop the headline that the live archive excerpt repeats. The decorative `liNE-4.png` strip is never used as a card image.
+- **News articles**: headline as h1 (first heading, as on live), featured image above the body, "Read/See Full Story Here" as a button, new share (Facebook) + copy-link, "More news". Galleries now come through (extractor fix: Elementor Pro gallery uses `<a>` tiles) and Facebook-pasted text keeps its line breaks (extractor fix: leaf `<div>` → `<p>`; words unchanged, checked). The 35th GA YouTube video uses `youtube-nocookie.com`.
+- **RSS**: `/rss.xml` (titles, links, dates, excerpts verbatim); `/feed/` rewritten to it in vercel.json.
+- **`/faqs/`**: questions and answers verbatim; the duplicated inner headings (the question repeated, with typos) are dropped; topic chips (About the cooperative, Savings, Membership, Loans) are UI labels. The live inquiry form (Full Name, Branch, Email, Message) is replaced by call/branch/contact links until the forms session. FAQPage schema node added.
+- **`/downloadables/`**: the two live documents; "WITHDRAWAL AUTHORIZATION" has no file on live, so it shows "Not available online yet. Ask your branch for a copy." (✎). Adds a "More member resources" block linking existing pages.
+- **Product pages** gain a "Frequently asked questions" section with the relevant verbatim FAQs (loans: loan requirements + membership; savings: savings options + membership).
+- **Homepage**: section H now uses the FAQ's verbatim sentence ("Tam-an BMPC has 85 credit branches strategically located across 14 provinces."; it was my "85 branches across 12 provinces" line), lists the 14 provinces and adds a branch search that opens `/contact_us2/?q=…`. Section E adds the membership-requirements FAQ as an expandable card.
+- **Footer legal links**: the live site has no privacy policy or terms pages of its own (the ones found belong to the backup-utility app), so none are linked. ⚠ Client: a data-privacy notice is expected for a financial cooperative (RA 10173); provide one before launch if they want it.
+
+### Client flags (data on the live site)
+- `/buguias-branch/` map embed shows Mankayan.
+- Addresses differ between `/contact_us2/` and the branch page: Bambang 2, Solano (the page's own is used).
+- `/contact_us2/`: Naguilian Isabela's address duplicates Naguilian La Union's; Tabuk sits under Pangasinan (Kalinga on `/contact-us/`); Angeles City (Pampanga address) sits under Cagayan.
+- `/cabatuan-branch/` is titled "Cabanatuan Branch"; its Facebook link goes to the Cabagan page.
+- Head office address: `/contact_us2/` "Espino St. PoblacionSouth, Solano" vs footer "National Highway, Poblacion South, Solano" (open NAP question).
+- 3 news posts have no content on live: `/2nd-community-support-program/`, `/awards-tam-an-bmpc-receives-four-pretegious-awards-from-natcco/`, `/tam-an-school-support-program-grants-three-schools-in-benguet-with-brand-new-school-equipment/`.
+- `/downloadables/`: "WITHDRAWAL AUTHORIZATION" has no file.
+
 ### Copy Awaiting Approval (client)
 New lines from the brief or written for the redesign; all are marked ✎ in the source. Facts, figures and product text are unchanged.
 - Hero: "Let’s build a better future together." (h1) · "Your trusted cooperative partner in savings, financial services, and community development." · "TAM-AN BMPC · Since 1991" · "Explore Products & Services"
-- Section headings: "Financial services for every stage of life." · "Why become a Ka Tam-an member?" (+ the three point titles and the summary line "Savings deposits from an initial deposit of P100.00, and loan products for personal, business, farming, housing and vehicle needs.") · "Three decades of growing together" · "Compare our savings at a glance" / "Compare rates and balances" · "Find a branch near you" + "85 branches across 12 provinces, with the Business Operations Head Office in Solano, Nueva Vizcaya." · "News and announcements" · "Stories, answers and Ka Tam-an knowledge"
+- Section headings: "Financial services for every stage of life." · "Why become a Ka Tam-an member?" (+ the three point titles and the summary line "Savings deposits from an initial deposit of P100.00, and loan products for personal, business, farming, housing and vehicle needs.") · "Three decades of growing together" · "Compare our savings at a glance" / "Compare rates and balances" · "Find a branch near you" (the branch-count line is now the verbatim FAQ sentence) · "News and announcements" · "Stories, answers and Ka Tam-an knowledge"
 - Final CTA (every page): "Be part of something bigger." / "Become a Ka Tam-an member and start building a better future together." / "Register Today"
 - Product pages: "How to avail" (1 Be a Ka Tam-an member · 2 Prepare the qualifications and requirements listed on this page · 3 Visit or call your nearest branch), "Questions?", "Other loan/savings products", buttons "Estimate payments", "Ask a branch"
 - Calculator: all labels, the three notices and the /loan-calculator/ intro and method explanation
 - Footer description (from the live slide text, now in the footer)
 
+- Phase 2 (2026-12-03): branch locator empty state ("No branches match your search." / "Check the spelling, try the province name, or call the head office at 0977 081 0288."), "Show map" / "Hide map", map caption, "Other branches in {province}", "Get directions", "Call the branch", "More news", "Share", "Copy link", FAQ topic labels and "No questions match your search.", downloadables status lines and "More member resources" descriptions, contact hub card titles ("Call us", "Email", "Message us").

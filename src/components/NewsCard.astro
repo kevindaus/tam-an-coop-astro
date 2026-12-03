@@ -1,0 +1,27 @@
+---
+// Editorial news card: featured image, category, date, headline, excerpt, whole-card link (brief §9I).
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { wpImage, type Post } from '../lib/content';
+import { newsImage, newsTitle, newsExcerpt } from '../lib/news';
+interface Props { post: Post; i?: number; size?: 'md' | 'lg'; headingLevel?: 'h2' | 'h3'; eager?: boolean }
+const { post, i = 0, size = 'md', headingLevel: H = 'h3', eager = false } = Astro.props;
+const d = post.data;
+const img = newsImage(post);
+---
+<article class:list={['card card-hover group relative flex flex-col overflow-hidden', size === 'lg' && 'md:grid md:grid-cols-[1.15fr_1fr]']} data-reveal={eager ? undefined : ''} style={`--i:${i}`}>
+  <div class="overflow-hidden bg-blue-50">
+    {img
+      ? <Image src={wpImage(img)} alt="" widths={size === 'lg' ? [400, 700, 1000, 1200] : [360, 560]} sizes={size === 'lg' ? '(min-width: 768px) 55vw, 92vw' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw'} quality={size === 'lg' ? 75 : 62} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'low'} class:list={['w-full object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-105', size === 'lg' ? 'aspect-[16/10] md:h-full md:aspect-auto' : 'aspect-[16/10]']} />
+      : <div class="grid aspect-[16/10] place-items-center text-blue-700/40"><Icon name="file-text" class="size-10" /></div>}
+  </div>
+  <div class:list={['flex flex-1 flex-col', size === 'lg' ? 'p-6 md:p-8' : 'p-5']}>
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+      {d.byline?.category && <span class="rounded-full bg-blue-50 px-2.5 py-0.5 font-semibold text-blue-700">{d.byline.category}</span>}
+      {d.byline?.date && <time datetime={d.pubDate.toISOString()} class="text-muted">{d.byline.date}</time>}
+    </p>
+    <H class:list={['mt-3 font-display font-bold leading-snug', size === 'lg' ? 'text-2xl' : 'text-[1.0625rem]']}><a href={d.path} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] group-hover:text-blue-700">{newsTitle(post)}</a></H>
+    {newsExcerpt(post) && <p class:list={['mt-2 text-muted', size === 'lg' ? 'line-clamp-4 text-[15px]' : 'line-clamp-3 text-sm']}>{newsExcerpt(post)}</p>}
+    <span class="link-arrow mt-auto pt-5 text-sm" aria-hidden="true">Read more<Icon name="arrow-right" class="size-4" /></span>
+  </div>
+</article>

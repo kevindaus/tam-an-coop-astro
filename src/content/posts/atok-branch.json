@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/atok-branch/",
+ "wpTitle": "Atok Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T01:10:12",
+ "updatedDate": "2025-09-15T06:48:04",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/ATOK.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Sayangan, Brgy. Paoay, Atok, Benguet</p> <p>atokbmpc26@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61567059809171\">tamanbanauemultipurposecoop</a></p> <p>0969-570-5752</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Sayangan%2C%20Brgy.%20Paoay%2C%20Atok%2C%20Benguet&t=m&z=13&output=embed&iwloc=near",
+   "title": "Sayangan, Brgy. Paoay, Atok, Benguet"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Atok Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Sayangan, Brgy. Paoay, Atok, Benguet atokbmpc26@gmail.com tamanbanauemultipurposecoop 0969-570-5752 BACK TO CONTACT"
+}

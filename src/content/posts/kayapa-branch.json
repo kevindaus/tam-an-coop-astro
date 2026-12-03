@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/kayapa-branch/",
+ "wpTitle": "Kayapa Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T03:08:59",
+ "updatedDate": "2026-01-15T08:44:31",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/KAYAPA.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Castillo Village, Kayapa, Nueva Vizcaya</p> <p>tamanbmpckayapa@gmail.com</p> <p><a href=\"https://www.facebook.com/TamAnKayapa\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0961-293-2461</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Castillo%20Village%2C%20Kayapa%2C%20Nueva%20Vizcaya&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Castillo Village, Kayapa, Nueva Vizcaya"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Kayapa Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Castillo Village, Kayapa, Nueva Vizcaya tamanbmpckayapa@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0961-293-2461 HEAD OFFICE: 09770810288 BACK TO CONTACT"
+}

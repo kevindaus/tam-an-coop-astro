@@ -1,0 +1,85 @@
+---
+// News article (brief §10): breadcrumb, category + date, headline, featured image, readable body (verbatim blocks),
+// "full story" link, share links, related articles, return to news.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Blocks from './Blocks.astro';
+import NewsCard from './NewsCard.astro';
+import PostByline from './PostByline.astro';
+import { wpImage, type Post } from '../lib/content';
+import { getNews, newsImage, newsTitle } from '../lib/news';
+interface Props { entry: Post }
+const { entry } = Astro.props;
+const d = entry.data;
+const title = newsTitle(entry);
+const blocks = d.blocks as any[];
+const featured = newsImage(entry);
+// Body = everything except the headline (shown as the h1), a standalone featured image and the buttons (rendered below).
+let usedHeading = false, usedImage = false;
+const body = blocks.filter((b) => {
+  if (b.type === 'heading' && !usedHeading && !d.heroTitle) { usedHeading = true; return false; }
+  if (b.type === 'image' && !usedImage && b.src === featured) { usedImage = true; return false; }
+  return b.type !== 'button';
+});
+const buttons = blocks.filter((b) => b.type === 'button' && b.href);
+const fullStory = buttons.filter((b) => !/BACK TO NEWS/i.test(b.label));
+const back = buttons.find((b) => /BACK TO NEWS/i.test(b.label));
+const url = new URL(d.path, Astro.site).href;
+const related = (await getNews()).filter((p) => p.data.path !== d.path && newsImage(p)).slice(0, 3);
+---
+<article>
+  <header class="border-b border-line bg-gradient-to-b from-blue-50 to-ivory">
+    <div class="container-text pb-8 pt-8 lg:pt-12">
+      <Breadcrumbs items={[{ label: 'News', href: '/news/' }, { label: title.length > 48 ? title.slice(0, 46).trimEnd() + '…' : title }]} />
+      <PostByline byline={d.byline} categorySlug={d.categorySlug} pubDate={d.pubDate} class="hero-fade mt-8" />
+      <h1 class="display-lg hero-fade mt-4 text-navy-900" style="--d:60ms">{title}</h1>
+    </div>
+  </header>
+
+  {featured && usedImage && (
+    <div class="container-site -mb-2 mt-8 max-w-5xl">
+      <Image src={wpImage(featured)} alt="" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 1024px, 100vw" loading="eager" fetchpriority="high" class="hero-media h-auto w-full rounded-[var(--radius-card)] shadow-[var(--shadow-card)]" />
+    </div>
+  )}
+
+  <div class="container-text pb-10 pt-6 text-[1.0625rem]">
+    <Blocks blocks={body} accent={d.accent} h1={false} />
+    {fullStory.length > 0 && (
+      <p class="mt-10 flex flex-wrap gap-3">{fullStory.map((b) => <a href={b.href} rel="noopener" class="btn btn-primary">{b.label}<Icon name="arrow-up-right" class="size-4" /></a>)}</p>
+    )}
+
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+      <a href="/news/" class="link-arrow group"><Icon name="arrow-left" class="size-4 transition-transform group-hover:-translate-x-1" />{back?.label ?? 'BACK TO NEWS'}</a>
+      <div class="flex items-center gap-2" data-share>
+        <span class="text-sm font-medium text-muted">Share</span>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener" class="grid size-11 place-items-center rounded-full border border-line bg-white text-navy-900 transition-colors hover:border-blue-700 hover:text-blue-700" aria-label="Share on Facebook (opens a new window)"><Icon name="facebook" class="size-4" /></a>
+        <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy-900 transition-colors hover:border-blue-700 hover:text-blue-700" data-copy={url}><Icon name="file-text" class="size-4" /><span data-copy-label>Copy link</span></button>
+        <span class="sr-only" aria-live="polite" data-copy-status></span>
+      </div>
+    </div>
+  </div>
+</article>
+
+{related.length > 0 && (
+  <section class="bg-white section-y" aria-labelledby="related-title">
+    <div class="container-site">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="related-title" class="display-md">More news</h2>
+        <a href="/news/" class="link-arrow">All news<Icon name="arrow-right" class="size-4" /></a>
+      </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">{related.map((p, i) => <NewsCard post={p} i={i} />)}</div>
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const label = btn.querySelector('[data-copy-label]')!, status = btn.parentElement!.querySelector('[data-copy-status]')!;
+      try { await navigator.clipboard.writeText(btn.dataset.copy!); label.textContent = 'Link copied'; status.textContent = 'Link copied to clipboard'; }
+      catch { label.textContent = 'Copy failed'; status.textContent = 'Could not copy the link'; }
+      setTimeout(() => { label.textContent = 'Copy link'; }, 2200);
+    });
+  });
+</script>

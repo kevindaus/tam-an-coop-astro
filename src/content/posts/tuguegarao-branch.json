@@ -1,0 +1,58 @@
+{
+ "kind": "branch",
+ "path": "/tuguegarao-branch/",
+ "wpTitle": "Tuguegarao Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T03:55:29",
+ "updatedDate": "2026-01-14T07:28:13",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "divider",
+   "src": "https://tam-an.coop/wp-content/uploads/2025/08/lINE-divider-3.png"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/TUGUEGARAO.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>131 Gomez St., Centro 3, Tuguegarao City, Cagayan</p> <p>tam.anbmpctuguegarao@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61551528570462\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0916-173-5119</p><p>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=PALAWAN%20PAWNSHOP%20131%20Gomez%20St.%2C%20Centro%203%2C%20Tuguegarao%20City%2C%20Cagayan&t=m&z=13&output=embed&iwloc=near",
+   "title": "PALAWAN PAWNSHOP 131 Gomez St., Centro 3, Tuguegarao City, Cagayan"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Tuguegarao Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. 131 Gomez St., Centro 3, Tuguegarao City, Cagayan tam.anbmpctuguegarao@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0916-173-5119 HEAD OFFICE: 09770810288 BACK…"
+}

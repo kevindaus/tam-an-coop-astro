@@ -12,6 +12,7 @@ import type { Crumb } from './Breadcrumbs.astro';
 import { getProducts, wpImage, type Product } from '../lib/content';
 import { calcLoans } from '../data/loanCalculator';
 import { site } from '../data/site';
+import faqs from '../data/faqs.json';
 
 interface Props { entry: Product }
 const { entry } = Astro.props;
@@ -32,6 +33,9 @@ for (const f of d.features) {
   else (sections.at(-1) ?? (sections.push({ heading: '', items: [] }), sections[0])).items.push(f.text);
 }
 const sectionIcon = (h: string) => /QUALIF/i.test(h) ? 'shield' : /REQUIRE/i.test(h) ? 'file-text' : /INTEREST/i.test(h) ? 'banknote' : /BALANCE/i.test(h) ? 'piggy-bank' : 'info';
+
+// Relevant verbatim FAQs from /faqs/ (loans: loan + membership requirements; savings: savings options + membership).
+const faqPick = (isLoan ? [4, 2] : [1, 2]).map((i) => ({ ...faqs.items[i], id: `faq-${i + 1}` })).filter((f) => f?.q);
 
 const inCalculator = isLoan && calcLoans.some((c) => c.slug === slug);
 
@@ -125,6 +129,26 @@ const relatedLine = (p: Product) => p.data.kind === 'loan' ? p.data.subheading
     <div class="container-site" data-reveal><LoanCalculator initial={slug} /></div>
   </section>
 )}
+
+<section class="container-site pb-16" aria-labelledby="pfaq-title">
+  <div class="mx-auto max-w-3xl">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="pfaq-title" class="display-md">Frequently asked questions</h2>
+      <a href="/faqs/" class="link-arrow">All FAQs<Icon name="arrow-right" class="size-4" /></a>
+    </div>
+    <div class="mt-6 grid gap-3">
+      {faqPick.map((f) => (
+        <details class="card group overflow-hidden">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display font-bold text-ink [&::-webkit-details-marker]:hidden">
+            {f.q}
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-blue-50 text-blue-700 transition-transform duration-300 group-open:rotate-45"><Icon name="plus" class="size-4" /></span>
+          </summary>
+          <div class="prose-site border-t border-line px-5 pb-5 pt-4 text-[15px]" set:html={f.html} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
 
 {related.length > 0 && (
   <section class="section-y bg-white" aria-labelledby="related-title">

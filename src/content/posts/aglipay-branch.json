@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/aglipay-branch/",
+ "wpTitle": "Aglipay Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T03:34:43",
+ "updatedDate": "2025-09-15T06:12:38",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/AGLIPAY-BRANCH.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>San Leonardo, Aglipay, Quirino</p> <p>aglipaytaman@gmail.com</p> <p><a href=\"https://www.facebook.com/TamAnAglipay\">tamanbanauemultipurposecoop</a></p> <p>(078) 321 6021 |<br/>0966-280-5413/0955-430-4616</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20San%20Leonardo%2C%20Aglipay%2C%20Quirino&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC San Leonardo, Aglipay, Quirino"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Aglipay Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. San Leonardo, Aglipay, Quirino aglipaytaman@gmail.com tamanbanauemultipurposecoop (078) 321 6021 |0966-280-5413/0955-430-4616 BACK TO CONTACT"
+}

@@ -1,0 +1,100 @@
+---
+// /faqs/: searchable, categorised FAQ (brief §10). Questions and answers verbatim from the live accordion
+// (src/data/faqs.json, legacy/tools/extract_faqs_downloads.py). Categories are UI groupings. Native <details> so it works
+// without JS; the script adds search + category filter. The live inquiry form arrives with the forms session (Postmark).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import faqs from '../../data/faqs.json';
+import { breadcrumb } from '../../lib/schema';
+import { site } from '../../data/site';
+const CAT = ['About the cooperative', 'Savings', 'Membership', 'Membership', 'Loans'];
+const items = faqs.items.map((f, i) => ({ ...f, cat: CAT[i] ?? 'General', id: `faq-${i + 1}`, text: f.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }));
+const cats = [...new Set(items.map((i) => i.cat))];
+const url = new URL('/faqs/', Astro.site).href;
+const faqNode = { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.text } })) };
+---
+<BaseLayout title="FAQS – TAM-AN BMPC" path="/faqs/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'FREQUENTLY ASKED QUESTIONS'), faqNode]}>
+  <PageHeader title="FREQUENTLY ASKED QUESTIONS" eyebrow="Common Ka Tam-an Questions" crumbs={[{ label: 'FAQs' }]} />
+
+  <section class="container-site grid gap-10 py-12 lg:grid-cols-[16rem_1fr] lg:py-16" data-faq>
+    <aside class="lg:sticky lg:top-28 lg:self-start" aria-label="Filter questions">
+      <div class="grid gap-1.5" data-faq-controls hidden>
+        <label for="faq-q" class="text-sm font-semibold text-ink">Search the FAQs</label>
+        <div class="relative">
+          <Icon name="search" class="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted" />
+          <input id="faq-q" type="search" autocomplete="off" placeholder="e.g. requirements, savings" class="h-12 w-full rounded-[var(--radius-control)] border border-line bg-white pl-11 pr-3 text-[16px] focus:border-blue-700" data-faq-q />
+        </div>
+      </div>
+      <fieldset class="mt-6" data-faq-controls hidden>
+        <legend class="text-sm font-semibold text-ink">Topics</legend>
+        <div class="mt-2 flex flex-wrap gap-2 lg:flex-col">
+          {['All', ...cats].map((c, i) => (
+            <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-medium text-navy-900 has-[:checked]:border-blue-700 has-[:checked]:bg-blue-50 has-[:checked]:text-blue-700 has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-gold-500">
+              <input type="radio" name="faq-cat" value={i === 0 ? '' : c} checked={i === 0} class="sr-only" data-faq-cat />{c}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <p class="mt-6 text-sm text-muted" aria-live="polite" data-faq-count></p>
+    </aside>
+
+    <div>
+      <div class="grid gap-3">
+        {items.map((f) => (
+          <details id={f.id} class="card group overflow-hidden open:shadow-[var(--shadow-lift)]" data-faq-item data-cat={f.cat} data-text={`${f.q} ${f.text}`.toLowerCase()}>
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 sm:px-6 [&::-webkit-details-marker]:hidden">
+              <span>
+                <span class="block text-[12px] font-semibold uppercase tracking-[0.06em] text-gold-700">{f.cat}</span>
+                <h2 class="mt-1 font-display text-[1.0625rem] font-bold leading-snug text-ink sm:text-lg">{f.q}</h2>
+              </span>
+              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-blue-50 text-blue-700 transition-transform duration-300 group-open:rotate-45"><Icon name="plus" class="size-5" /></span>
+            </summary>
+            <div class="prose-site border-t border-line px-5 pb-6 pt-5 text-[15px] sm:px-6 [&_ol]:mt-3 [&_ol:first-child]:mt-0" set:html={f.html} />
+          </details>
+        ))}
+      </div>
+      <div class="card mt-3 hidden p-8 text-center" data-faq-empty>
+        <p class="font-display text-lg font-bold text-ink">No questions match your search.</p>
+        <p class="mt-1 text-[15px] text-muted">Try another word, or ask us directly below.</p>
+      </div>
+
+      <section class="mt-12 rounded-[var(--radius-card)] bg-navy-950 p-6 text-white sm:p-8" aria-labelledby="inquire-title">
+        <h2 id="inquire-title" class="font-display text-xl font-bold !text-white sm:text-2xl">INQUIRE ABOUT OUR PRODUCTS AND SERVICES</h2>
+        <p class="num mt-3 text-white/80">{site.footer.phone}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="tel:+639770810288" class="btn btn-gold"><Icon name="phone" class="size-4" />Call us</a>
+          <a href="/contact_us2/" class="btn btn-ghost-light"><Icon name="map-pin" class="size-4" />Find a branch</a>
+          <a href="/contact-us/" class="btn btn-ghost-light">Contact us</a>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-faq]');
+  if (root) {
+    root.querySelectorAll<HTMLElement>('[data-faq-controls]').forEach((c) => (c.hidden = false));
+    const q = root.querySelector<HTMLInputElement>('[data-faq-q]')!;
+    const items = [...root.querySelectorAll<HTMLDetailsElement>('[data-faq-item]')];
+    const count = root.querySelector<HTMLElement>('[data-faq-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-faq-empty]')!;
+    const apply = () => {
+      const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const cat = root.querySelector<HTMLInputElement>('[data-faq-cat]:checked')?.value ?? '';
+      let n = 0;
+      for (const it of items) {
+        const ok = (!cat || it.dataset.cat === cat) && terms.every((t) => it.dataset.text!.includes(t));
+        it.hidden = !ok; if (ok) n++;
+        if (terms.length && ok) it.open = true;
+      }
+      empty.classList.toggle('hidden', n > 0);
+      count.textContent = terms.length || cat ? `${n} of ${items.length} questions shown.` : `${items.length} questions.`;
+    };
+    q.addEventListener('input', apply);
+    root.querySelectorAll('[data-faq-cat]').forEach((r) => r.addEventListener('change', apply));
+    if (location.hash) { const t = document.querySelector<HTMLDetailsElement>(location.hash); if (t?.matches('[data-faq-item]')) t.open = true; }
+    apply();
+  }
+</script>

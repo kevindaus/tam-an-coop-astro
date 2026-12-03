@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/dupax-sur-branch/",
+ "wpTitle": "Dupax Sur Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T03:02:51",
+ "updatedDate": "2026-01-15T08:41:33",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/DUPAX-SUR.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Domang, Dupax Del Sur, Nueva Vizcaya</p> <p>tbmpcdupaxdelsur17@gmail.com</p> <p><a href=\"https://www.facebook.com/TamanDupaxsurOfficial\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0935-227-6050</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Domang%2C%20Dupax%20Del%20Sur%2C%20Nueva%20Vizcaya&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Domang, Dupax Del Sur, Nueva Vizcaya"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Dupax Sur Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Domang, Dupax Del Sur, Nueva Vizcaya tbmpcdupaxdelsur17@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0935-227-6050 HEAD OFFICE: 09770810288 BACK TO CONTACT"
+}

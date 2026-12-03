@@ -1,0 +1,49 @@
+{
+ "kind": "branch",
+ "path": "/tarlac-city-branch/",
+ "wpTitle": "Tarlac City Branch – TAM-AN BMPC",
+ "pubDate": "2025-09-24T08:18:15",
+ "updatedDate": "2026-03-31T00:56:26",
+ "byline": {
+  "author": "admin",
+  "date": "September 24, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Rising Sun Bldg., McArthur Highway, San Nicolas Tarlac City, Tarlac</p> <p>tbmpc.tarlaccity@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61580038377439\">Tam-an BMPC Tarlac City Branch</a></p> <p>0967-775-1838</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Producers%20Bank%20HMFH%2BQ3H%2C%20Rizal%20St%2C%20Victoria%2C%20Tarlac&t=m&z=13&output=embed&iwloc=near",
+   "title": "Producers Bank HMFH+Q3H, Rizal St, Victoria, Tarlac"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Tarlac City Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Rising Sun Bldg., McArthur Highway, San Nicolas Tarlac City, Tarlac tbmpc.tarlaccity@gmail.com Tam-an BMPC Tarlac City Branch 0967-775-1838 BACK…"
+}

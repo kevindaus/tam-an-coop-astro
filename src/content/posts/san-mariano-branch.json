@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/san-mariano-branch/",
+ "wpTitle": "San Mariano Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T07:37:21",
+ "updatedDate": "2026-01-14T07:31:14",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/SAN-MARIANO.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Stall 3 &amp; 4, Geoff’s Place, Minanga, San Mariano, Isabela</p> <p>tbmpcsanmarianobr@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=100086384064113\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0961-793-5768</p><p>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Geoff%27s%20Place%2C%20Minanga%2C%20San%20Mariano%2C%20Isabela&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Geoff's Place, Minanga, San Mariano, Isabela"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "San Mariano Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Stall 3 & 4, Geoff’s Place, Minanga, San Mariano, Isabela tbmpcsanmarianobr@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0961-793-5768 HEAD OFFICE:…"
+}

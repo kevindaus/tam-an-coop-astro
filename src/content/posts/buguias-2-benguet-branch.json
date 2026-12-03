@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/buguias-2-benguet-branch/",
+ "wpTitle": "Buguias 2, Benguet Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T02:18:56",
+ "updatedDate": "2025-09-15T06:46:53",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/BUGUIAS-2.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Brgy. Natubleng, Buguias, Benguet</p> <p>Tamanbuguias2@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61566875137050\">tamanbanauemultipurposecoop</a></p> <p>0931-833-8888</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=TAM-AN%20Bmpc%20Buguias%20Branch%202%20Brgy.%20Natubleng%2C%20Buguias%2C%20Benguet&t=m&z=13&output=embed&iwloc=near",
+   "title": "TAM-AN Bmpc Buguias Branch 2 Brgy. Natubleng, Buguias, Benguet"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Buguias 2, Benguet Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Brgy. Natubleng, Buguias, Benguet Tamanbuguias2@gmail.com tamanbanauemultipurposecoop 0931-833-8888 BACK TO CONTACT"
+}

@@ -1,0 +1,45 @@
+{
+ "kind": "news",
+ "path": "/news-dswd/",
+ "wpTitle": "DSWD – TAM-AN BMPC",
+ "pubDate": "2026-04-28T02:27:02",
+ "updatedDate": "2026-04-28T02:34:03",
+ "byline": {
+  "author": "Shanleigh Lubong",
+  "date": "April 28, 2026",
+  "category": "News Post"
+ },
+ "categorySlug": "news-post",
+ "blocks": [
+  {
+   "type": "gallery",
+   "srcs": [
+    "https://tam-an.coop/wp-content/uploads/2026/04/680794343_986362243759837_8250258232014725689_n.jpg",
+    "https://tam-an.coop/wp-content/uploads/2026/04/678629535_986362183759843_2160681719016042158_n.jpg",
+    "https://tam-an.coop/wp-content/uploads/2026/04/677763436_986362327093162_8901035656811305935_n.jpg",
+    "https://tam-an.coop/wp-content/uploads/2026/04/677198084_986362173759844_8917955952365180681_n.jpg"
+   ]
+  },
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "STRENGTHENING PARTNERSHIPS, EMPOWERING COMMUNITIES"
+  },
+  {
+   "type": "text",
+   "html": "<p>Our cooperative receives recognition from the 𝐃𝐞𝐩𝐚𝐫𝐭𝐦𝐞𝐧𝐭 𝐨𝐟 𝐒𝐨𝐜𝐢𝐚𝐥 𝐖𝐞𝐥𝐟𝐚𝐫𝐞 𝐚𝐧𝐝 𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐦𝐞𝐧𝐭 (𝐃𝐒𝐖𝐃) for its valuable contribution and unwavering support in the successful conduct and sponsorship of the 4Ps Pamaddayaw na Paggraduation ng Pantawid Pamilya.</p><p>During the event, 𝐁𝐫𝐚𝐧𝐜𝐡 𝐌𝐚𝐧𝐚𝐠𝐞𝐫 𝐌𝐚𝐫𝐲 𝐆𝐫𝐚𝐜𝐞 𝐌. 𝐆𝐚𝐧𝐨 𝐨𝐟 𝐓𝐀𝐌-𝐀𝐍 𝐁𝐌𝐏𝐂 𝐕𝐢𝐥𝐥𝐚𝐯𝐞𝐫𝐝𝐞 𝐁𝐫𝐚𝐧𝐜𝐡, delivered a meaningful Partner Agency Support Message, reflecting the cooperative’s commitment to service, collaboration, and community empowerment.</p><p>These milestones inspire us to continue building stronger partnerships and uplifting Filipino families toward a brighter and more sustainable future.</p><p><a href=\"https://www.facebook.com/hashtag/tataktam_an?__cft__[0]=AZbATq7XmVNsdNKRVl5wRwiawmoygVPQU4voiueDYQhR4AWeRhXSY-2YfkaAH2NU1hxI2a3M53GCfFtjyuFMG7pGE8dmiMCPNNFx3lMLXzGrv1F5BTt2kWIBa3CF_DHed0KhCg7ysDzPPOgvDI3NxL_4&amp;__tn__=*NK-R\">#TatakTam_An</a></p><p><a href=\"https://www.facebook.com/hashtag/letsbuildabetterfuturetogetherkatam_an?__cft__[0]=AZbATq7XmVNsdNKRVl5wRwiawmoygVPQU4voiueDYQhR4AWeRhXSY-2YfkaAH2NU1hxI2a3M53GCfFtjyuFMG7pGE8dmiMCPNNFx3lMLXzGrv1F5BTt2kWIBa3CF_DHed0KhCg7ysDzPPOgvDI3NxL_4&amp;__tn__=*NK-R\">#LetsBuildABetterFutureTogetherKaTam_an</a></p>"
+  },
+  {
+   "type": "button",
+   "label": "See Full Story Here",
+   "href": "https://www.facebook.com/tamancoop/posts/pfbid0FiUFozYKABGLGeSZVtn267C84oo6jnYVqKpfp3qsXpiYNVpvwF3axWjZVYn8Mc3ol"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO NEWS",
+   "href": "/news/"
+  }
+ ],
+ "postTitle": "DSWD",
+ "excerpt": "STRENGTHENING PARTNERSHIPS, EMPOWERING COMMUNITIES Our cooperative receives recognition from the 𝐃𝐞𝐩𝐚𝐫𝐭𝐦𝐞𝐧𝐭 𝐨𝐟 𝐒𝐨𝐜𝐢𝐚𝐥 𝐖𝐞𝐥𝐟𝐚𝐫𝐞 𝐚𝐧𝐝 𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐦𝐞𝐧𝐭 (𝐃𝐒𝐖𝐃) for its valuable contribution and unwavering support in the successful conduct and sponsorship of the 4Ps Pamaddayaw na Paggraduation ng Pantawid Pamilya. During the…"
+}

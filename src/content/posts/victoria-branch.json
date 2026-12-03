@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/victoria-branch/",
+ "wpTitle": "Victoria Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T05:13:38",
+ "updatedDate": "2025-09-15T06:05:46",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/VICTORIA.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Rizal St., Brgy. San Fernando, Victoria, Tarlac</p> <p>tamanbmpcvictoriabranch@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61567343375027\">tamanbanauemultipurposecoop</a></p> <p>0951 429 8303</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Producers%20Bank%20HMFH%2BQ3H%2C%20Rizal%20St%2C%20Victoria%2C%20Tarlac&t=m&z=13&output=embed&iwloc=near",
+   "title": "Producers Bank HMFH+Q3H, Rizal St, Victoria, Tarlac"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Victoria Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Rizal St., Brgy. San Fernando, Victoria, Tarlac tamanbmpcvictoriabranch@gmail.com tamanbanauemultipurposecoop 0951 429 8303 BACK TO CONTACT"
+}

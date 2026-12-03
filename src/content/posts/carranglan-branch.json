@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/carranglan-branch/",
+ "wpTitle": "Carranglan Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T09:08:30",
+ "updatedDate": "2026-01-15T08:40:57",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/CARRANGLAN.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Maharlika Highway, Zone IV-A Digdig, Carranglan, Nueva Ecija</p> <p>tam.anbmpccarranglan@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=100087288987202\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0975-323-8217</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Maharlika%20Highway%2C%20Zone%20IV-A%20Digdig%2C%20Carranglan%2C%20Nueva%20Ecija&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Maharlika Highway, Zone IV-A Digdig, Carranglan, Nueva Ecija"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Carranglan Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Maharlika Highway, Zone IV-A Digdig, Carranglan, Nueva Ecija tam.anbmpccarranglan@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0975-323-8217 HEAD OFFICE: 09770810288 BACK TO…"
+}

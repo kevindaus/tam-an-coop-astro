@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/cabatuan-branch/",
+ "wpTitle": "Cabanatuan Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T06:34:35",
+ "updatedDate": "2025-09-15T06:39:13",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/CABATUAN.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Centro (Poblacion), Cabatuan, Isabela</p> <p>tbmpc.cabatuan@gmail.com</p> <p><a href=\"https://www.facebook.com/TamanCabaganOfficial\">tamanbanauemultipurposecoop</a></p> <p>0935-7978-537</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Centro%20%28Poblacion%29%2C%20Cabatuan%2C%20Isabela&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Centro (Poblacion), Cabatuan, Isabela"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Cabanatuan Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Centro (Poblacion), Cabatuan, Isabela tbmpc.cabatuan@gmail.com tamanbanauemultipurposecoop 0935-7978-537 BACK TO CONTACT"
+}

@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/tayug-branch/",
+ "wpTitle": "Tayug Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T05:09:37",
+ "updatedDate": "2025-09-15T06:06:56",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/TAYUG.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Bonifacio St., Barangay B, Tayug, Pangasinan</p> <p>Tamanbmpc@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61567383253167\">tamanbanauemultipurposecoop</a></p> <p>0910-201-1840</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Banko%20Tayug&t=m&z=13&output=embed&iwloc=near",
+   "title": "Banko Tayug"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Tayug Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Bonifacio St., Barangay B, Tayug, Pangasinan Tamanbmpc@gmail.com tamanbanauemultipurposecoop 0910-201-1840 BACK TO CONTACT"
+}

@@ -7,6 +7,9 @@ KEEP={'p','br','strong','b','em','i','u','a','ul','ol','li','h2','h3','h4','h5',
 def clean_html(el):
     el=BeautifulSoup(el.decode_contents(),'html.parser')
     for s in el.find_all(['script','style','svg','img','iframe']): s.decompose()
+    # Text pasted from Facebook arrives as nested <div>s, one per line: a div with no block children becomes a <p>.
+    for d in el.find_all('div'):
+        if not d.find(['div','p','ul','ol','h2','h3','h4','h5','h6']) and not d.find_parent('p'): d.name='p'
     for t in el.find_all(True):
         if t.name not in KEEP: t.unwrap(); continue
         href=t.get('href') if t.name=='a' else None
@@ -46,7 +49,7 @@ def extract(slug,css=''):
             return {'type':'video','settings':c.get('data-settings','')}
         if w in('spacer','divider','icon'): return None
         if w=='image-gallery' or w=='gallery' or w=='image-carousel':
-            srcs=[orig(i['src']) for i in c.select('img')]; images.extend(srcs); return {'type':'gallery','srcs':srcs}
+            srcs=[orig(i['src']) for i in c.select('img')] or [orig(a['href']) for a in c.select('a.e-gallery-item[href]')]; images.extend(srcs); return {'type':'gallery','srcs':srcs}  # Pro gallery: <a href> tiles, no <img>
         return {'type':'unknown','widget':w,'text':txt(c)}
     def walk(el,in_row=False):
         out=[]

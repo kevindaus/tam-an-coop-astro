@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/elementor-877/",
+ "wpTitle": "Head Office – TAM-AN BMPC",
+ "pubDate": "2025-08-18T00:18:17",
+ "updatedDate": "2025-09-24T01:44:36",
+ "byline": {
+  "author": "admin",
+  "date": "August 18, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/HEAD-OFFICE.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>(078) 321 6021 |<br/>09057957122 | 0977-081-0288</p> <p>tam_an@yahoo.com | tam.anbmpc1991@gmail.com</p> <p>National Highway, Poblacion South, Solano, Nueva Vizcaya</p> <p><a href=\"https://www.facebook.com/tamanbanauemultipurposecoop\">www.facebook.com/tamanbanauemultipurposecoop</a></p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=TAM-AN%20BANAUE%20MULTIPURPOSE%20COOPERATIVE%20National%20Highway%2C%20Poblacion%20South%2C%20Solano%2C%20Nueva%20Vizcaya&t=m&z=10&output=embed&iwloc=near",
+   "title": "TAM-AN BANAUE MULTIPURPOSE COOPERATIVE National Highway, Poblacion South, Solano, Nueva Vizcaya"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Head Office",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. (078) 321 6021 |09057957122 | 0977-081-0288 tam_an@yahoo.com | tam.anbmpc1991@gmail.com National Highway, Poblacion South, Solano, Nueva Vizcaya www.facebook.com/tamanbanauemultipurposecoop…"
+}

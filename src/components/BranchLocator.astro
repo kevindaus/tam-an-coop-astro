@@ -1,0 +1,126 @@
+---
+// Branch locator (brief §9H): search by province / city / municipality, province filter, grouped result list (the
+// accessible alternative), and TAM-AN's own Google My Maps (loaded only when opened). Without JS the full list shows.
+// Deep links: ?q=<text>&province=<id>, and #<province-id> scrolls to a province group.
+import Icon from './Icon.astro';
+import BranchCard from './BranchCard.astro';
+import { getBranches, getProvinces, branchMap } from '../lib/branches';
+interface Props { id?: string }
+const { id = 'locator' } = Astro.props;
+const branches = await getBranches();
+const provinces = await getProvinces();
+---
+<div id={id} data-locator>
+  <div class="card grid gap-4 p-4 sm:p-5 md:grid-cols-[1fr_15rem_auto] md:items-end" data-locator-controls hidden>
+    <div class="grid gap-1.5">
+      <label for={`${id}-q`} class="text-sm font-semibold text-ink">Search by province, city or municipality</label>
+      <div class="relative">
+        <Icon name="search" class="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted" />
+        <input id={`${id}-q`} type="search" autocomplete="off" placeholder="e.g. Solano, Benguet, Santiago" class="h-12 w-full rounded-[var(--radius-control)] border border-line bg-white pl-11 pr-4 text-[16px] text-ink focus:border-blue-700" data-locator-q />
+      </div>
+    </div>
+    <div class="grid gap-1.5">
+      <label for={`${id}-p`} class="text-sm font-semibold text-ink">Province</label>
+      <div class="relative">
+        <select id={`${id}-p`} class="h-12 w-full appearance-none rounded-[var(--radius-control)] border border-line bg-white pl-4 pr-10 text-[16px] text-ink focus:border-blue-700" data-locator-p>
+          <option value="">All provinces ({branches.length})</option>
+          {provinces.map((p) => <option value={p.name}>{p.name} ({p.count})</option>)}
+        </select>
+        <Icon name="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 size-5 -translate-y-1/2 text-muted" />
+      </div>
+    </div>
+    <button type="button" class="btn btn-outline !min-h-12" data-locator-clear>Clear</button>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+    <p class="text-sm font-medium text-muted" aria-live="polite" data-locator-count>Showing all <span class="num">{branches.length}</span> branches in <span class="num">{provinces.length}</span> provinces.</p>
+    <details class="group" data-locator-map>
+      <summary class="btn btn-outline !min-h-11 list-none [&::-webkit-details-marker]:hidden"><Icon name="map-pin" class="size-4" /><span class="group-open:hidden">Show map</span><span class="hidden group-open:inline">Hide map</span></summary>
+    </details>
+  </div>
+  <div class="mt-4 hidden overflow-hidden rounded-[var(--radius-card)] border border-line bg-white" data-locator-mapwrap>
+    <iframe data-src={branchMap} title="Map of TAM-AN BMPC branches (Google My Maps)" class="block h-[420px] w-full border-0 md:h-[520px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <p class="border-t border-line px-4 py-3 text-[13px] text-muted">Map by TAM-AN BMPC on Google My Maps. The list below has every branch with its published address and numbers.</p>
+  </div>
+
+  <div class="mt-6 grid gap-12" data-locator-results>
+    {provinces.map((p) => (
+      <section id={p.id} aria-labelledby={`${p.id}-h`} class="scroll-mt-28" data-province-group={p.name}>
+        <h2 id={`${p.id}-h`} class="flex items-baseline gap-3 font-display text-2xl font-bold text-navy-900">{p.name}<span class="num text-sm font-semibold text-muted" data-group-count>{p.count} {p.count === 1 ? 'branch' : 'branches'}</span></h2>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {branches.filter((b) => b.province === p.name).map((b) => <BranchCard branch={b} />)}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <div class="card mt-6 hidden p-8 text-center" data-locator-empty>
+    <Icon name="search" class="mx-auto size-8 text-muted" />
+    <p class="mt-3 font-display text-lg font-bold text-ink">No branches match your search.</p>
+    <p class="mt-1 text-[15px] text-muted">Check the spelling, try the province name, or call the head office at <a href="tel:+639770810288" class="num font-semibold text-blue-700 underline underline-offset-4">0977 081 0288</a>.</p>
+    <button type="button" class="btn btn-primary mt-5" data-locator-clear>Show all branches</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-locator]').forEach((root) => {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const controls = $<HTMLElement>('[data-locator-controls]');
+    const q = $<HTMLInputElement>('[data-locator-q]');
+    const p = $<HTMLSelectElement>('[data-locator-p]');
+    const count = $<HTMLElement>('[data-locator-count]');
+    const empty = $<HTMLElement>('[data-locator-empty]');
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-branch]')];
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-province-group]')];
+    controls.hidden = false;
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+
+    function apply(push = true) {
+      const terms = norm(q.value).split(' ').filter(Boolean);
+      const prov = p.value;
+      let shown = 0;
+      for (const c of cards) {
+        const hay = norm(c.dataset.search ?? '');
+        const ok = (!prov || c.dataset.province === prov) && terms.every((t) => hay.includes(t));
+        c.hidden = !ok; if (ok) shown++;
+      }
+      let gshown = 0;
+      for (const g of groups) {
+        const n = g.querySelectorAll('[data-branch]:not([hidden])').length;
+        g.hidden = n === 0; if (n) gshown++;
+        g.querySelector('[data-group-count]')!.textContent = `${n} ${n === 1 ? 'branch' : 'branches'}`;
+      }
+      empty.classList.toggle('hidden', shown > 0);
+      const filtered = terms.length || prov;
+      count.textContent = filtered
+        ? `${shown} ${shown === 1 ? 'branch' : 'branches'} found${gshown > 1 ? ` in ${gshown} provinces` : ''}.`
+        : `Showing all ${cards.length} branches in ${groups.length} provinces.`;
+      if (push) {
+        const u = new URL(location.href);
+        q.value ? u.searchParams.set('q', q.value) : u.searchParams.delete('q');
+        prov ? u.searchParams.set('province', prov) : u.searchParams.delete('province');
+        history.replaceState(null, '', u);
+      }
+    }
+    let t: number | undefined;
+    q.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(apply, 120); });
+    p.addEventListener('change', () => apply());
+    root.querySelectorAll('[data-locator-clear]').forEach((b) => b.addEventListener('click', () => { q.value = ''; p.value = ''; apply(); q.focus(); }));
+
+    // Map: inject the iframe src only when first opened.
+    const det = $<HTMLDetailsElement>('[data-locator-map]');
+    const wrap = $<HTMLElement>('[data-locator-mapwrap]');
+    det.addEventListener('toggle', () => {
+      wrap.classList.toggle('hidden', !det.open);
+      const f = wrap.querySelector('iframe')!;
+      if (det.open && !f.src) f.src = f.dataset.src!;
+    });
+
+    // Initial state from the URL (?q=, ?province=) or a #province hash.
+    const u = new URL(location.href);
+    q.value = u.searchParams.get('q') ?? '';
+    const pv = u.searchParams.get('province');
+    if (pv && [...p.options].some((o) => o.value === pv)) p.value = pv;
+    if (q.value || p.value) apply(false);
+  });
+</script>

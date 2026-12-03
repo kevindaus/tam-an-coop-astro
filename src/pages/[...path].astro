@@ -7,6 +7,10 @@ import PostByline from '../components/PostByline.astro';
 import ProductDetail from '../components/ProductDetail.astro';
 import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
+import BranchDetail from '../components/BranchDetail.astro';
+import NewsArticle from '../components/NewsArticle.astro';
+import { getBranches } from '../lib/branches';
+import { newsTitle } from '../lib/news';
 import Blocks from '../components/Blocks.astro';
 import { getEntries, entryPath, wpImage, type Entry } from '../lib/content';
 import { mainEntityId, breadcrumb } from '../lib/schema';
@@ -43,9 +47,12 @@ const parents: Record<string, Crumb> = {
   news: { label: 'News', href: '/news/' },
 };
 const parent = parents[d.kind] ?? { label: 'Products & Services', href: '/product-services/' };
+// Branch pages listed in the directory get the branch template; the two head-office posts keep the block template.
+const isBranch = d.kind === 'branch' && (await getBranches()).some((b) => b.path === d.path);
+const isNews = d.kind === 'news';
 
 const node = d.kind === 'news'
-  ? { '@type': 'BlogPosting', '@id': `${url}#article`, headline: name, datePublished: d.pubDate.toISOString(), dateModified: modified,
+  ? { '@type': 'BlogPosting', '@id': `${url}#article`, headline: d.kind === 'news' ? newsTitle(entry as any) : name, datePublished: d.pubDate.toISOString(), dateModified: modified,
       author: { '@id': entity }, publisher: { '@id': entity }, mainEntityOfPage: { '@id': `${url}#webpage` },
       ...(ogImage && { image: new URL(ogImage, Astro.site).href }) }
   : breadcrumb(Astro.site!.href, url, name);
@@ -53,6 +60,16 @@ const node = d.kind === 'news'
 <BaseLayout title={d.wpTitle} path={path} ogType={d.kind === 'news' ? 'article' : 'website'} ogImage={ogImage} modified={modified} schemaNodes={[node]}>
   {'features' in d ? (
     <ProductDetail entry={entry as any} />
+  ) : isBranch ? (
+    <>
+      <BranchDetail entry={entry as any} name={name} />
+      <CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'All branches', href: '/contact_us2/' }} />
+    </>
+  ) : isNews ? (
+    <>
+      <NewsArticle entry={entry as any} />
+      <CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'Find a branch', href: '/contact_us2/' }} />
+    </>
   ) : (
     <>
       <div class="border-b border-line bg-gradient-to-b from-blue-50 to-ivory">

@@ -69,6 +69,11 @@ const eagerImages = new Set(blocks.map((b, i) => (b.type === 'image' ? i : -1)).
   if (b.type === 'button' && b.href) return (
     <p class="mt-12"><a href={b.href} class="btn btn-primary">{b.label}<Icon name="arrow-right" class="size-4" /></a></p>
   );
+  if (b.type === 'video') {
+    // Elementor YouTube widget → privacy-enhanced embed (loads lazily; the live page used the same video).
+    const id = (JSON.parse(b.settings ?? '{}').youtube_url ?? '').match(/(?:youtu\.be\/|v=)([\w-]{11})/)?.[1];
+    return id ? <div class="mt-8 aspect-video overflow-hidden rounded-[var(--radius-card)] bg-navy-950"><iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="size-full border-0"></iframe></div> : null;
+  }
   if (b.type === 'map') return (
     <iframe src={b.src} title={b.title || 'Map'} loading="lazy" class="mt-8 h-[350px] w-full rounded-[var(--radius-card)] border-0" referrerpolicy="no-referrer-when-downgrade"></iframe>
   );

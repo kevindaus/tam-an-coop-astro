@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/bontoc-branch/",
+ "wpTitle": "Bontoc Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T08:40:19",
+ "updatedDate": "2026-01-15T08:35:07",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/BONTOC-BRANCH.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Chumacog Bldg, National Road, Samoki, Bontoc, Mountain Province</p> <p>tamanbontocbranch@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=100095242880615\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0967-784-8244</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20%20Chumacog%20Bldg%2C%20National%20Road%2C%20Samoki%2C%20Bontoc%2C%20Mountain%20Province&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC  Chumacog Bldg, National Road, Samoki, Bontoc, Mountain Province"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Bontoc Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Chumacog Bldg, National Road, Samoki, Bontoc, Mountain Province tamanbontocbranch@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0967-784-8244 HEAD OFFICE: 09770810288 BACK TO…"
+}

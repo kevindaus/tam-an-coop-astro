@@ -1,0 +1,55 @@
+{
+ "kind": "branch",
+ "path": "/abatan-buguias-benguet-branch/",
+ "wpTitle": "Buguias, Benguet Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T02:00:09",
+ "updatedDate": "2026-01-13T06:44:55",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/BUGUIAS.jpg",
+      "href": "/wp-content/uploads/2025/08/BUGUIAS-scaled.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Abatan, Buguias, Benguet</p> <p>tamanbmpc.buguias@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=100088299729157\">tamanbanauemultipurposecoop</a></p> <p>(078) 321 6021 |<br/></p><p>BRANCH MANAGER: </p><p>0938-739-6030</p><p><br/></p><p>HEAD OFFICE: </p><p>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=TAM-AN%20BMPC%20Rimaquel%20Bldg.%2C%20Upper%20Guiwe%2C%20Poblacion%2C%20Mankayan%2C%20Benguet&t=m&z=13&output=embed&iwloc=near",
+   "title": "TAM-AN BMPC Rimaquel Bldg., Upper Guiwe, Poblacion, Mankayan, Benguet"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Buguias, Benguet Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Abatan, Buguias, Benguet tamanbmpc.buguias@gmail.com tamanbanauemultipurposecoop (078) 321 6021 | BRANCH MANAGER: 0938-739-6030 HEAD OFFICE: 09770810288 BACK TO CONTACT"
+}

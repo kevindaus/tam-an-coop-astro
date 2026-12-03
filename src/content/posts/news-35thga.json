@@ -1,0 +1,60 @@
+{
+ "kind": "news",
+ "path": "/news-35thga/",
+ "wpTitle": "35TH GENERAL ASSEMBLY – TAM-AN BMPC",
+ "pubDate": "2026-04-28T02:39:19",
+ "updatedDate": "2026-07-15T05:18:31",
+ "byline": {
+  "author": "Shanleigh Lubong",
+  "date": "April 28, 2026",
+  "category": "News Post"
+ },
+ "categorySlug": "news-post",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "HAPPY 35TH ANNUAL GENERAL ASSEMBLY"
+  },
+  {
+   "type": "text",
+   "html": "<p>A meaningful celebration of unity, growth, and shared purpose marked our 35th Annual General Assembly.</p><p>The event served as an important platform to reconnect with our Ka Tam-an members, reflect on our milestones, and express gratitude for everyone’s continued support. More importantly, the General Assembly allowed members to be informed about the cooperative’s Strategic Plans, Developmental Programs, and key directions—strengthening transparency, participation, and collective decision-making.</p><p>Exciting raffle draws and engaging activities added joy to the day, fostering camaraderie while reinforcing the spirit of cooperation among members.</p><p>Maraming salamat sa lahat ng nakiisa at naging bahagi ng matagumpay na pagtitipong ito. Sama-sama nating ipagpapatuloy ang paglago, tagumpay, at malasakit sa ating komunidad—bilang tunay na Ka Tam-an.</p>"
+  },
+  {
+   "type": "video",
+   "settings": "{\"youtube_url\":\"https:\\/\\/youtu.be\\/64cDum1uUlQ\",\"video_type\":\"youtube\",\"controls\":\"yes\"}"
+  },
+  {
+   "type": "gallery",
+   "srcs": [
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-101820.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104258.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104253.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104211.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104203.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104157.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104513.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104502.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104426.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104418.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104407.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104401.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104354.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104349.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104341.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104331.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104321.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104314.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104308.png",
+    "https://tam-an.coop/wp-content/uploads/2026/04/Screenshot-2026-04-28-104303.png"
+   ]
+  },
+  {
+   "type": "button",
+   "label": "BACK TO NEWS",
+   "href": "/news/"
+  }
+ ],
+ "postTitle": "35TH GENERAL ASSEMBLY",
+ "excerpt": "HAPPY 35TH ANNUAL GENERAL ASSEMBLY A meaningful celebration of unity, growth, and shared purpose marked our 35th Annual General Assembly.The event served as an important platform to reconnect with our Ka Tam-an members, reflect on our milestones, and express gratitude…"
+}

@@ -1,0 +1,28 @@
+---
+// /news/: news hub built from the 15 news posts (the live page's hand-made cards link several stories to the wrong
+// post; logged). Posts with no body on live stay at their URLs and in the category archive, not on this hub.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getNews, hasBody } from '../../lib/news';
+import { breadcrumb } from '../../lib/schema';
+import { site } from '../../data/site';
+const news = (await getNews()).filter(hasBody);
+const [lead, ...rest] = news;
+const url = new URL('/news/', Astro.site).href;
+---
+<BaseLayout title="NEWS – TAM-AN BMPC" path="/news/" pageType="CollectionPage" schemaNodes={[breadcrumb(Astro.site!.href, url, 'NEWS')]}>
+  <PageHeader title="NEWS" crumbs={[{ label: 'News' }]}>
+    <a href="/category/news-post/" class="btn btn-outline">All news posts</a>
+    <a href="/rss.xml" class="btn btn-outline"><Icon name="file-text" class="size-4" />RSS feed</a>
+  </PageHeader>
+  <section class="container-site py-12 lg:py-16" aria-label="Latest news">
+    {lead && <NewsCard post={lead} size="lg" headingLevel="h2" eager />}
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {rest.map((p, i) => <NewsCard post={p} headingLevel="h2" i={i % 3} />)}
+    </div>
+  </section>
+  <CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'Find a branch', href: '/contact_us2/' }} />
+</BaseLayout>

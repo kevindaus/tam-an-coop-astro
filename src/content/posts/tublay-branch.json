@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/tublay-branch/",
+ "wpTitle": "Tublay Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T03:32:30",
+ "updatedDate": "2026-01-14T07:26:47",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/TUBLAY-BRANCH.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>National Road, Caponga, Tublay, Benguet</p> <p>tam.anbmpctublay@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61550945987586\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0997-569-1781</p><p>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Tublay%20Tam-An%20BMPC&t=m&z=13&output=embed&iwloc=near",
+   "title": "Tublay Tam-An BMPC"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Tublay Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. National Road, Caponga, Tublay, Benguet tam.anbmpctublay@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0997-569-1781 HEAD OFFICE: 09770810288 BACK TO CONTACT"
+}

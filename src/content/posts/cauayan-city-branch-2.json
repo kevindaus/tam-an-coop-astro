@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/cauayan-city-branch-2/",
+ "wpTitle": "Cauayan City Branch 2 – TAM-AN BMPC",
+ "pubDate": "2025-08-19T06:54:30",
+ "updatedDate": "2026-01-13T06:41:51",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [],
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/610746964_713812244942367_1526267661374605532_n.jpg"
+     }
+    ],
+    [
+     {
+      "type": "text",
+      "html": "<p>District III, Cauayan City, Isabela</p> <p>cauayanbr2.tamanbmpc@gmail.com</p> <p><a href=\"https://www.facebook.com/tamAnCauayanCity\">tamanbanauemultipurposecoop</a></p> <p>(078) 321 6021 |</p><p>BRANCH MANAGER: </p><p>0975-193-7035</p><p>HEAD OFFICE: </p><p>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20District%20III%2C%20Cauayan%20City%2C%20Isabela&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC District III, Cauayan City, Isabela"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Cauayan City Branch 2",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. District III, Cauayan City, Isabela cauayanbr2.tamanbmpc@gmail.com tamanbanauemultipurposecoop (078) 321 6021 | BRANCH MANAGER: 0975-193-7035 HEAD OFFICE: 09770810288…"
+}

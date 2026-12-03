@@ -1,0 +1,54 @@
+---
+// /downloadables/: member documents (brief §10 Member Resources). Titles and links verbatim from the live page
+// (src/data/downloadables.json). Live lists "WITHDRAWAL AUTHORIZATION" without a file: shown, marked unavailable, flagged.
+// No format/size is shown because the files live on Google Drive and neither is published.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+import downloads from '../../data/downloadables.json';
+import { breadcrumb } from '../../lib/schema';
+import { site } from '../../data/site';
+const url = new URL('/downloadables/', Astro.site).href;
+const resources: { title: string; text: string; href: string; icon: IconName; external?: boolean }[] = [
+  { title: 'FAQs', text: 'Frequently Asked Ka Tam-an Questions', href: '/faqs/', icon: 'help' },
+  { title: 'Complaints / concerns', text: 'Send a complaint or concern to the cooperative.', href: '/com-con/', icon: 'message' },
+  { title: 'Member feedback form', text: 'Tell us about your experience as a member.', href: '/mem-feedback/', icon: 'file-text' },
+  { title: 'Careers', text: 'We are hiring', href: '/hiring/', icon: 'briefcase' },
+  { title: 'Online membership', text: 'Register as a Ka Tam-an member online.', href: site.memberCta.href, icon: 'users', external: true },
+];
+---
+<BaseLayout title="TAM-AN DOWNLOADABLES – TAM-AN BMPC" path="/downloadables/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'DOWNLOADABLES')]}>
+  <PageHeader title="DOWNLOADABLES" crumbs={[{ label: 'Member resources' }, { label: 'Downloadables' }]} />
+
+  <section class="container-site py-12 lg:py-16" aria-labelledby="forms-title">
+    <h2 id="forms-title" class="display-md">Forms</h2>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">
+      {downloads.map((d, i) => (
+        <li class:list={['card flex items-center gap-5 p-5 sm:p-6', d.href && 'card-hover group relative']} data-reveal style={`--i:${i}`}>
+          <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-700"><Icon name="file-text" class="size-7" /></span>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-display text-lg font-bold">{d.href ? <a href={d.href} target="_blank" rel="noopener" class="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{d.label}</a> : d.label}</h3>
+            <p class="mt-1 text-sm text-muted">{d.href ? 'Google Drive · opens in a new tab' : 'Not available online yet. Ask your branch for a copy.'}</p>
+          </div>
+          {d.href ? <Icon name="arrow-up-right" class="size-5 shrink-0 text-blue-700 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /> : <span class="shrink-0 rounded-full bg-gold-100 px-3 py-1 text-[12px] font-semibold text-gold-700">At branches</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="bg-white section-y" aria-labelledby="res-title">
+    <div class="container-site">
+      <h2 id="res-title" class="display-md">More member resources</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {resources.map((r, i) => (
+          <li class="card card-hover group relative flex flex-col p-5" data-reveal style={`--i:${i}`}>
+            <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon name={r.icon} class="size-5" /></span>
+            <h3 class="mt-4 font-display text-base font-bold"><a href={r.href} rel={r.external ? 'noopener' : undefined} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{r.title}</a></h3>
+            <p class="mt-1 text-sm text-muted">{r.text}</p>
+            <span class="link-arrow mt-auto pt-4 text-sm" aria-hidden="true">Open<Icon name={r.external ? 'arrow-up-right' : 'arrow-right'} class="size-4" /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

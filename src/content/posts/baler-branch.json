@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/baler-branch/",
+ "wpTitle": "Baler Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-18T08:55:20",
+ "updatedDate": "2026-01-13T06:02:06",
+ "byline": {
+  "author": "admin",
+  "date": "August 18, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/BAGABAG.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Purok 1, Bonifacio Ext. Suclayin</p> <p>taman.balerbranch@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=100087403185827\">tamanbanauemultipurposecoop</a></p> <p>(078) 321 6021 |</p> <p><b>BRANCH MANAGER:</b> </p> <p>0906-865-7419</p> <p><br/></p> <p><b>HEAD OFFICE: </b></p> <p>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=TAM-AN%20BANAUE%20MULTIPURPOSE%20COOPERATIVE%20Purok%201%2C%20Bonifacio%20Ext.%20Suclayin&t=m&z=10&output=embed&iwloc=near",
+   "title": "TAM-AN BANAUE MULTIPURPOSE COOPERATIVE Purok 1, Bonifacio Ext. Suclayin"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Baler Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Purok 1, Bonifacio Ext. Suclayin taman.balerbranch@gmail.com tamanbanauemultipurposecoop (078) 321 6021 | BRANCH MANAGER: 0906-865-7419 HEAD OFFICE: 09770810288…"
+}

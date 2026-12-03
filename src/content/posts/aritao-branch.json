@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/aritao-branch/",
+ "wpTitle": "Aritao Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T02:37:32",
+ "updatedDate": "2025-09-15T06:23:28",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/ARITAO.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Poblacion, Aritao, Nueva Vizcaya</p> <p>tamanaritaobranch101@gmail.com</p> <p><a href=\"https://www.facebook.com/TamanAritaoBranch\">tamanbanauemultipurposecoop</a></p> <p>(078) 321 6021 |<br/>0966-280-5413/0955-430-4616</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Aritao&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Aritao"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Aritao Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Poblacion, Aritao, Nueva Vizcaya tamanaritaobranch101@gmail.com tamanbanauemultipurposecoop (078) 321 6021 |0966-280-5413/0955-430-4616 BACK TO CONTACT"
+}

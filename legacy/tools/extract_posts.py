@@ -49,8 +49,9 @@ if __name__=='__main__':
         blocks=[b for b in blocks if not (b['type']=='image' and b['src'] in broken)]
         sp=soup(slug)
         d={'kind':kind,'path':f'/{slug}/','wpTitle':title_tag(sp),**({'heroTitle':txt(sp.select_one('h1.page-title'))} if sp.select_one('h1.page-title') else {}),'pubDate':m['date'],'updatedDate':m['modified'],'byline':byline(sp),'categorySlug':m['cats'][0],'blocks':blocks,**({'brokenImagesOnLive':broken} if broken else {})}
+        unk=[b for b in blocks if b['type']=='unknown']  # reported below, never written (e.g. share-buttons: not content)
+        d['blocks']=[b for b in blocks if b['type']!='unknown']
         json.dump(d,open(f'{out}/{slug}.json','w'),indent=1,ensure_ascii=False)
         allimgs.update(imgs)
-        unk=[b for b in blocks if b['type']=='unknown']
         print(slug,kind,len(blocks),'imgs',len(imgs),'UNKNOWN '+str([u['widget'] for u in unk]) if unk else '')
     json.dump(sorted(allimgs),open(os.path.join(os.path.dirname(__file__),f'../imgs-{sys.argv[1].replace(",","-")}.json'),'w'),indent=1)

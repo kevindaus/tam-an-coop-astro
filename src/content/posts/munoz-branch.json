@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/munoz-branch/",
+ "wpTitle": "Muñoz Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T01:31:28",
+ "updatedDate": "2026-01-15T08:43:58",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/MUNOZ.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Poblacion East, Science City Of Muñoz, Nueva Ecija</p> <p>munozbr.tamanbmpc@gmail.com</p> <p><a href=\"https://www.facebook.com/tbmpcMu\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0997-594-7258</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Poblacion%20East%2C%20Science%20City%20Of%20Mu%C3%B1oz%2C%20Nueva%20Ecija&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Poblacion East, Science City Of Muñoz, Nueva Ecija"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Muñoz Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Poblacion East, Science City Of Muñoz, Nueva Ecija munozbr.tamanbmpc@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0997-594-7258 HEAD OFFICE: 09770810288 BACK TO…"
+}

@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/urdaneta-branch/",
+ "wpTitle": "Urdaneta Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T05:06:03",
+ "updatedDate": "2025-09-15T06:07:36",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/URDANETA.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Sison St. Brgy. Poblacion, Urdaneta City, Pangasinan</p> <p>tamanbmpcurdanetacity@gmail.com</p> <p><a href=\"https://www.facebook.com/people/Tam-an-BMPC-Urdaneta-City-Branch/61563564118826/\">tamanbanauemultipurposecoop</a></p> <p>0963-3073-704</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Domino%27s%20Pizza%20Urdaneta&t=m&z=13&output=embed&iwloc=near",
+   "title": "Domino's Pizza Urdaneta"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Urdaneta Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Sison St. Brgy. Poblacion, Urdaneta City, Pangasinan tamanbmpcurdanetacity@gmail.com tamanbanauemultipurposecoop 0963-3073-704 BACK TO CONTACT"
+}

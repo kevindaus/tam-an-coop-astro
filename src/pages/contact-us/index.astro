@@ -1,0 +1,87 @@
+---
+// /contact-us/ (footer "Contact us"): contact hub. Live layout = intro, the branch map, the head office tile and a grid
+// of image-only branch tiles per province; the tiles become text links (same targets, readable names). Channels are the
+// verbatim footer NAP (open NAP questions with the client: see site.ts).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getBranches, headOffice, directionsUrl } from '../../lib/branches';
+import { breadcrumb } from '../../lib/schema';
+import { site } from '../../data/site';
+import grid from '../../data/contact-us-grid.json';
+const url = new URL('/contact-us/', Astro.site).href;
+const all = await getBranches();
+const byPath = new Map(all.map((b) => [b.path, b]));
+// Live order and wording of the headings; PAMPANGA is a heading with no tiles on live (Angeles City has no page).
+const groups = [
+  ...(grid as { heading: string; items: { href: string }[] }[]).map((g) => ({ heading: g.heading, items: g.items.map((i) => byPath.get(i.href)).filter((b): b is NonNullable<typeof b> => !!b) })),
+  { heading: 'PAMPANGA', items: all.filter((b) => b.province === 'Pampanga') },
+];
+const phones = site.footer.phone.split('|').map((s) => s.trim());
+const tel = (n: string) => 'tel:+63' + n.replace(/\D/g, '').replace(/^0/, '');
+---
+<BaseLayout title="CONTACT US – TAM-AN BMPC" path="/contact-us/" schemaNodes={[breadcrumb(Astro.site!.href, url, 'CONTACT US')]}>
+  <PageHeader title="CONTACT US" lede="Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can." crumbs={[{ label: 'Contact' }]}>
+    <a href="/contact_us2/" class="btn btn-primary"><Icon name="search" class="size-4" />Find a branch</a>
+    <a href="/com-con/" class="btn btn-outline">Complaints / concerns</a>
+  </PageHeader>
+
+  <section class="container-site py-12 lg:py-16" aria-labelledby="channels-title">
+    <h2 id="channels-title" class="sr-only">Contact channels</h2>
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <li class="card p-6" data-reveal style="--i:0">
+        <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon name="phone" class="size-5" /></span>
+        <h3 class="mt-4 font-display text-lg font-bold">Call us</h3>
+        <ul class="mt-2 grid gap-1">{phones.map((p) => <li><a href={tel(p)} class="num text-[17px] font-semibold text-blue-700 underline-offset-4 hover:underline">{p}</a></li>)}</ul>
+      </li>
+      <li class="card p-6" data-reveal style="--i:1">
+        <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon name="mail" class="size-5" /></span>
+        <h3 class="mt-4 font-display text-lg font-bold">Email</h3>
+        <p class="mt-2"><a href={`mailto:${site.footer.email}`} class="[overflow-wrap:anywhere] font-semibold text-blue-700 underline-offset-4 hover:underline">{site.footer.email}</a></p>
+      </li>
+      <li class="card p-6" data-reveal style="--i:2">
+        <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon name="building" class="size-5" /></span>
+        <h3 class="mt-4 font-display text-lg font-bold">BUSINESS OPERATION HEAD OFFICE</h3>
+        <p class="mt-2 text-body">{site.footer.address}</p>
+        <a href={directionsUrl(site.footer.address)} target="_blank" rel="noopener" class="link-arrow mt-3 text-sm">Directions<span class="sr-only"> (opens Google Maps)</span><Icon name="arrow-up-right" class="size-4" /></a>
+      </li>
+      <li class="card p-6" data-reveal style="--i:3">
+        <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon name="message" class="size-5" /></span>
+        <h3 class="mt-4 font-display text-lg font-bold">Message us</h3>
+        <ul class="mt-2 grid gap-2">
+          {site.socials.map((s) => <li><a href={s.href} rel="noopener" class="inline-flex items-center gap-2 font-semibold text-blue-700 underline-offset-4 hover:underline"><Icon name={s.network as any} class="size-4" />{s.label}</a></li>)}
+          <li><a href="/mem-feedback/" class="inline-flex items-center gap-2 font-semibold text-blue-700 underline-offset-4 hover:underline"><Icon name="file-text" class="size-4" />Member feedback form</a></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="bg-white section-y" aria-labelledby="dir-title">
+    <div class="container-site">
+      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <div>
+          <p class="eyebrow">Branch network</p>
+          <h2 id="dir-title" class="display-lg mt-3">TAM-AN BMPC BRANCHES</h2>
+        </div>
+        <a href="/contact_us2/" class="btn btn-primary"><Icon name="search" class="size-4" />Search branches</a>
+      </div>
+      <div class="mt-10 columns-1 gap-8 sm:columns-2 lg:columns-3">
+        <div class="mb-8 break-inside-avoid">
+          <h3 class="font-display text-lg font-bold text-navy-900">BUSINESS OPERATION HEAD OFFICE</h3>
+          <ul class="mt-2"><li><a href="/elementor-877/" class="text-[15px] text-blue-700 underline-offset-4 hover:underline">{headOffice.address}</a></li></ul>
+        </div>
+        {groups.map((g) => (
+          <div class="mb-8 break-inside-avoid">
+            <h3 class="font-display text-lg font-bold text-navy-900">{g.heading}</h3>
+            <ul class="mt-2 grid gap-1">
+              {g.items.map((b) => <li><a href={b.path ?? `/contact_us2/?q=${encodeURIComponent(b.name)}`} class="inline-flex min-h-8 items-center text-[15px] text-blue-700 underline-offset-4 hover:underline">{b.name}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Be part of something bigger." text="Become a Ka Tam-an member and start building a better future together." primary={{ label: 'Register Today', href: site.memberCta.href }} secondary={{ label: 'Find a branch', href: '/contact_us2/' }} />
+</BaseLayout>

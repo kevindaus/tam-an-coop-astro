@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/santiago-branch/",
+ "wpTitle": "Santiago Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T07:45:29",
+ "updatedDate": "2026-01-15T00:54:55",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/SANTIAGO-BRANCH.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>TAM-AN BLDG., Quezon St., Centro East, Santiago City</p> <p>santiagobr.tamanbmpc@gmail.com</p> <p><a href=\"https://www.facebook.com/tamanSantiagoCity\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0965-299-2486</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Barangay%202%2C%20San%20Mateo%2C%20Isabela&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Barangay 2, San Mateo, Isabela"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Santiago Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. TAM-AN BLDG., Quezon St., Centro East, Santiago City santiagobr.tamanbmpc@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0965-299-2486 HEAD OFFICE: 09770810288 BACK TO…"
+}

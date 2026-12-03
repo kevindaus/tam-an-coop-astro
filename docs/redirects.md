@@ -176,7 +176,7 @@ Default: every URL keeps its path (trailing slash, as on WP). ❓ = needs a clie
 | `/author/gcagbayani/` | `/news/` | 301 | Author archive (WP junk) |
 | `/author/admin/` | `/news/` | 301 | Author archive (WP junk) |
 | `/author/shanleigh/` | `/news/` | 301 | Author archive (WP junk) |
-| `/feed/` | `/rss.xml` (rewrite) | migrate | WP RSS, kept per §10.4 (added with the news collection) |
+| `/feed/` | `/rss.xml` (rewrite) | migrate | WP RSS, kept per §10.4: ✅ rewrite in vercel.json (news posts, verbatim titles/excerpts) |
 | `/wp-sitemap.xml`, `/wp-sitemap-*.xml` | `/sitemap-index.xml` | 301 | Core WP sitemaps → the Astro sitemap |
 | `/wp-content/uploads/*` (linked images/files) | new asset paths | 301 where linked externally | Decided per file in the build sessions (§10.3) |
 | `/?s=…` (search) | `/search/?q=…` | 301 | Pagefind replaces WP search (decided 2026-12-03) |

@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/dagupan-city-branch/",
+ "wpTitle": "Dagupan City Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T03:53:29",
+ "updatedDate": "2025-09-15T06:08:56",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/DAGUPAN-CITY.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>#48 Perez Boulevard, Herrero, Dagupan City, Pangasinan</p> <p>tayugbranch75@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61567726624566\">tamanbanauemultipurposecoop</a></p> <p>0935-526-3829</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Allynor%20General%20Merchandise%20Herrero-Perez%2C%20Dagupan%20City%2C%202400%20Pangasinan&t=m&z=13&output=embed&iwloc=near",
+   "title": "Allynor General Merchandise Herrero-Perez, Dagupan City, 2400 Pangasinan"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Dagupan City Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. #48 Perez Boulevard, Herrero, Dagupan City, Pangasinan tayugbranch75@gmail.com tamanbanauemultipurposecoop 0935-526-3829 BACK TO CONTACT"
+}

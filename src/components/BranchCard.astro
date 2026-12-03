@@ -1,0 +1,27 @@
+---
+// One branch in the locator / lists: name, province, published address, tap-to-call numbers, email, directions.
+// data-search / data-province feed BranchLocator's filter. Every value is verbatim from tam-an.coop (lib/branches.ts).
+import Icon from './Icon.astro';
+import type { Branch } from '../lib/branches';
+interface Props { branch: Branch; headingLevel?: 'h3' | 'h4' }
+const { branch: b, headingLevel: H = 'h3' } = Astro.props;
+---
+<li class="card flex flex-col p-5" data-branch data-search={b.search} data-province={b.province}>
+  <div class="flex items-start justify-between gap-3">
+    <H class="font-display text-[1.0625rem] font-bold leading-snug text-ink">{b.path ? <a href={b.path} class="hover:text-blue-700 hover:underline underline-offset-4">{b.name}</a> : b.name}</H>
+    <span class="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-[12px] font-semibold text-blue-700">{b.province}</span>
+  </div>
+  <p class="mt-3 flex gap-2 text-[15px] leading-snug text-body"><Icon name="map-pin" class="mt-0.5 size-4 shrink-0 text-muted" /><span>{b.address}</span></p>
+  {b.phones.length > 0 && (
+    <ul class="mt-3 grid gap-1 text-[15px]" aria-label={`${b.name} phone numbers`}>
+      {b.phones.map((p) => (
+        <li class="flex flex-wrap items-baseline gap-x-2"><Icon name="phone" class="size-4 shrink-0 translate-y-0.5 text-muted" /><a href={p.tel} class="num font-semibold text-blue-700 underline-offset-4 hover:underline">{p.number}</a>{p.label && <span class="text-[13px] text-muted">{p.label}</span>}</li>
+      ))}
+    </ul>
+  )}
+  {b.email && <p class="mt-1.5 flex min-w-0 gap-2 text-[15px]"><Icon name="mail" class="mt-0.5 size-4 shrink-0 text-muted" /><a href={`mailto:${b.email}`} class="min-w-0 [overflow-wrap:anywhere] text-blue-700 underline-offset-4 hover:underline">{b.email}</a></p>}
+  <div class="mt-auto flex flex-wrap gap-2 pt-5">
+    <a href={b.directions} target="_blank" rel="noopener" class="btn btn-outline !min-h-11 !px-4 !text-sm"><Icon name="map-pin" class="size-4" />Directions<span class="sr-only"> to {b.name} (opens Google Maps)</span></a>
+    {b.path && <a href={b.path} class="btn !min-h-11 !px-4 !text-sm text-blue-700 hover:bg-blue-50">Branch details<span class="sr-only">: {b.name}</span><Icon name="arrow-right" class="size-4" /></a>}
+  </div>
+</li>

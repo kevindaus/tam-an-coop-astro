@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/mankayan-branch/",
+ "wpTitle": "Mankayan Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T03:13:51",
+ "updatedDate": "2026-01-14T07:25:31",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/MANKAYAN.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Rimaquel Bldg., Upper Guiwe, Poblacion, Mankayan, Benguet</p> <p>tam.anbmpcmnakayan@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=61550773072369\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0963-425-3900</p><p>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Tam-An%20BMPC%20Rimaquel%20Bldg.%2C%20Upper%20Guiwe%2C%20Poblacion%2C%20Mankayan%2C%20Benguet&t=m&z=13&output=embed&iwloc=near",
+   "title": "Tam-An BMPC Rimaquel Bldg., Upper Guiwe, Poblacion, Mankayan, Benguet"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Mankayan Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Rimaquel Bldg., Upper Guiwe, Poblacion, Mankayan, Benguet tam.anbmpcmnakayan@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0963-425-3900 HEAD OFFICE: 09770810288 BACK TO…"
+}

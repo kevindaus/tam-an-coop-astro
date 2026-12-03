@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/lamut-branch/",
+ "wpTitle": "Lamut Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-19T05:54:27",
+ "updatedDate": "2026-01-15T00:58:04",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 19, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/LAMUT.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Bahingawan Bldg., National Highway, Poblacion West, Lamut, Ifugao</p> <p>tbmpclamut19@gmail.com</p> <p><a href=\"https://www.facebook.com/TamAnLamut\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0915-344-8095</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=Bahingawan%20Bldg.%2C%20National%20Highway%2C%20Poblacion%20West%2C%20Lamut%2C%20Ifugao&t=m&z=13&output=embed&iwloc=near",
+   "title": "Bahingawan Bldg., National Highway, Poblacion West, Lamut, Ifugao"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "Lamut Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Bahingawan Bldg., National Highway, Poblacion West, Lamut, Ifugao tbmpclamut19@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0915-344-8095 HEAD OFFICE: 09770810288 BACK TO…"
+}

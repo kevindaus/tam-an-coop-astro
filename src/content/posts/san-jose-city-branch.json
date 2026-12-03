@@ -1,0 +1,54 @@
+{
+ "kind": "branch",
+ "path": "/san-jose-city-branch/",
+ "wpTitle": "San Jose City Branch – TAM-AN BMPC",
+ "pubDate": "2025-08-20T02:00:45",
+ "updatedDate": "2026-01-15T08:46:22",
+ "byline": {
+  "author": "Glen Paul Agbayani",
+  "date": "August 20, 2025",
+  "category": "Branch"
+ },
+ "categorySlug": "branch",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": "h2",
+   "text": "GET IN TOUCH"
+  },
+  {
+   "type": "text",
+   "html": "<p>Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can.</p>"
+  },
+  {
+   "type": "columns",
+   "cols": [
+    [
+     {
+      "type": "image",
+      "src": "https://tam-an.coop/wp-content/uploads/2025/08/SAN-JOSE.jpg"
+     }
+    ],
+    [],
+    [
+     {
+      "type": "text",
+      "html": "<p>Stall #8, Belena Bldg., Rafael Rueda, San Jose City, Nueva Ecija</p> <p>tbmpcsanjosecity@gmail.com</p> <p><a href=\"https://www.facebook.com/profile.php?id=100063971170249\">tamanbanauemultipurposecoop</a></p> <p>BRANCH MANAGER: <br/>0936-530-5794</p><p><br/>HEAD OFFICE: <br/>09770810288</p>"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "src": "https://maps.google.com/maps?q=%20TAM-AN%20BMPC%20Belena%20Bldg.%2C%20Rafael%20Rueda%2C%20San%20Jose%20City%2C%20Nueva%20Ecija&t=m&z=13&output=embed&iwloc=near",
+   "title": " TAM-AN BMPC Belena Bldg., Rafael Rueda, San Jose City, Nueva Ecija"
+  },
+  {
+   "type": "button",
+   "label": "BACK TO CONTACT",
+   "href": "/contact-us/"
+  }
+ ],
+ "postTitle": "San Jose City Branch",
+ "excerpt": "GET IN TOUCH Reach out to us and we’re happy to answer any questions and we’ll respond as soon as we can. Stall #8, Belena Bldg., Rafael Rueda, San Jose City, Nueva Ecija tbmpcsanjosecity@gmail.com tamanbanauemultipurposecoop BRANCH MANAGER: 0936-530-5794 HEAD OFFICE:…"
+}
